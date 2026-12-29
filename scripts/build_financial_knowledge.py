@@ -23,6 +23,27 @@ LEGACY = os.path.join(ROOT, "registries", "legacy-financial-requirements.json")
 CODE = os.path.join(ROOT, "financial_system")
 
 
+def _make_public_locations_portable(value):
+    """Keep checkout-local source provenance without exporting machine paths."""
+    if isinstance(value, list):
+        return [_make_public_locations_portable(item) for item in value]
+    if isinstance(value, dict):
+        result = {}
+        for key, item in value.items():
+            if key == "original_location" and isinstance(item, str) and os.path.isabs(item):
+                # This curated excerpt is public. The full knowledge store still
+                # retains its ingestion provenance for local verification.
+                relative = os.path.relpath(item, ROOT)
+                if relative == os.pardir or relative.startswith(os.pardir + os.sep):
+                    result[key] = "[external location withheld]"
+                else:
+                    result[key] = relative.replace(os.sep, "/")
+            else:
+                result[key] = _make_public_locations_portable(item)
+        return result
+    return value
+
+
 def compile_knowledge(out_dir: str, keep_showcase: bool = False, showcase_dir: str = "") -> dict:
     store = Store(out_dir)
     summary = run(store, paths=[SOURCES, CODE], external_registries=[LEGACY],
@@ -43,7 +64,13 @@ def compile_knowledge(out_dir: str, keep_showcase: bool = False, showcase_dir: s
             if os.path.exists(src):
                 dst = os.path.join(showcase_dir, rel)
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
-                shutil.copyfile(src, dst)
+                if rel.endswith(".json"):
+                    with open(src, encoding="utf-8") as fh:
+                        portable = _make_public_locations_portable(json.load(fh))
+                    with open(dst, "w", encoding="utf-8") as fh:
+                        json.dump(portable, fh, indent=1, ensure_ascii=False)
+                else:
+                    shutil.copyfile(src, dst)
         for sub, limit in (("specifications", 8), ("work-packages", 3)):
             files = sorted(os.listdir(store.path(sub)))[:limit]
             os.makedirs(os.path.join(showcase_dir, sub), exist_ok=True)

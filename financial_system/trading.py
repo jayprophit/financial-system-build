@@ -5,6 +5,7 @@ honestly refused while no exchange adapter is connected."""
 from __future__ import annotations
 
 import math
+import sqlite3
 import threading
 
 from .alerts import add_alert
@@ -35,23 +36,29 @@ class TradingService:
     def place_order(self, session: dict, payload: dict) -> dict:
         if not isinstance(payload, dict):
             raise ApiError(422, "invalid_order", "order payload must be an object")
-        client_order_id = str(payload.get("client_order_id") or "").strip()
+        client_order_id = payload.get("client_order_id")
+        if not isinstance(client_order_id, str):
+            raise ApiError(422, "invalid_client_order_id", "client_order_id must be text")
+        client_order_id = client_order_id.strip()
         if not client_order_id or len(client_order_id) > 80:
             raise ApiError(422, "invalid_client_order_id", "client_order_id is required (idempotency key, max 80 characters)")
-        existing = self.conn.execute("SELECT * FROM orders WHERE client_order_id = ?", (client_order_id,)).fetchone()
-        if existing:
-            return self.get_order(existing["id"])
-
         symbol = str(payload.get("symbol") or "").strip().upper()
         side = str(payload.get("side") or "").strip().lower()
         order_type = str(payload.get("order_type") or "market").strip().lower()
         mode = str(payload.get("mode") or "paper").strip().lower()
         proposed_by = str(payload.get("proposed_by") or "human").strip().lower()
-        approval_ref = str(payload.get("approval_ref") or "").strip()[:120]
+        approval_ref = payload.get("approval_ref")
+        if approval_ref is None:
+            approval_ref = ""
+        if not isinstance(approval_ref, str) or len(approval_ref.strip()) > 120:
+            raise ApiError(422, "invalid_approval_ref", "approval_ref must be text of at most 120 characters")
+        approval_ref = approval_ref.strip()
         qty_raw = payload.get("qty")
         try:
+            if isinstance(qty_raw, bool):
+                raise ValueError("boolean quantity")
             qty = float(qty_raw)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             raise ApiError(422, "invalid_qty", "qty must be a number")
         if not math.isfinite(qty) or qty <= 0 or qty > 1e9:
             raise ApiError(422, "invalid_qty", "qty must be a positive finite number")
@@ -65,27 +72,51 @@ class TradingService:
             raise ApiError(422, "invalid_proposed_by", "proposed_by must be human or ai")
         limit_price = payload.get("limit_price_minor")
         if order_type == "limit":
-            if isinstance(limit_price, bool) or not isinstance(limit_price, int) or limit_price <= 0:
+            if isinstance(limit_price, bool) or not isinstance(limit_price, int) or not 0 < limit_price <= 2**63 - 1:
                 raise ApiError(422, "invalid_limit_price", "limit_price_minor must be a positive integer for limit orders")
         else:
             limit_price = None
 
-        inst = self.conn.execute("SELECT * FROM instruments WHERE symbol = ?", (symbol,)).fetchone()
-        if not inst:
-            raise ApiError(404, "instrument_not_found", f"instrument '{symbol}' is not registered")
-        if not inst["enabled"]:
-            raise ApiError(422, "instrument_disabled", f"instrument '{symbol}' is disabled")
+        intent = {"user_id": session["id"], "symbol": symbol, "side": side,
+                  "qty": qty, "order_type": order_type, "limit_price_minor": limit_price,
+                  "mode": mode, "proposed_by": proposed_by, "approval_ref": approval_ref}
 
-        ticker = self.market.get_ticker(symbol)
-        price = ticker["price_minor"]
-        now = iso_now()
+        def replay():
+            existing = self.conn.execute(
+                "SELECT * FROM orders WHERE client_order_id = ?", (client_order_id,)).fetchone()
+            if not existing:
+                return None
+            if not all(existing[field] == value for field, value in intent.items()):
+                raise ApiError(409, "order_replay_conflict",
+                               "client_order_id belongs to a different order intent")
+            return dict(existing)
+
         with _LOCK:
-            cur = self.conn.execute(
-                "INSERT INTO orders(client_order_id, user_id, symbol, side, qty, order_type, limit_price_minor, mode, "
-                "proposed_by, approval_ref, status, reason, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,'proposed','',?)",
-                (client_order_id, session["id"], symbol, side, qty, order_type, limit_price, mode,
-                 proposed_by, approval_ref, now),
-            )
+            prior = replay()
+            if prior is not None:
+                return prior
+            inst = self.conn.execute("SELECT * FROM instruments WHERE symbol = ?", (symbol,)).fetchone()
+            if not inst:
+                raise ApiError(404, "instrument_not_found", f"instrument '{symbol}' is not registered")
+            if not inst["enabled"]:
+                raise ApiError(422, "instrument_disabled", f"instrument '{symbol}' is disabled")
+            ticker = self.market.get_ticker(symbol)
+            price = ticker["price_minor"]
+            now = iso_now()
+            try:
+                cur = self.conn.execute(
+                    "INSERT INTO orders(client_order_id, user_id, symbol, side, qty, order_type, limit_price_minor, mode, "
+                    "proposed_by, approval_ref, status, reason, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,'proposed','',?)",
+                    (client_order_id, session["id"], symbol, side, qty, order_type, limit_price, mode,
+                     proposed_by, approval_ref, now),
+                )
+            except sqlite3.IntegrityError:
+                # A second process may have won the unique ID insert. Only
+                # return an exact same-actor receipt; never repeat settlement.
+                prior = replay()
+                if prior is not None:
+                    return prior
+                raise
             order_id = int(cur.lastrowid)
 
             risk_ok, risk_reasons, metrics = self.risk.evaluate_order(
