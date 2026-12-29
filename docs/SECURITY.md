@@ -48,3 +48,18 @@ The Financial System Build handles money movements and trading controls, so secu
 - No external secret manager, no dependency scanner (zero third-party runtime dependencies), no independent penetration test, no regulatory sign-off.
 - TOTP secrets are stored in the database (protect the database file; use disk encryption / secrets manager in production).
 - Live provider integration is not implemented.
+
+### Order replay identity (offline qualification)
+
+A client order identifier is a receipt lookup only for the same authenticated
+actor and the same normalized symbol, side, quantity, order type, limit,
+mode, proposer and approval reference. A conflicting request returns HTTP 409
+without inserting a second order or replaying settlement. The in-process lock
+covers the lookup/insert boundary; a unique-ID race from another connection is
+reconciled only as an exact same-actor replay. Boolean quantities and oversized
+approval references are rejected instead of silently coercing/truncating intent.
+
+Regression tests exercise synthetic paper orders and a concurrent exact retry
+against a disposable SQLite database; they verify one order and one journal
+settlement. This is not production broker, regulatory, or live-execution
+qualification. Live execution remains outside this change.
