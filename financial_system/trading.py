@@ -5,7 +5,9 @@ honestly refused while no exchange adapter is connected."""
 from __future__ import annotations
 
 import math
+import sqlite3
 import threading
+from contextlib import nullcontext
 
 from .alerts import add_alert
 from .ledger import LedgerService
@@ -14,9 +16,8 @@ from .marketdata import SimulatedMarketData
 from .policy import PolicyEngine
 from .risk import RiskEngine
 from .store_audit import ApiError, audit, iso_now
-
-FEE_BPS = 10
-SLIPPAGE_BPS = 3
+from .db import atomic_write
+from .paper_settlement import calculate_paper_settlement, PaperSettlement, FEE_BPS, SLIPPAGE_BPS  # noqa: F401
 
 _LOCK = threading.RLock()
 
@@ -35,23 +36,29 @@ class TradingService:
     def place_order(self, session: dict, payload: dict) -> dict:
         if not isinstance(payload, dict):
             raise ApiError(422, "invalid_order", "order payload must be an object")
-        client_order_id = str(payload.get("client_order_id") or "").strip()
+        client_order_id = payload.get("client_order_id")
+        if not isinstance(client_order_id, str):
+            raise ApiError(422, "invalid_client_order_id", "client_order_id must be text")
+        client_order_id = client_order_id.strip()
         if not client_order_id or len(client_order_id) > 80:
             raise ApiError(422, "invalid_client_order_id", "client_order_id is required (idempotency key, max 80 characters)")
-        existing = self.conn.execute("SELECT * FROM orders WHERE client_order_id = ?", (client_order_id,)).fetchone()
-        if existing:
-            return self.get_order(existing["id"])
-
         symbol = str(payload.get("symbol") or "").strip().upper()
         side = str(payload.get("side") or "").strip().lower()
         order_type = str(payload.get("order_type") or "market").strip().lower()
         mode = str(payload.get("mode") or "paper").strip().lower()
         proposed_by = str(payload.get("proposed_by") or "human").strip().lower()
-        approval_ref = str(payload.get("approval_ref") or "").strip()[:120]
+        approval_ref = payload.get("approval_ref")
+        if approval_ref is None:
+            approval_ref = ""
+        if not isinstance(approval_ref, str) or len(approval_ref.strip()) > 120:
+            raise ApiError(422, "invalid_approval_ref", "approval_ref must be text of at most 120 characters")
+        approval_ref = approval_ref.strip()
         qty_raw = payload.get("qty")
         try:
+            if isinstance(qty_raw, bool):
+                raise ValueError("boolean quantity")
             qty = float(qty_raw)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             raise ApiError(422, "invalid_qty", "qty must be a number")
         if not math.isfinite(qty) or qty <= 0 or qty > 1e9:
             raise ApiError(422, "invalid_qty", "qty must be a positive finite number")
@@ -65,31 +72,62 @@ class TradingService:
             raise ApiError(422, "invalid_proposed_by", "proposed_by must be human or ai")
         limit_price = payload.get("limit_price_minor")
         if order_type == "limit":
-            if isinstance(limit_price, bool) or not isinstance(limit_price, int) or limit_price <= 0:
+            if isinstance(limit_price, bool) or not isinstance(limit_price, int) or not 0 < limit_price <= 2**63 - 1:
                 raise ApiError(422, "invalid_limit_price", "limit_price_minor must be a positive integer for limit orders")
         else:
             limit_price = None
 
-        inst = self.conn.execute("SELECT * FROM instruments WHERE symbol = ?", (symbol,)).fetchone()
-        if not inst:
-            raise ApiError(404, "instrument_not_found", f"instrument '{symbol}' is not registered")
-        if not inst["enabled"]:
-            raise ApiError(422, "instrument_disabled", f"instrument '{symbol}' is disabled")
+        intent = {"user_id": session["id"], "symbol": symbol, "side": side,
+                  "qty": qty, "order_type": order_type, "limit_price_minor": limit_price,
+                  "mode": mode, "proposed_by": proposed_by, "approval_ref": approval_ref}
 
-        ticker = self.market.get_ticker(symbol)
-        price = ticker["price_minor"]
-        now = iso_now()
-        with _LOCK:
-            cur = self.conn.execute(
-                "INSERT INTO orders(client_order_id, user_id, symbol, side, qty, order_type, limit_price_minor, mode, "
-                "proposed_by, approval_ref, status, reason, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,'proposed','',?)",
-                (client_order_id, session["id"], symbol, side, qty, order_type, limit_price, mode,
-                 proposed_by, approval_ref, now),
-            )
+        def replay():
+            existing = self.conn.execute(
+                "SELECT * FROM orders WHERE client_order_id = ?", (client_order_id,)).fetchone()
+            if not existing:
+                return None
+            if not all(existing[field] == value for field, value in intent.items()):
+                raise ApiError(409, "order_replay_conflict",
+                               "client_order_id belongs to a different order intent")
+            return dict(existing)
+
+        # For PAPER only, serialize evaluation against settlement across DB
+        # connections and roll back the order, position, ledger and audit as a
+        # unit on unexpected failure. This transaction never spans live I/O.
+        with _LOCK, (atomic_write(self.conn) if mode == "paper" else nullcontext()):
+            prior = replay()
+            if prior is not None:
+                return prior
+            inst = self.conn.execute("SELECT * FROM instruments WHERE symbol = ?", (symbol,)).fetchone()
+            if not inst:
+                raise ApiError(404, "instrument_not_found", f"instrument '{symbol}' is not registered")
+            if not inst["enabled"]:
+                raise ApiError(422, "instrument_disabled", f"instrument '{symbol}' is disabled")
+            ticker = self.market.get_ticker(symbol)
+            price = ticker["price_minor"]
+            paper_settlement = (calculate_paper_settlement(side, qty, price, order_type, limit_price)
+                                if mode == "paper" else None)
+            now = iso_now()
+            try:
+                cur = self.conn.execute(
+                    "INSERT INTO orders(client_order_id, user_id, symbol, side, qty, order_type, limit_price_minor, mode, "
+                    "proposed_by, approval_ref, status, reason, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,'proposed','',?)",
+                    (client_order_id, session["id"], symbol, side, qty, order_type, limit_price, mode,
+                     proposed_by, approval_ref, now),
+                )
+            except sqlite3.IntegrityError:
+                # A second process may have won the unique ID insert. Only
+                # return an exact same-actor receipt; never repeat settlement.
+                prior = replay()
+                if prior is not None:
+                    return prior
+                raise
             order_id = int(cur.lastrowid)
 
             risk_ok, risk_reasons, metrics = self.risk.evaluate_order(
-                {"symbol": symbol, "side": side, "qty": qty}, price, actor=session.get("email", ""))
+                {"symbol": symbol, "side": side, "qty": qty}, price, actor=session.get("email", ""),
+                paper_settlement=paper_settlement,
+                current_paper_order_id=order_id if mode == "paper" else None)
             audit(self.conn, session["email"], "risk.evaluation",
                   {"order_id": order_id, "approved": risk_ok, "reasons": risk_reasons, "metrics": metrics})
             if not risk_ok:
@@ -132,22 +170,19 @@ class TradingService:
             self.conn.execute("UPDATE orders SET status='accepted', reason='' WHERE id=?", (order_id,))
             audit(self.conn, session["email"], "order.accepted", {"order_id": order_id, "mode": mode})
 
-            fill_price = None
-            if order_type == "market":
-                fill_price = price + (int(round(price * SLIPPAGE_BPS / 10000)) if side == "buy" else -int(round(price * SLIPPAGE_BPS / 10000)))
-            else:
-                marketable = (side == "buy" and limit_price >= price) or (side == "sell" and limit_price <= price)
-                if marketable:
-                    fill_price = limit_price
-            if fill_price is not None:
-                self._fill(order_id, fill_price)
+            if paper_settlement is not None and paper_settlement.immediate_fill:
+                self._fill(order_id, paper_settlement)
             return self.get_order(order_id)
 
-    def _fill(self, order_id: int, fill_price: int) -> None:
+    def _fill(self, order_id: int, settlement: PaperSettlement) -> None:
         order = dict(self.conn.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone())
+        if (order["mode"] != "paper" or order["status"] != "accepted"
+                or not settlement.immediate_fill or not self.conn.in_transaction):
+            raise ApiError(409, "paper_settlement_required", "fill requires an accepted atomic paper order")
         symbol, side, qty = order["symbol"], order["side"], float(order["qty"])
-        notional = int(round(qty * fill_price))
-        fee = max(1, int(round(notional * FEE_BPS / 10000)))
+        fill_price = settlement.price_minor
+        notional = settlement.notional_minor
+        fee = settlement.fee_minor
         actor = self.conn.execute("SELECT email FROM users WHERE id = ?", (order["user_id"],)).fetchone()["email"]
         pos = self.conn.execute("SELECT * FROM positions WHERE symbol = ?", (symbol,)).fetchone()
 
@@ -173,7 +208,7 @@ class TradingService:
                 self.conn.execute("INSERT INTO positions(symbol, qty, avg_cost_minor, updated_at) VALUES (?,?,?,?)",
                                   (symbol, new_qty, new_avg, iso_now()))
         else:
-            if not pos or qty > pos["qty"] + 1e-9:
+            if not pos or qty > pos["qty"]:
                 raise ApiError(409, "insufficient_position", "sell quantity exceeds held position")
             gross = notional
             net = gross - fee
@@ -183,16 +218,19 @@ class TradingService:
             lines = [
                 {"account_code": "1000", "direction": "debit", "amount_minor": net},
                 {"account_code": "5000", "direction": "debit", "amount_minor": fee},
-                {"account_code": "1100", "direction": "credit", "amount_minor": cost_basis},
             ]
-            if pnl >= 0:
+            # Ledger postings cannot have zero amounts. Zero gain/loss or a
+            # sub-minor allocated basis does not require a zero posting.
+            if cost_basis != 0:
+                lines.append({"account_code": "1100", "direction": "credit", "amount_minor": cost_basis})
+            if pnl > 0:
                 lines.append({"account_code": "4000", "direction": "credit", "amount_minor": pnl})
-            else:
+            elif pnl < 0:
                 lines.append({"account_code": "5100", "direction": "debit", "amount_minor": -pnl})
             self.ledger.post_entry(f"order-{order_id}-fill",
                                    f"Paper trade fill: sell {qty} {symbol} @ {fill_price}", lines, actor)
             remaining = pos["qty"] - qty
-            if remaining <= 1e-9:
+            if remaining <= 0:
                 self.conn.execute("DELETE FROM positions WHERE symbol = ?", (symbol,))
             else:
                 self.conn.execute("UPDATE positions SET qty=?, updated_at=? WHERE symbol=?",

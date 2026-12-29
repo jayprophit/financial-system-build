@@ -2,20 +2,20 @@
 
 Result: **PASS**
 
-Executed: 2026-12-29T19:52:06Z
+Executed: 2026-12-29T22:21:28Z
 
-Environment: Python 3.14.7 on iPadOS-27.2.1-iPad13,10-arm64-64bit
+Environment: Python 3.12.16 on Linux-6.18.64-x86_64-with-glibc2.41
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| id_format_and_uniqueness | PASS | 1659 registry ids checked; duplicates/invalid: [] |
+| id_format_and_uniqueness | PASS | 1676 registry ids checked; duplicates/invalid: [] |
 | registry_bidirectional_links | PASS | 0 problems; e.g. [] |
-| referential_integrity | PASS | 4672 edges; dangling 0: [] |
+| referential_integrity | PASS | 4715 edges; dangling 0: [] |
 | lifecycle_state_validity | PASS | invalid lifecycle states: [] |
 | no_completion_claims_without_evidence | PASS | claims at TESTED/VERIFIED/ACCEPTED without evidence: [] |
 | provenance_resolvable | PASS | blocks without resolvable provenance: [] |
-| archived_source_integrity | PASS | 52 archived sources checksum-verified; mismatches: [] |
-| dedupe_index_integrity | PASS | 1568 dedupe index entries; dangling: [] |
+| archived_source_integrity | PASS | 53 archived sources checksum-verified; mismatches: [] |
+| dedupe_index_integrity | PASS | 1584 dedupe index entries; dangling: [] |
 | untrusted_content_contained | PASS | instruction-like content flagged in 0 source(s) and treated as data only: [] |
 
 This verifies the internal consistency of the knowledge base. It does not assert that any downstream system implements the registered requirements.

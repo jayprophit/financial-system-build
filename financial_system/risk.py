@@ -6,6 +6,7 @@ from __future__ import annotations
 from typing import Dict, List, Tuple
 
 from .store_audit import iso_now
+from .paper_settlement import PaperSettlement, MAX_SQLITE_INTEGER
 
 
 def _limit(conn, scope: str, key: str) -> int:
@@ -97,13 +98,33 @@ class RiskEngine:
         return self.risk_status()
 
     # --------------------------------------------------------------- evaluate
-    def evaluate_order(self, order: dict, price_minor: int, actor: str = "") -> Tuple[bool, List[str], Dict[str, int]]:
+    def evaluate_order(self, order: dict, price_minor: int, actor: str = "", *,
+                       paper_settlement: PaperSettlement | None = None,
+                       current_paper_order_id: int | None = None) -> Tuple[bool, List[str], Dict[str, int]]:
         reasons: List[str] = []
         symbol = order["symbol"]
         side = order["side"]
         qty = float(order["qty"])
-        notional = int(round(qty * price_minor))
+        # Never weaken the existing quote-based exposure checks. For a paper
+        # fill also consider a worse execution/limit price and its exact fee.
+        risk_price = max(price_minor, paper_settlement.price_minor) if paper_settlement else price_minor
+        notional = int(round(qty * risk_price))
         metrics: Dict[str, int] = {"price_minor": price_minor, "notional_minor": notional}
+        cash_required = notional
+        if paper_settlement:
+            gross, fee = paper_settlement.notional_minor, paper_settlement.fee_minor
+            metrics.update({"paper_settlement_price_minor": paper_settlement.price_minor,
+                            "paper_settlement_notional_minor": gross,
+                            "paper_settlement_fee_minor": fee,
+                            "risk_price_minor": risk_price})
+            if gross <= 0:
+                reasons.append("paper_notional_nonpositive")
+            if side == "sell" and gross <= fee:
+                reasons.append("paper_sell_net_nonpositive")
+            cash_required = max(notional, gross + fee)
+            if max(paper_settlement.price_minor, gross, fee, notional,
+                   gross + fee if side == "buy" else gross) > MAX_SQLITE_INTEGER:
+                reasons.append("paper_settlement_out_of_range")
 
         if _state(self.conn, "emergency_stop", "false") == "true":
             reasons.append("emergency_stop_active")
@@ -117,16 +138,28 @@ class RiskEngine:
         max_pos = _limit(self.conn, "symbol", symbol)
         metrics["max_position_notional_minor"] = max_pos
         if side == "sell":
-            if current_qty <= 0 or qty > current_qty + 1e-9:
+            exceeds_position = qty > current_qty if paper_settlement else qty > current_qty + 1e-9
+            if current_qty <= 0 or exceeds_position:
                 reasons.append(f"insufficient_position:{current_qty}")
-            projected_notional = int(round((current_qty - qty) * price_minor))
+            projected_notional = int(round((current_qty - qty) * risk_price))
         else:
-            projected_notional = int(round((current_qty + qty) * price_minor))
+            projected_notional = int(round((current_qty + qty) * risk_price))
         if max_pos and projected_notional > max_pos:
             reasons.append(f"max_position_notional_exceeded:{projected_notional}>{max_pos}")
 
         max_open = _limit(self.conn, "global", "max_open_orders")
-        open_count = self.conn.execute("SELECT COUNT(*) AS c FROM orders WHERE status IN ('accepted','proposed')").fetchone()["c"]
+        if current_paper_order_id is None:
+            open_count = self.conn.execute(
+                "SELECT COUNT(*) AS c FROM orders WHERE status IN ('accepted','proposed')"
+            ).fetchone()["c"]
+        else:
+            # The current proposed paper row has been inserted for auditing but
+            # is not an already occupied slot. Existing proposals still count.
+            open_count = self.conn.execute(
+                "SELECT COUNT(*) AS c FROM orders WHERE status IN ('accepted','proposed') "
+                "AND NOT (id = ? AND mode = 'paper' AND status = 'proposed')",
+                (current_paper_order_id,),
+            ).fetchone()["c"]
         metrics["open_orders"] = open_count
         metrics["max_open_orders"] = max_open
         if max_open and open_count >= max_open:
@@ -182,11 +215,13 @@ class RiskEngine:
         min_reserve = _limit(self.conn, "global", "min_reserve_minor")
         if side == "buy":
             cash = int(status["cash_minor"])
-            after = cash - notional
+            after = cash - cash_required
             metrics["cash_after_minor"] = after
             metrics["min_reserve_minor"] = min_reserve
-            if notional > cash:
-                reasons.append(f"insufficient_cash:{notional}>{cash}")
+            if paper_settlement:
+                metrics["paper_cash_required_minor"] = cash_required
+            if cash_required > cash:
+                reasons.append(f"insufficient_cash:{cash_required}>{cash}")
             elif min_reserve and after < min_reserve:
                 reasons.append(f"min_reserve_breached:{after}<{min_reserve}")
 

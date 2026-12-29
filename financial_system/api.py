@@ -31,7 +31,7 @@ from .ledger import LedgerService
 from .marketdata import SimulatedMarketData
 from .policy import PolicyEngine
 from .portfolio import PortfolioService
-from .risk import RiskEngine
+from .risk import RiskEngine, get_limits
 from .service import SystemService
 from .store_audit import ApiError, audit, verify_audit_chain
 from .trading import TradingService
@@ -526,7 +526,7 @@ class App:
             return risk.risk_status()
         if path == "/api/v1/risk/limits" and method == "GET":
             require(s, "viewer")
-            return {"limits": risk.get_limits(conn)}
+            return {"limits": get_limits(conn)}
         if path == "/api/v1/risk/limits" and method == "PUT":
             policy.evaluate_limit_change(s, proposed_by=str(b.get("proposed_by", "human")))
             return risk.set_limit(b.get("scope"), b.get("key"), b.get("value_minor"), s["email"])

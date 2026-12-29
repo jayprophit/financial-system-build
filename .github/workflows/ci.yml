@@ -20,6 +20,23 @@ jobs:
       - name: Financial system full-stack tests (API, ledger, risk, policy, dashboard)
         run: python3 -m unittest discover -s tests_app -t tests_app -v
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Execute dashboard startup regressions
+        run: node --test tests_js/dashboard_startup.test.cjs
+
+      - name: Install browser test driver
+        run: python3 -m pip install playwright==1.62.0
+
+      - name: Execute real Chromium PAPER dashboard qualification
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium)"
+          "$CHROME" --version
+          python3 -m tests_browser.dashboard_chromium --chromium "$CHROME" | tee dashboard-browser.log
+
       - name: Build the financial system knowledge base
         run: python3 scripts/build_financial_knowledge.py --out demo-knowledge --showcase demo-showcase
 
@@ -35,6 +52,22 @@ jobs:
           assert sorted(fresh) == show["block_ids"], "block ids differ from knowledge/financial-system/showcase.json"
           assert show["verification"]["result"] == "PASS"
           assert set(show["legacy_ids_preserved"]) == {"FIN-0001", "FIN-0002", "FIN-0003", "FIN-0004", "FIN-0005"}
+          fresh_requirements = json.load(open("demo-knowledge/registries/requirements.json"))
+          assert sorted(fresh_requirements) == show["requirement_ids"], "requirement ids differ from committed showcase"
+          from pathlib import PurePosixPath, PureWindowsPath
+          def inspect_locations(value):
+              if isinstance(value, dict):
+                  for key, item in value.items():
+                      if key == "original_location":
+                          assert isinstance(item, str)
+                          assert not (PurePosixPath(item).is_absolute() or PureWindowsPath(item).is_absolute()), "absolute machine path in public showcase"
+                      else:
+                          inspect_locations(item)
+              elif isinstance(value, list):
+                  for item in value:
+                      inspect_locations(item)
+          inspect_locations(json.load(open("knowledge/financial-system/reports/coverage.json")))
+          inspect_locations(json.load(open("demo-showcase/reports/coverage.json")))
           print("showcase block ids match:", len(fresh))
           PY
 
@@ -66,6 +99,7 @@ jobs:
         with:
           name: financial-system-build-reports
           path: |
+            dashboard-browser.log
             demo-knowledge/reports/coverage.md
             demo-knowledge/traceability/matrix.md
             demo-knowledge/verification/verification_report.md
