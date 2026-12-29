@@ -5,20 +5,20 @@
   "financial_system/"
  ],
  "registry_counts": {
-  "SRC": 40,
+  "SRC": 51,
   "DOC": 0,
   "RES": 0,
-  "KNW": 127,
-  "BLK": 625,
-  "REQ": 127,
+  "KNW": 146,
+  "BLK": 745,
+  "REQ": 164,
   "CAP": 102,
   "FTR": 0,
-  "FNC": 170,
+  "FNC": 226,
   "MEC": 0,
-  "ARC": 28,
+  "ARC": 29,
   "SYS": 0,
   "MOD": 0,
-  "CMP": 20,
+  "CMP": 21,
   "APP": 0,
   "SVC": 0,
   "API": 0,
@@ -44,9 +44,9 @@
   "SIM": 0,
   "BEN": 0,
   "EVD": 1,
-  "RSK": 4,
+  "RSK": 5,
   "ISS": 0,
-  "GAP": 10,
+  "GAP": 12,
   "ADR": 2,
   "EXP": 0,
   "FLR": 0,
@@ -55,7 +55,7 @@
   "WPK": 3,
   "VRF": 1,
   "LRN": 0,
-  "REL": 3760
+  "REL": 4436
  },
  "block_ids": [
   "BLK-000001",
@@ -682,7 +682,127 @@
   "BLK-000622",
   "BLK-000623",
   "BLK-000624",
-  "BLK-000625"
+  "BLK-000625",
+  "BLK-000626",
+  "BLK-000627",
+  "BLK-000628",
+  "BLK-000629",
+  "BLK-000630",
+  "BLK-000631",
+  "BLK-000632",
+  "BLK-000633",
+  "BLK-000634",
+  "BLK-000635",
+  "BLK-000636",
+  "BLK-000637",
+  "BLK-000638",
+  "BLK-000639",
+  "BLK-000640",
+  "BLK-000641",
+  "BLK-000642",
+  "BLK-000643",
+  "BLK-000644",
+  "BLK-000645",
+  "BLK-000646",
+  "BLK-000647",
+  "BLK-000648",
+  "BLK-000649",
+  "BLK-000650",
+  "BLK-000651",
+  "BLK-000652",
+  "BLK-000653",
+  "BLK-000654",
+  "BLK-000655",
+  "BLK-000656",
+  "BLK-000657",
+  "BLK-000658",
+  "BLK-000659",
+  "BLK-000660",
+  "BLK-000661",
+  "BLK-000662",
+  "BLK-000663",
+  "BLK-000664",
+  "BLK-000665",
+  "BLK-000666",
+  "BLK-000667",
+  "BLK-000668",
+  "BLK-000669",
+  "BLK-000670",
+  "BLK-000671",
+  "BLK-000672",
+  "BLK-000673",
+  "BLK-000674",
+  "BLK-000675",
+  "BLK-000676",
+  "BLK-000677",
+  "BLK-000678",
+  "BLK-000679",
+  "BLK-000680",
+  "BLK-000681",
+  "BLK-000682",
+  "BLK-000683",
+  "BLK-000684",
+  "BLK-000685",
+  "BLK-000686",
+  "BLK-000687",
+  "BLK-000688",
+  "BLK-000689",
+  "BLK-000690",
+  "BLK-000691",
+  "BLK-000692",
+  "BLK-000693",
+  "BLK-000694",
+  "BLK-000695",
+  "BLK-000696",
+  "BLK-000697",
+  "BLK-000698",
+  "BLK-000699",
+  "BLK-000700",
+  "BLK-000701",
+  "BLK-000702",
+  "BLK-000703",
+  "BLK-000704",
+  "BLK-000705",
+  "BLK-000706",
+  "BLK-000707",
+  "BLK-000708",
+  "BLK-000709",
+  "BLK-000710",
+  "BLK-000711",
+  "BLK-000712",
+  "BLK-000713",
+  "BLK-000714",
+  "BLK-000715",
+  "BLK-000716",
+  "BLK-000717",
+  "BLK-000718",
+  "BLK-000719",
+  "BLK-000720",
+  "BLK-000721",
+  "BLK-000722",
+  "BLK-000723",
+  "BLK-000724",
+  "BLK-000725",
+  "BLK-000726",
+  "BLK-000727",
+  "BLK-000728",
+  "BLK-000729",
+  "BLK-000730",
+  "BLK-000731",
+  "BLK-000732",
+  "BLK-000733",
+  "BLK-000734",
+  "BLK-000735",
+  "BLK-000736",
+  "BLK-000737",
+  "BLK-000738",
+  "BLK-000739",
+  "BLK-000740",
+  "BLK-000741",
+  "BLK-000742",
+  "BLK-000743",
+  "BLK-000744",
+  "BLK-000745"
  ],
  "requirement_ids": [
   "REQ-000001",
@@ -811,7 +931,44 @@
   "REQ-000124",
   "REQ-000125",
   "REQ-000126",
-  "REQ-000127"
+  "REQ-000127",
+  "REQ-000128",
+  "REQ-000129",
+  "REQ-000130",
+  "REQ-000131",
+  "REQ-000132",
+  "REQ-000133",
+  "REQ-000134",
+  "REQ-000135",
+  "REQ-000136",
+  "REQ-000137",
+  "REQ-000138",
+  "REQ-000139",
+  "REQ-000140",
+  "REQ-000141",
+  "REQ-000142",
+  "REQ-000143",
+  "REQ-000144",
+  "REQ-000145",
+  "REQ-000146",
+  "REQ-000147",
+  "REQ-000148",
+  "REQ-000149",
+  "REQ-000150",
+  "REQ-000151",
+  "REQ-000152",
+  "REQ-000153",
+  "REQ-000154",
+  "REQ-000155",
+  "REQ-000156",
+  "REQ-000157",
+  "REQ-000158",
+  "REQ-000159",
+  "REQ-000160",
+  "REQ-000161",
+  "REQ-000162",
+  "REQ-000163",
+  "REQ-000164"
  ],
  "legacy_ids_preserved": [
   "FIN-0001",
@@ -822,7 +979,7 @@
  ],
  "implementation_links": [
   {
-   "requirement": "REQ-000123",
+   "requirement": "REQ-000160",
    "legacy_ids": [
     "FIN-0001"
    ],
@@ -832,7 +989,7 @@
    ]
   },
   {
-   "requirement": "REQ-000124",
+   "requirement": "REQ-000161",
    "legacy_ids": [
     "FIN-0002"
    ],
@@ -841,7 +998,7 @@
    ]
   },
   {
-   "requirement": "REQ-000125",
+   "requirement": "REQ-000162",
    "legacy_ids": [
     "FIN-0003"
    ],
@@ -851,7 +1008,7 @@
    ]
   },
   {
-   "requirement": "REQ-000126",
+   "requirement": "REQ-000163",
    "legacy_ids": [
     "FIN-0004"
    ],
@@ -861,7 +1018,7 @@
    ]
   },
   {
-   "requirement": "REQ-000127",
+   "requirement": "REQ-000164",
    "legacy_ids": [
     "FIN-0005"
    ],
@@ -880,154 +1037,198 @@
    "status": "INGESTED"
   },
   "SRC-000003": {
+   "name": "ai-intelligence-blueprint.md",
+   "status": "INGESTED"
+  },
+  "SRC-000004": {
    "name": "core-ledger-diagram.png",
    "status": "INACCESSIBLE"
   },
-  "SRC-000004": {
+  "SRC-000005": {
    "name": "engine-config.yaml",
    "status": "INGESTED"
   },
-  "SRC-000005": {
+  "SRC-000006": {
    "name": "financial-ai-system-build-conversation.md",
    "status": "INGESTED"
   },
-  "SRC-000006": {
+  "SRC-000007": {
    "name": "financial-intelligence-handoff.md",
    "status": "INGESTED"
   },
-  "SRC-000007": {
+  "SRC-000008": {
    "name": "financial-system-specification.md",
    "status": "INGESTED"
   },
-  "SRC-000008": {
+  "SRC-000009": {
    "name": "instrument-map.xlsx",
    "status": "PARTIAL"
   },
-  "SRC-000009": {
+  "SRC-000010": {
    "name": "risk-limits.csv",
    "status": "INGESTED"
   },
-  "SRC-000010": {
+  "SRC-000011": {
    "name": "settlement-controls.pdf",
    "status": "PARTIAL"
   },
-  "SRC-000011": {
+  "SRC-000012": {
    "name": "test-plan.csv",
    "status": "INGESTED"
   },
-  "SRC-000012": {
+  "SRC-000013": {
    "name": "__init__.py",
    "status": "INGESTED"
   },
-  "SRC-000013": {
+  "SRC-000014": {
    "name": "__main__.py",
    "status": "INGESTED"
   },
-  "SRC-000014": {
+  "SRC-000015": {
    "name": "adapters.py",
    "status": "INGESTED"
   },
-  "SRC-000015": {
+  "SRC-000016": {
    "name": "alerts.py",
    "status": "INGESTED"
   },
-  "SRC-000016": {
+  "SRC-000017": {
    "name": "api.py",
    "status": "INGESTED"
   },
-  "SRC-000017": {
+  "SRC-000018": {
    "name": "auth.py",
    "status": "INGESTED"
   },
-  "SRC-000018": {
+  "SRC-000019": {
    "name": "backup.py",
    "status": "INGESTED"
   },
-  "SRC-000019": {
+  "SRC-000020": {
    "name": "db.py",
    "status": "INGESTED"
   },
-  "SRC-000020": {
+  "SRC-000021": {
    "name": "ledger.py",
    "status": "INGESTED"
   },
-  "SRC-000021": {
+  "SRC-000022": {
    "name": "marketdata.py",
    "status": "INGESTED"
   },
-  "SRC-000022": {
+  "SRC-000023": {
    "name": "migrations.py",
    "status": "INGESTED"
   },
-  "SRC-000023": {
+  "SRC-000024": {
    "name": "openapi.json",
    "status": "INGESTED"
   },
-  "SRC-000024": {
+  "SRC-000025": {
    "name": "policy.py",
    "status": "INGESTED"
   },
-  "SRC-000025": {
+  "SRC-000026": {
    "name": "portfolio.py",
    "status": "INGESTED"
   },
-  "SRC-000026": {
+  "SRC-000027": {
    "name": "reconcile.py",
    "status": "INGESTED"
   },
-  "SRC-000027": {
+  "SRC-000028": {
    "name": "reports.py",
    "status": "INGESTED"
   },
-  "SRC-000028": {
+  "SRC-000029": {
    "name": "risk.py",
    "status": "INGESTED"
   },
-  "SRC-000029": {
+  "SRC-000030": {
    "name": "service.py",
    "status": "INGESTED"
   },
-  "SRC-000030": {
+  "SRC-000031": {
    "name": "store_audit.py",
    "status": "INGESTED"
   },
-  "SRC-000031": {
+  "SRC-000032": {
    "name": "strategy.py",
    "status": "INGESTED"
   },
-  "SRC-000032": {
+  "SRC-000033": {
    "name": "trading.py",
    "status": "INGESTED"
   },
-  "SRC-000033": {
+  "SRC-000034": {
    "name": "yieldcalc.py",
    "status": "INGESTED"
   },
-  "SRC-000034": {
-   "name": "001_init.sql",
-   "status": "INGESTED"
-  },
   "SRC-000035": {
-   "name": "002_fullstack.sql",
+   "name": "__init__.py",
    "status": "INGESTED"
   },
   "SRC-000036": {
-   "name": "003_risk_mfa.sql",
+   "name": "backtest.py",
    "status": "INGESTED"
   },
   "SRC-000037": {
-   "name": "app.js",
+   "name": "features.py",
    "status": "INGESTED"
   },
   "SRC-000038": {
-   "name": "index.html",
+   "name": "knowledge.py",
    "status": "INGESTED"
   },
   "SRC-000039": {
-   "name": "styles.css",
+   "name": "models.py",
    "status": "INGESTED"
   },
   "SRC-000040": {
+   "name": "optimizer.py",
+   "status": "INGESTED"
+  },
+  "SRC-000041": {
+   "name": "regime.py",
+   "status": "INGESTED"
+  },
+  "SRC-000042": {
+   "name": "riskforecast.py",
+   "status": "INGESTED"
+  },
+  "SRC-000043": {
+   "name": "service.py",
+   "status": "INGESTED"
+  },
+  "SRC-000044": {
+   "name": "001_init.sql",
+   "status": "INGESTED"
+  },
+  "SRC-000045": {
+   "name": "002_fullstack.sql",
+   "status": "INGESTED"
+  },
+  "SRC-000046": {
+   "name": "003_risk_mfa.sql",
+   "status": "INGESTED"
+  },
+  "SRC-000047": {
+   "name": "004_ai.sql",
+   "status": "INGESTED"
+  },
+  "SRC-000048": {
+   "name": "app.js",
+   "status": "INGESTED"
+  },
+  "SRC-000049": {
+   "name": "index.html",
+   "status": "INGESTED"
+  },
+  "SRC-000050": {
+   "name": "styles.css",
+   "status": "INGESTED"
+  },
+  "SRC-000051": {
    "name": "legacy-financial-requirements.json",
    "status": "INGESTED"
   }
@@ -1038,48 +1239,48 @@
  },
  "coverage": {
   "source_ingestion_coverage": {
-   "numerator": 39,
-   "denominator": 39,
+   "numerator": 50,
+   "denominator": 50,
    "unit": "items",
    "percent": 100.0,
    "scope": "all non-binary sources discovered in this build",
    "method": "sources with an archived copy and successfully parsed text / non-binary sources discovered"
   },
   "extraction_coverage": {
-   "numerator": 33,
-   "denominator": 39,
+   "numerator": 42,
+   "denominator": 50,
    "unit": "items",
-   "percent": 84.6,
+   "percent": 84.0,
    "scope": "parsed text sources",
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 625,
-   "denominator": 625,
+   "numerator": 745,
+   "denominator": 745,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 625,
-   "denominator": 625,
+   "numerator": 745,
+   "denominator": 745,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",
    "method": "blocks mapped to at least one of the 40 protocol architecture layers / all blocks"
   },
   "architecture_layer_breadth": {
-   "numerator": 28,
+   "numerator": 29,
    "denominator": 40,
    "unit": "items",
-   "percent": 70.0,
+   "percent": 72.5,
    "scope": "40 protocol architecture layers",
    "method": "layers referenced by at least one block / 40 layers"
   },
   "specification_coverage": {
-   "numerator": 117,
-   "denominator": 117,
+   "numerator": 152,
+   "denominator": 152,
    "unit": "items",
    "percent": 100.0,
    "scope": "source-defined (non-proposed) requirements",
@@ -1087,15 +1288,15 @@
   },
   "implementation_coverage": {
    "numerator": 5,
-   "denominator": 117,
+   "denominator": 152,
    "unit": "items",
-   "percent": 4.3,
+   "percent": 3.3,
    "scope": "source-defined requirements",
    "method": "requirements with a linked implementation reference or IMPLEMENTS/SATISFIES edge / source-defined requirements"
   },
   "integration_coverage": {
    "numerator": 0,
-   "denominator": 117,
+   "denominator": 152,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -1103,7 +1304,7 @@
   },
   "testing_coverage": {
    "numerator": 0,
-   "denominator": 117,
+   "denominator": 152,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -1111,7 +1312,7 @@
   },
   "independent_verification_coverage": {
    "numerator": 0,
-   "denominator": 117,
+   "denominator": 152,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -1119,7 +1320,7 @@
   },
   "acceptance_coverage": {
    "numerator": 0,
-   "denominator": 117,
+   "denominator": 152,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",

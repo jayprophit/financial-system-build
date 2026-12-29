@@ -18,6 +18,8 @@ from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlsplit
 
 from . import __version__
+from .ai import models as ai_models
+from .ai.service import AIIntelligenceService
 from .alerts import acknowledge_alert, list_alerts
 from .auth import (authenticate, create_user, list_users, login, logout, mfa_activate,
                    mfa_disable, mfa_enroll, mfa_status, require, set_user_disabled, set_user_role)
@@ -267,6 +269,95 @@ class App:
             return trading.evaluate_protections(s)
         if path == "/api/v1/risk/circuit-breaker/reset" and method == "POST":
             return risk.reset_circuit_breaker(s, str(b.get("reason", "")))
+
+        # ---- AI Intelligence engine
+        if path == "/api/v1/ai/status" and method == "GET":
+            require(s, "viewer")
+            return AIIntelligenceService(conn).status()
+        m = re.fullmatch(r"/api/v1/ai/features/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            from .ai.features import feature_vector
+            return feature_vector(conn, m.group(1))
+        m = re.fullmatch(r"/api/v1/ai/regime/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            from .ai.regime import regime_for
+            return regime_for(conn, m.group(1))
+        m = re.fullmatch(r"/api/v1/ai/analyze/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return AIIntelligenceService(conn).analyze(m.group(1))
+        m = re.fullmatch(r"/api/v1/ai/risk-forecast/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            from .ai.riskforecast import forecast
+            return forecast(conn, m.group(1))
+        if path == "/api/v1/ai/optimize" and method == "GET":
+            require(s, "viewer")
+            return AIIntelligenceService(conn).optimize()
+        if path == "/api/v1/ai/attribution" and method == "GET":
+            require(s, "viewer")
+            return AIIntelligenceService(conn).attribution()
+        if path == "/api/v1/ai/hypotheses" and method == "GET":
+            require(s, "viewer")
+            return {"hypotheses": AIIntelligenceService(conn).hypotheses()}
+        if path == "/api/v1/ai/backtests" and method == "GET":
+            require(s, "viewer")
+            from .ai.backtest import list_backtests
+            return {"backtests": list_backtests(conn)}
+        if path == "/api/v1/ai/backtests" and method == "POST":
+            require(s, "viewer")
+            return AIIntelligenceService(conn).run_backtest(
+                s, b.get("strategy"), b.get("symbol"), days=b.get("days", 180),
+                fee_bps=b.get("fee_bps", 10), slippage_bps=b.get("slippage_bps", 5),
+                spread_bps=b.get("spread_bps", 5), capital_minor=b.get("capital_minor", 100000),
+                dca_daily_minor=b.get("dca_daily_minor"))
+        if path == "/api/v1/ai/experiments" and method == "POST":
+            require(s, "trader")
+            return AIIntelligenceService(conn).train_challenger(
+                s, b.get("symbol"), name=str(b.get("name", "")), lookback=b.get("lookback", 400), seed=b.get("seed", 42))
+        if path == "/api/v1/ai/models" and method == "GET":
+            require(s, "viewer")
+            return {"models": ai_models.list_models(conn, status=ctx.query.get("status") or None)}
+        m = re.fullmatch(r"/api/v1/ai/models/(\d+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return ai_models.get(conn, int(m.group(1)))
+        m = re.fullmatch(r"/api/v1/ai/models/(\d+)/promote", path)
+        if m and method == "POST":
+            return ai_models.promote(conn, s, int(m.group(1)), reason=str(b.get("reason", "")))
+        if path == "/api/v1/ai/proposals" and method == "GET":
+            require(s, "viewer")
+            return {"proposals": AIIntelligenceService(conn).list_proposals()}
+        if path == "/api/v1/ai/proposals" and method == "POST":
+            require(s, "trader")
+            return AIIntelligenceService(conn).propose(s, b.get("symbol"), side=b.get("side"), mode=b.get("mode", "paper"),
+                                                       notional_minor=b.get("notional_minor"), qty=b.get("qty"))
+        m = re.fullmatch(r"/api/v1/ai/proposals/(\d+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return AIIntelligenceService(conn).get_proposal(int(m.group(1)))
+        m = re.fullmatch(r"/api/v1/ai/proposals/(\d+)/approve", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return AIIntelligenceService(conn).approve(s, int(m.group(1)))
+        m = re.fullmatch(r"/api/v1/ai/proposals/(\d+)/reject", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return AIIntelligenceService(conn).reject(s, int(m.group(1)), reason=str(b.get("reason", "")))
+        m = re.fullmatch(r"/api/v1/ai/proposals/(\d+)/execute", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return AIIntelligenceService(conn).execute(s, int(m.group(1)))
+        if path == "/api/v1/ai/ask" and method == "POST":
+            require(s, "viewer")
+            limit = int(b.get("limit", 5)) if isinstance(b.get("limit", 5), int) else 5
+            return AIIntelligenceService(conn).ask(b.get("question"), limit=limit)
+        m = re.fullmatch(r"/api/v1/ai/research/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return AIIntelligenceService(conn).research(m.group(1))
 
         # ---- observability / meta
         if path == "/api/v1/metrics" and method == "GET":

@@ -13,7 +13,7 @@ docker compose up -d          # stop: docker compose down
 | Check | Command | Expected |
 | --- | --- | --- |
 | Liveness | `curl -s localhost:8080/api/v1/health` | `"status":"ok"`, `"live_adapter":"not-connected"` |
-| Readiness | `curl -s localhost:8080/api/v1/ready` | `"ready":true`, migrations `001_init, 002_fullstack, 003_risk_mfa` |
+| Readiness | `curl -s localhost:8080/api/v1/ready` | `"ready":true`, migrations `001_init, 002_fullstack, 003_risk_mfa, 004_ai` |
 | Audit chain | `GET /api/v1/audit/verify` (auth) | `"valid":true` |
 | Metrics | `GET /api/v1/metrics` (auth) | counters + uptime |
 

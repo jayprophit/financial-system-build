@@ -1,5 +1,22 @@
 # Changelog
 
+## 3.0.0 — 2026-12-29
+
+Financial AI system built from the documents derived from the analysed AI chat feeds.
+
+### Added
+- `financial_system/ai/` package (stdlib only, deterministic, offline):
+  - deterministic features with no look-ahead; rule-based regime + anomaly classification with reasons
+  - reproducible logistic direction model, experiment log, champion/challenger registry, admin-only promotion (first model per name bootstraps as champion)
+  - realistic backtester (`momentum`, `mean_reversion`, `dca`, `buy_hold`) with fees/spread/slippage, next-day execution lag, chronological out-of-sample split, bias-guard list and full metrics
+  - historical VaR95/VaR99/CVaR95 forecast; FIFO P&L attribution; inverse-volatility allocation proposal capped by risk limits
+  - extractive TF-IDF retrieval with citations over the analysed chat-feed documents and generated specs ("ask" + deterministic research notes); explicitly not an LLM
+  - AI proposals with rationale, regime, confidence, citations, deterministic risk preview and policy preview; **human approval required**; execution routed through the existing risk and policy gates as `proposed_by="ai"`; live proposals need an admin and remain refused while no live adapter is connected
+- `sources/ai-intelligence-blueprint.md` — AI subsystem blueprint traced to handoff requirements 4–9, 20, 22, 25, 26, 32.
+- Migration `004_ai` (`ai_models`, `ai_experiments`, `ai_proposals`, `ai_backtests`).
+- `/api/v1/ai/*` endpoints + OpenAPI 3.1 entries; **AI tab** in the dashboard (analysis, proposals with approve/reject/execute, model training & promotion, backtests, document Q&A, optimiser, attribution).
+- `docs/AI_SYSTEM.md`; 21 new tests (89 financial-system tests; 148 total); knowledge base rebuilt including the blueprint and AI code.
+
 ## 2.2.0 — 2026-12-29
 
 Finishing pass — the remaining financial-system controls and operations.

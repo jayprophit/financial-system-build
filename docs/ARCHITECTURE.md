@@ -122,6 +122,7 @@ The engine is unchanged in design from the Universal Document-to-Architecture Pr
 | Financial domain specification extracted and registered | Done — 127 requirements, 532 building blocks, traceability matrix |
 | Ledger, risk (incl. drawdown circuit breaker + concentration + protections), policy, trading, portfolio, system, reconciliation, strategy, alerts, reports, backup services implemented | Done, with 68 full-stack tests |
 | TOTP MFA, exchange-adapter contract (Null default + Simulated sandbox), online backup/restore | Done |
+| AI Intelligence engine (features, regime, reproducible models, backtests, proposals with human approval, retrieval over analysed chat-feed documents) | Done — see `docs/AI_SYSTEM.md` |
 | Ops surface | Migrations runner, readiness/metrics endpoints, OpenAPI 3.1, Dockerfile/compose, security headers, structured request logs |
 | REST API + dashboard | Done, tested over real HTTP |
 | Legacy `FIN` identifiers preserved and linked to code | Done (5/5 linked; implementation coverage honestly 4.3%) |

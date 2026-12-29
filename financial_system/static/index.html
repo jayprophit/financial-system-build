@@ -31,6 +31,7 @@
   <button data-tab="ledger">Ledger</button>
   <button data-tab="trading">Trading</button>
   <button data-tab="risk">Risk &amp; Alerts</button>
+  <button data-tab="ai">AI</button>
   <button data-tab="strategies">Strategies</button>
   <button data-tab="governance">Governance</button>
   <button data-tab="simulator">Simulator</button>
@@ -120,6 +121,61 @@
       <pre id="cbResult" class="hide"></pre>
     </div>
     <div class="card wide"><h2>Alerts</h2><div id="alerts"></div></div>
+  </section>
+
+  <!-- AI Intelligence -->
+  <section class="tab hide" data-tab="ai">
+    <div class="card"><h2>AI analysis</h2>
+      <div class="grid2">
+        <label>Symbol<select id="aisym"></select></label>
+        <label>&nbsp;<button id="aiAnalyzeBtn">Analyze regime &amp; forecast</button></label>
+      </div>
+      <pre id="aiAnalysis" class="hide"></pre>
+    </div>
+    <div class="card"><h2>AI proposal (proposes only)</h2>
+      <div class="grid2">
+        <label>Symbol<select id="aipsym"></select></label>
+        <label>Mode<select id="aipmode"><option value="paper">paper</option><option value="live">live</option></select></label>
+        <label>Side<select id="aipside"><option value="">auto (model/regime)</option><option value="buy">buy</option><option value="sell">sell</option></select></label>
+        <label>Notional (minor, optional)<input id="aipnotional" type="number" placeholder="default 5% equity"></label>
+      </div>
+      <button id="aiProposeBtn">Generate AI proposal</button>
+      <pre id="aiProposalResult" class="hide"></pre>
+    </div>
+    <div class="card"><h2>AI models (champion / challenger)</h2>
+      <div class="grid2">
+        <label>Symbol<select id="aitrainsym"></select></label>
+        <label>Name<input id="aitrainname" placeholder="btc-direction"></label>
+        <label>Lookback days<input id="aitrainlookback" type="number" value="400"></label>
+        <label>Seed<input id="aitrainseed" type="number" value="42"></label>
+      </div>
+      <button id="aiTrainBtn">Train challenger (reproducible)</button>
+      <pre id="aiTrainResult" class="hide"></pre>
+    </div>
+    <div class="card"><h2>Backtest (realistic, simulated)</h2>
+      <div class="grid2">
+        <label>Strategy<select id="aibtstrategy"><option value="momentum">momentum</option><option value="mean_reversion">mean_reversion</option><option value="dca">dca</option><option value="buy_hold">buy_hold</option></select></label>
+        <label>Symbol<select id="aibtsym"></select></label>
+        <label>Days<input id="aibtdays" type="number" value="180"></label>
+        <label>Fee bps<input id="aibtfee" type="number" value="10"></label>
+      </div>
+      <button id="aiBacktestBtn">Run backtest</button>
+      <pre id="aiBacktestResult" class="hide"></pre>
+    </div>
+    <div class="card wide"><h2>AI proposals</h2><div id="aiProposals"></div></div>
+    <div class="card wide"><h2>Models registry</h2><div id="aiModels"></div></div>
+    <div class="card"><h2>Ask the analysed chat-feed documents</h2>
+      <label>Question<input id="aiQuestion" placeholder="Why must AI propose only?"></label>
+      <button id="aiAskBtn">Retrieve passages</button>
+      <pre id="aiAskResult" class="hide"></pre>
+    </div>
+    <div class="card"><h2>Allocation proposal &amp; attribution</h2>
+      <div class="grid2">
+        <button id="aiOptimizeBtn" class="secondary">Optimise allocation (proposal only)</button>
+        <button id="aiAttributionBtn" class="secondary">P&amp;L attribution</button>
+      </div>
+      <pre id="aiPortfolioResult" class="hide"></pre>
+    </div>
   </section>
 
   <!-- Strategies -->

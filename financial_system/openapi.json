@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Financial System Build API",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Genesis Financial Intelligence System working slice. LIVE trading is disabled by default, no live exchange adapter is connected, and market data is simulated. Nothing here is a guarantee of returns."
  },
  "servers": [
@@ -509,6 +509,112 @@
   "/api/v1/risk/circuit-breaker/reset": {
    "post": {
     "summary": "Reset the drawdown circuit breaker (admin, audited)"
+   }
+  },
+  "/api/v1/ai/status": {
+   "get": {
+    "summary": "AI engine status, guardrails and disclaimer"
+   }
+  },
+  "/api/v1/ai/features/{symbol}": {
+   "get": {
+    "summary": "Deterministic features (no look-ahead)"
+   }
+  },
+  "/api/v1/ai/regime/{symbol}": {
+   "get": {
+    "summary": "Regime + anomaly classification with reasons"
+   }
+  },
+  "/api/v1/ai/analyze/{symbol}": {
+   "get": {
+    "summary": "Features + regime + risk forecast + model prediction"
+   }
+  },
+  "/api/v1/ai/risk-forecast/{symbol}": {
+   "get": {
+    "summary": "Historical VaR95/VaR99/CVaR95 on simulated history"
+   }
+  },
+  "/api/v1/ai/optimize": {
+   "get": {
+    "summary": "Inverse-volatility allocation proposal (no orders)"
+   }
+  },
+  "/api/v1/ai/attribution": {
+   "get": {
+    "summary": "FIFO realised + unrealised P&L attribution by symbol"
+   }
+  },
+  "/api/v1/ai/hypotheses": {
+   "get": {
+    "summary": "Deterministic strategy hypotheses"
+   }
+  },
+  "/api/v1/ai/backtests": {
+   "get": {
+    "summary": "AI backtest runs"
+   },
+   "post": {
+    "summary": "Run a realistic simulated backtest with bias guards"
+   }
+  },
+  "/api/v1/ai/experiments": {
+   "post": {
+    "summary": "Train a reproducible challenger model (trader+)"
+   }
+  },
+  "/api/v1/ai/models": {
+   "get": {
+    "summary": "Model registry (champion/challenger/archived)"
+   }
+  },
+  "/api/v1/ai/models/{id}": {
+   "get": {
+    "summary": "Model detail with weights and metrics"
+   }
+  },
+  "/api/v1/ai/models/{id}/promote": {
+   "post": {
+    "summary": "Promote a model to champion (admin)"
+   }
+  },
+  "/api/v1/ai/proposals": {
+   "get": {
+    "summary": "AI proposals"
+   },
+   "post": {
+    "summary": "AI generates an order proposal with risk+policy preview (trader+); AI proposes only"
+   }
+  },
+  "/api/v1/ai/proposals/{id}": {
+   "get": {
+    "summary": "Proposal detail with rationale, citations and previews"
+   }
+  },
+  "/api/v1/ai/proposals/{id}/approve": {
+   "post": {
+    "summary": "Human approval of an AI proposal (trader+)"
+   }
+  },
+  "/api/v1/ai/proposals/{id}/reject": {
+   "post": {
+    "summary": "Reject an AI proposal (trader+)"
+   }
+  },
+  "/api/v1/ai/proposals/{id}/execute": {
+   "post": {
+    "summary": "Execute an approved proposal through risk+policy gates as proposed_by=ai (live requires admin)"
+   }
+  },
+  "/api/v1/ai/ask": {
+   "post": {
+    "summary": "Extractive retrieval over the analysed chat-feed documents with citations"
+   }
+  },
+  "/api/v1/ai/research/{symbol}": {
+   "get": {
+    "summary": "Composed research note with citations (deterministic, not advice)"
    }
   }
  }

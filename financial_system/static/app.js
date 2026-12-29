@@ -55,6 +55,7 @@ async function enterApp() {
   S.instruments = inst.instruments;
   const opts = S.instruments.filter((i) => i.asset_class !== "cash").map((i) => `<option value="${esc(i.symbol)}">${esc(i.symbol)} — ${esc(i.name)}</option>`).join("");
   el("osym").innerHTML = opts; el("bsym").innerHTML = opts; el("psym").innerHTML = opts;
+  ["aisym", "aipsym", "aitrainsym", "aibtsym"].forEach((id) => { if (el(id)) el(id).innerHTML = opts; });
   await refreshAll();
 }
 if (S.token) enterApp().catch(() => { S.token = ""; el("loginView").classList.remove("hide"); });
@@ -70,7 +71,9 @@ async function refreshAll() {
       api("GET", "/api/v1/backtests"), api("GET", "/api/v1/journal-entries"), api("GET", "/api/v1/audit/verify"),
       api("GET", "/api/v1/audit?limit=15")];
     if (S.user && S.user.role === "admin") reqs.push(api("GET", "/api/v1/users")); else reqs.push(Promise.resolve({ users: [] }));
-    const [health, ready, state, portfolio, risk, limits, accounts, trial, bs, orders, alerts, strategies, backtests, entries, auditV, audit, users] = await Promise.all(reqs);
+    reqs.push(api("GET", "/api/v1/ai/proposals").catch(() => ({ proposals: [] })));
+    reqs.push(api("GET", "/api/v1/ai/models").catch(() => ({ models: [] })));
+    const [health, ready, state, portfolio, risk, limits, accounts, trial, bs, orders, alerts, strategies, backtests, entries, auditV, audit, users, aiProps, aiMods] = await Promise.all(reqs);
     S.state = state; S.strategies = strategies.strategies;
     badge(el("bMode"), "mode: " + state.mode, state.mode === "live" ? "danger" : "ok");
     badge(el("bLive"), "live: " + (state.live_enabled ? "ENABLED" : "disabled"), state.live_enabled ? "warn" : "ok");
@@ -150,6 +153,20 @@ async function refreshAll() {
 
     el("users").innerHTML = S.user.role === "admin" ? table([["#", (u) => u.id], ["Email", (u) => u.email], ["Role", (u) => u.role],
       ["Disabled", (u) => u.disabled ? "yes" : "no"]], users.users) : "<p class='small'>Administrator role required.</p>";
+
+    el("aiProposals").innerHTML = aiProps.proposals.length ? table([["#", (p) => p.id], ["Symbol", (p) => p.symbol], ["Side", (p) => p.side],
+      ["Qty", (p) => p.qty], ["Mode", (p) => p.mode], ["Regime", (p) => p.regime], ["Conf", (p) => p.confidence],
+      ["Status", (p) => p.status], ["Order", (p) => p.order_id || "—"], ["Actions", (p) => {
+        let b = "";
+        if (p.status === "proposed") b += `<button class="secondary" data-ai="approve" data-id="${p.id}">Approve</button> <button class="secondary" data-ai="reject" data-id="${p.id}">Reject</button> `;
+        if (p.status === "approved") b += `<button data-ai="execute" data-id="${p.id}">Execute</button> `;
+        if (p.rationale) b += `<span class="small" title="${esc(p.rationale)}">ℹ rationale</span>`;
+        return b;
+      }]], aiProps.proposals) : "<p class='small'>No AI proposals yet.</p>";
+    el("aiModels").innerHTML = aiMods.models.length ? table([["#", (m) => m.id], ["Name", (m) => m.name], ["v", (m) => m.version],
+      ["Kind", (m) => m.kind], ["Status", (m) => m.status], ["Val accuracy", (m) => m.metrics.validation.accuracy],
+      ["Seed", (m) => m.seed], ["Data hash", (m) => (m.data_hash || "").slice(0, 10)], ["Actions", (m) =>
+        (m.status === "challenger" && S.user.role === "admin") ? `<button class="secondary" data-ai-promote="${m.id}">Promote</button>` : ""]], aiMods.models) : "<p class='small'>No models trained yet.</p>";
 
     if (active === "admin") {
       const m = await api("GET", "/api/v1/metrics");
@@ -275,4 +292,55 @@ el("mfaActivateBtn").addEventListener("click", async () => {
 el("mfaDisableBtn").addEventListener("click", async () => {
   try { show("mfaResult", await api("POST", "/api/v1/auth/mfa/disable", { totp_code: el("mfaCode").value })); await refreshAll(); }
   catch (e) { show("mfaResult", "Error: " + e.message); }
+});
+
+// ---------------------------------------------------------------- AI Intelligence
+el("aiAnalyzeBtn").addEventListener("click", async () => {
+  try { show("aiAnalysis", await api("GET", `/api/v1/ai/analyze/${encodeURIComponent(el("aisym").value)}`)); }
+  catch (e) { show("aiAnalysis", "Error: " + e.message); }
+});
+el("aiProposeBtn").addEventListener("click", async () => {
+  try {
+    const body = { symbol: el("aipsym").value, mode: el("aipmode").value };
+    if (el("aipside").value) body.side = el("aipside").value;
+    if (el("aipnotional").value) body.notional_minor = parseInt(el("aipnotional").value, 10);
+    show("aiProposalResult", await api("POST", "/api/v1/ai/proposals", body)); await refreshAll();
+  } catch (e) { show("aiProposalResult", "Error: " + e.message); }
+});
+el("aiTrainBtn").addEventListener("click", async () => {
+  try {
+    show("aiTrainResult", await api("POST", "/api/v1/ai/experiments", { symbol: el("aitrainsym").value,
+      name: el("aitrainname").value, lookback: parseInt(el("aitrainlookback").value, 10), seed: parseInt(el("aitrainseed").value, 10) }));
+    await refreshAll();
+  } catch (e) { show("aiTrainResult", "Error: " + e.message); }
+});
+el("aiBacktestBtn").addEventListener("click", async () => {
+  try {
+    show("aiBacktestResult", await api("POST", "/api/v1/ai/backtests", { strategy: el("aibtstrategy").value,
+      symbol: el("aibtsym").value, days: parseInt(el("aibtdays").value, 10), fee_bps: parseInt(el("aibtfee").value, 10) }));
+  } catch (e) { show("aiBacktestResult", "Error: " + e.message); }
+});
+el("aiProposals").addEventListener("click", async (ev) => {
+  const btn = ev.target.closest("button[data-ai]");
+  if (!btn) return;
+  try {
+    const res = await api("POST", `/api/v1/ai/proposals/${btn.dataset.id}/${btn.dataset.ai}`, {});
+    show("aiProposalResult", res); await refreshAll();
+  } catch (e) { show("aiProposalResult", "Error: " + e.message); }
+});
+el("aiModels").addEventListener("click", async (ev) => {
+  const btn = ev.target.closest("button[data-ai-promote]");
+  if (!btn) return;
+  try { show("aiTrainResult", await api("POST", `/api/v1/ai/models/${btn.dataset.aiPromote}/promote`, { reason: "dashboard" })); await refreshAll(); }
+  catch (e) { show("aiTrainResult", "Error: " + e.message); }
+});
+el("aiAskBtn").addEventListener("click", async () => {
+  try { show("aiAskResult", await api("POST", "/api/v1/ai/ask", { question: el("aiQuestion").value })); }
+  catch (e) { show("aiAskResult", "Error: " + e.message); }
+});
+el("aiOptimizeBtn").addEventListener("click", async () => {
+  try { show("aiPortfolioResult", await api("GET", "/api/v1/ai/optimize")); } catch (e) { show("aiPortfolioResult", "Error: " + e.message); }
+});
+el("aiAttributionBtn").addEventListener("click", async () => {
+  try { show("aiPortfolioResult", await api("GET", "/api/v1/ai/attribution")); } catch (e) { show("aiPortfolioResult", "Error: " + e.message); }
 });
