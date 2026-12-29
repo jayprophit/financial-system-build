@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.1.0 — 2026-12-29
+
+Proper executive dashboard.
+
+### Added
+- Migration `005_dashboard` (`equity_snapshots`), automatic snapshot on every fill, `POST /api/v1/portfolio/snapshot`, `GET /api/v1/portfolio/snapshots`, and `GET /api/v1/reports/performance` (TWR, annualised volatility, Sharpe, max drawdown, series; CAGR only with ≥ 1 day of history).
+- Rebuilt dashboard view: hero bar (greeting · auto-refresh 10/30/60s · last-updated · ＋ Snapshot · ■ Emergency stop), six KPI tiles with sparkline and delta chip, equity curve with range selector + performance meta (falls back to simulated BTC market), allocation donut, drawdown gauge + limit-utilisation bars, AI insight card (regime chips, VaR, P(up) bar, Propose trade), persistent watchlist with per-symbol sparklines, market movers (1d/7d/30d), open positions, alerts feed, merged order + audit activity feed, service health.
+- Canvas chart helpers (`drawLine`, `drawSpark`, `drawRiskGauge`, `drawEquityChart`) with HiDPI and theme-aware colours.
+- 6 new tests (101 financial-system tests; 160 total); docs/USER_GUIDE.md dashboard section.
+
 ## 4.0.0 — 2026-12-29
 
 Rich 2026/2027 interface system for the financial AI platform.

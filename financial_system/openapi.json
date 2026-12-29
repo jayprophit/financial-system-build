@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Financial System Build API",
-  "version": "3.0.0",
+  "version": "4.1.0",
   "description": "Genesis Financial Intelligence System working slice. LIVE trading is disabled by default, no live exchange adapter is connected, and market data is simulated. Nothing here is a guarantee of returns."
  },
  "servers": [
@@ -615,6 +615,21 @@
   "/api/v1/ai/research/{symbol}": {
    "get": {
     "summary": "Composed research note with citations (deterministic, not advice)"
+   }
+  },
+  "/api/v1/portfolio/snapshot": {
+   "post": {
+    "summary": "Record an equity snapshot for the dashboard curve (trader+)"
+   }
+  },
+  "/api/v1/portfolio/snapshots": {
+   "get": {
+    "summary": "List equity snapshots"
+   }
+  },
+  "/api/v1/reports/performance": {
+   "get": {
+    "summary": "Performance from equity snapshots (TWR, vol, Sharpe, max drawdown)"
    }
   }
  }

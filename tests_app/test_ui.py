@@ -24,7 +24,7 @@ class TestRichUI(ApiTestCase):
         # shell components
         for marker in ['id="loginView"', 'id="appView"', 'id="tabs"', 'id="toasts"', 'id="drawer"',
                        'id="palette"', 'id="paletteInput"', 'id="themeToggle"', 'id="accentSel"',
-                       'id="marketChart"', 'id="allocationChart"', 'class="aurora"', 'class="bento"',
+                       'id="equityChart"', 'id="allocationChart"', 'id="kpiGrid"', 'id="watchlist"', 'id="movers"', 'id="dashRiskGauge"', 'id="activityFeed"', 'class="aurora"', 'class="bento"',
                        'glass', 'data-tab="ai"', 'data-tab="dashboard"', 'aria-label=']:
             self.assertIn(marker, html, marker)
         # no inline script (CSP script-src 'self'), only external app.js
@@ -55,7 +55,7 @@ class TestRichUI(ApiTestCase):
         status, headers, js = self._get("/static/app.js")
         self.assertEqual(status, 200)
         for marker in ["cycleTheme", "applyAccent", "openPalette", "renderPalette", "toast(", "openDrawer",
-                       "drawMarketChart", "drawAllocation", "devicePixelRatio", "prefers-color-scheme",
+                       "drawEquityChart", "drawAllocation", "drawRiskGauge", "drawSpark", "renderDashboard", "loadDashboardMarket", "devicePixelRatio", "prefers-color-scheme",
                        "/api/v1/reconciliation", "/api/v1/ai/proposals", "/api/v1/ai/backtests",
                        "/api/v1/risk/protections/evaluate", "/api/v1/auth/mfa/enroll",
                        "metaKey", "Escape", "data-tab"]:

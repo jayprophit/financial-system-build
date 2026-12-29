@@ -86,31 +86,98 @@
     <main class="views" id="views">
       <!-- ============================== Dashboard ============================== -->
       <section class="view active" data-tab="dashboard" aria-label="Dashboard">
-        <div id="portfolio"></div>
-        <div class="bento">
-          <div class="card glass span-2">
-            <div class="card-head"><h3>Market pulse <span class="tag sim">simulated</span></h3>
-              <select id="marketSym" class="mini" aria-label="Market symbol"></select></div>
-            <canvas id="marketChart" class="chart tall" height="220" aria-label="Simulated price chart"></canvas>
+        <div class="dash-hero card glass">
+          <div class="hero-text">
+            <h3 id="dashGreeting">Welcome back</h3>
+            <div class="muted small" id="dashSub">Executive overview — portfolio, risk, AI insight, watchlist and activity</div>
           </div>
+          <div class="row gap wrap hero-actions">
+            <label class="mini-field" title="Auto refresh interval"><span>Auto</span>
+              <select id="autoRefreshSel" class="mini" aria-label="Auto refresh">
+                <option value="0">off</option><option value="10">10s</option><option value="30">30s</option><option value="60">60s</option>
+              </select></label>
+            <span class="muted small" id="lastRefresh">—</span>
+            <button id="snapshotBtn" class="btn secondary tiny" type="button">＋ Snapshot</button>
+            <button id="qaStop" class="btn danger tiny" type="button">■ Emergency stop</button>
+          </div>
+        </div>
+
+        <div id="kpiGrid" class="kpi-grid" aria-label="Key performance indicators"></div>
+
+        <div class="bento dash-bento">
+          <div class="card glass span-2">
+            <div class="card-head"><h3>Equity curve</h3>
+              <div class="row gap">
+                <span class="tag" id="equitySourceTag">snapshots</span>
+                <select id="equityRange" class="mini" aria-label="Equity range">
+                  <option value="all">All</option><option value="30">Last 30</option><option value="10">Last 10</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="equityChart" class="chart tall" height="230" aria-label="Equity curve chart"></canvas>
+            <div class="muted small" id="equityMeta">—</div>
+          </div>
+
           <div class="card glass">
             <div class="card-head"><h3>Allocation</h3></div>
             <div class="donut-wrap"><canvas id="allocationChart" height="200" aria-label="Allocation donut"></canvas>
               <div class="donut-center" id="allocationCenter"></div></div>
             <div id="allocationLegend" class="legend"></div>
           </div>
+
           <div class="card glass">
-            <div class="card-head"><h3>Health &amp; readiness</h3></div>
-            <div id="healthPanel"></div>
+            <div class="card-head"><h3>Risk</h3><span class="tag" id="dashBreakerTag">—</span></div>
+            <div class="gauge-wrap">
+              <canvas id="dashRiskGauge" height="140" aria-label="Drawdown gauge"></canvas>
+              <div class="gauge-label" id="dashRiskGaugeLabel"></div>
+            </div>
+            <div id="dashLimitBars" class="bars"></div>
           </div>
-          <div class="card glass span-3 quick-actions">
-            <div class="card-head"><h3>Quick actions</h3><span class="muted small">All prices and FX are simulated · live trading is disabled and no exchange adapter is connected</span></div>
-            <div class="row gap wrap">
-              <button id="qaRefresh" class="btn secondary">↻ Refresh all data</button>
-              <button id="qaStop" class="btn danger">■ Activate emergency stop</button>
-              <button class="btn secondary" data-goto="ai">AI analysis</button>
-              <button class="btn secondary" data-goto="ledger">Post journal entry</button>
-              <button class="btn secondary" data-goto="governance">Governance</button>
+
+          <div class="card glass">
+            <div class="card-head"><h3>AI insight</h3><select id="dashAiSym" class="mini" aria-label="AI symbol"></select></div>
+            <div id="dashAiBody" class="dash-ai"></div>
+            <div class="row gap wrap" style="margin-top:8px">
+              <button id="dashAiGo" class="btn secondary tiny" type="button">Open AI tab</button>
+              <button id="dashAiPropose" class="btn primary tiny" type="button">Propose trade</button>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Watchlist</h3>
+              <div class="row gap"><select id="watchSym" class="mini" aria-label="Watchlist symbol"></select>
+                <button id="watchAddBtn" class="btn secondary tiny" type="button">＋ Add</button></div></div>
+            <div id="watchlist" class="watchlist"></div>
+          </div>
+
+          <div class="card glass span-2">
+            <div class="card-head"><h3>Market movers <span class="tag sim">simulated</span></h3></div>
+            <div id="movers" class="scroll-x"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Open positions</h3></div>
+            <div id="positionsTable" class="scroll-x"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Alerts</h3></div>
+            <div id="dashAlerts" class="feed"></div>
+          </div>
+
+          <div class="card glass span-2">
+            <div class="card-head"><h3>Activity</h3></div>
+            <div id="activityFeed" class="feed"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Service health</h3></div>
+            <div id="healthPanel"></div>
+            <div class="row gap wrap" style="margin-top:8px">
+              <button id="qaRefresh" class="btn secondary tiny" type="button">↻ Refresh</button>
+              <button class="btn ghost tiny" data-goto="ai">AI</button>
+              <button class="btn ghost tiny" data-goto="ledger">Ledger</button>
+              <button class="btn ghost tiny" data-goto="governance">Governance</button>
             </div>
           </div>
         </div>

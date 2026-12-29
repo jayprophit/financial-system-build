@@ -7,8 +7,19 @@
 const S = {
   token: sessionStorage.getItem("fs_token") || "",
   user: null, instruments: [], state: null, portfolio: null,
-  candles: [], marketSymbol: "BTC", activeTab: "dashboard",
+  activeTab: "dashboard", autoTimer: null, candlesBySym: {}, snapshots: [], perf: {},
+  dashAi: null, watchlist: loadWatch(),
 };
+const DEFAULT_WATCH = ["BTC", "ETH", "SPY"];
+function loadWatch() {
+  try {
+    const a = JSON.parse(localStorage.getItem("fs_watchlist") || "null");
+    if (Array.isArray(a) && a.length) return a;
+  } catch (e) { /* ignore */ }
+  return DEFAULT_WATCH.slice();
+}
+function saveWatch() { try { localStorage.setItem("fs_watchlist", JSON.stringify(S.watchlist)); } catch (e) { /* ignore */ } }
+function ago(ts) { return ts ? String(ts).replace("T", " ").replace("Z", "") : ""; }
 
 const $ = (id) => document.getElementById(id);
 const money = (m) => (m === null || m === undefined) ? "—" : (Number(m) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -168,10 +179,9 @@ function renderPalette(query) {
 function runPalette(i) { const a = paletteItems[i]; if (!a) return; closePalette(); a.run(); }
 
 /* ------------------------------------------------------------ charts */
-const chartState = { market: null, allocation: null };
 function prepCanvas(canvas, cssH) {
   const dpr = Math.max(1, window.devicePixelRatio || 1);
-  const w = canvas.clientWidth || canvas.parentElement.clientWidth || 320;
+  const w = Math.max(160, canvas.clientWidth || canvas.parentElement.clientWidth || 320);
   const h = cssH || canvas.clientHeight || 200;
   canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr);
   canvas.style.height = h + "px";
@@ -180,43 +190,79 @@ function prepCanvas(canvas, cssH) {
   return { ctx, w, h };
 }
 function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#7c8cff"; }
-function drawMarketChart() {
-  const canvas = $("marketChart");
-  if (!canvas || !S.candles.length || S.activeTab !== "dashboard") return;
-  const { ctx, w, h } = prepCanvas(canvas, 220);
-  const vals = S.candles.map((c) => Number(c.price_minor));
-  const min = Math.min(...vals), max = Math.max(...vals), span = (max - min) || 1;
-  const pad = { l: 8, r: 8, t: 14, b: 22 };
-  const x = (i) => pad.l + (i / Math.max(1, vals.length - 1)) * (w - pad.l - pad.r);
+
+function drawLine(canvas, values, opts = {}) {
+  if (!canvas || !values || values.length < 2) return;
+  const height = opts.height || 230;
+  const { ctx, w, h } = prepCanvas(canvas, height);
+  const min = Math.min(...values), max = Math.max(...values), span = (max - min) || 1;
+  const pad = { l: 10, r: 10, t: 16, b: 24 };
+  const x = (i) => pad.l + (i / (values.length - 1)) * (w - pad.l - pad.r);
   const y = (v) => pad.t + (1 - (v - min) / span) * (h - pad.t - pad.b);
   ctx.clearRect(0, 0, w, h);
-  const accent = cssVar("--accent"), accent2 = cssVar("--accent-2");
-  // grid
+  const accent = opts.color || cssVar("--accent"), accent2 = cssVar("--accent-2");
   ctx.strokeStyle = cssVar("--border"); ctx.lineWidth = 1;
   for (let g = 0; g < 4; g++) { const gy = pad.t + (g / 3) * (h - pad.t - pad.b); ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(w - pad.r, gy); ctx.stroke(); }
-  // area
   const grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
   grad.addColorStop(0, accent + "66"); grad.addColorStop(1, accent + "00");
-  ctx.beginPath(); ctx.moveTo(x(0), y(vals[0]));
-  vals.forEach((v, i) => ctx.lineTo(x(i), y(v)));
-  ctx.lineTo(x(vals.length - 1), h - pad.b); ctx.lineTo(x(0), h - pad.b); ctx.closePath();
+  ctx.beginPath(); ctx.moveTo(x(0), y(values[0]));
+  values.forEach((v, i) => ctx.lineTo(x(i), y(v)));
+  ctx.lineTo(x(values.length - 1), h - pad.b); ctx.lineTo(x(0), h - pad.b); ctx.closePath();
   ctx.fillStyle = grad; ctx.fill();
-  // line
   const line = ctx.createLinearGradient(0, 0, w, 0); line.addColorStop(0, accent); line.addColorStop(1, accent2);
-  ctx.beginPath(); vals.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
+  ctx.beginPath(); values.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
   ctx.strokeStyle = line; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.stroke();
-  // last point
-  ctx.beginPath(); ctx.arc(x(vals.length - 1), y(vals[vals.length - 1]), 4, 0, Math.PI * 2); ctx.fillStyle = accent2; ctx.fill();
-  // labels
+  ctx.beginPath(); ctx.arc(x(values.length - 1), y(values[values.length - 1]), 4, 0, Math.PI * 2); ctx.fillStyle = accent2; ctx.fill();
   ctx.fillStyle = cssVar("--muted"); ctx.font = "11px " + cssVar("--font");
-  ctx.fillText(money(vals[vals.length - 1]), w - 90, pad.t + 8);
-  ctx.fillText(S.candles[0].date.slice(5), pad.l, h - 6);
-  const lastDate = S.candles[S.candles.length - 1].date.slice(5);
-  ctx.fillText(lastDate, w - ctx.measureText(lastDate).width - 8, h - 6);
+  const lastLabel = opts.format ? opts.format(values[values.length - 1]) : String(values[values.length - 1]);
+  ctx.fillText(lastLabel, w - ctx.measureText(lastLabel).width - 10, pad.t - 3);
+  const hi = opts.format ? opts.format(max) : String(max), lo = opts.format ? opts.format(min) : String(min);
+  ctx.fillText(hi, pad.l, pad.t - 3); ctx.fillText(lo, pad.l, h - 8);
+  const firstLabel = (opts.labels && opts.labels[0]) ? String(opts.labels[0]) : "";
+  const lastDate = (opts.labels && opts.labels[opts.labels.length - 1]) ? String(opts.labels[opts.labels.length - 1]) : "";
+  if (firstLabel) ctx.fillText(firstLabel, pad.l, h - 8);
+  if (lastDate) ctx.fillText(lastDate, w - ctx.measureText(lastDate).width - 10, h - 8);
+}
+function drawSpark(canvas, values, color) {
+  if (!canvas || !values || values.length < 2) return;
+  const { ctx, w, h } = prepCanvas(canvas, canvas.clientHeight || 30);
+  const min = Math.min(...values), max = Math.max(...values), span = (max - min) || 1;
+  ctx.clearRect(0, 0, w, h);
+  const up = values[values.length - 1] >= values[0];
+  const col = color || (up ? cssVar("--ok") : cssVar("--danger"));
+  const x = (i) => (i / (values.length - 1)) * (w - 2) + 1;
+  const y = (v) => 2 + (1 - (v - min) / span) * (h - 4);
+  ctx.beginPath(); values.forEach((v, i) => i ? ctx.lineTo(x(i), y(v)) : ctx.moveTo(x(i), y(v)));
+  ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.stroke();
+}
+function drawEquityChart() {
+  const canvas = $("equityChart");
+  if (!canvas) return;
+  canvas.style.height = "230px";
+  const range = Number(($("equityRange") || {}).value || 0);
+  let snaps = (S.snapshots || []).slice();
+  if (range > 0) snaps = snaps.slice(-range);
+  const vals = snaps.map((x) => Number(x.equity_minor));
+  if (vals.length >= 2) {
+    $("equitySourceTag").textContent = "snapshots";
+    drawLine(canvas, vals, { height: 230, labels: snaps.map((x) => ago(x.ts).slice(5, 16)), format: (v) => money(v) });
+    const p = S.perf || {};
+    $("equityMeta").textContent = p.available
+      ? `TWR ${num(p.total_return_pct, 2)}% · vol ${num(p.annualised_vol_pct, 1)}% · Sharpe ${num(p.sharpe, 2)} · max DD ${num(p.max_drawdown_pct, 2)}% · ${p.snapshots} snapshots`
+      : `${vals.length} snapshots recorded`;
+    return;
+  }
+  const c = S.candlesBySym["BTC:90"] || [];
+  const mv = c.map((x) => Number(x.price_minor));
+  if (mv.length >= 2) {
+    $("equitySourceTag").textContent = "simulated market (fallback)";
+    drawLine(canvas, mv, { height: 230, labels: c.map((x) => x.date.slice(5)), format: (v) => money(v) });
+    $("equityMeta").textContent = "No equity curve yet — showing simulated BTC market. Fills or ＋ Snapshot record equity snapshots.";
+  } else { $("equityMeta").textContent = "No chart data yet."; }
 }
 function drawAllocation() {
   const canvas = $("allocationChart");
-  if (!canvas || !S.portfolio || S.activeTab !== "dashboard") return;
+  if (!canvas || !S.portfolio) return;
   const items = (S.portfolio.allocation || []).filter((a) => a.value_minor > 0);
   const total = items.reduce((s, a) => s + a.value_minor, 0) || 1;
   const { ctx, w, h } = prepCanvas(canvas, 200);
@@ -234,8 +280,26 @@ function drawAllocation() {
   $("allocationLegend").innerHTML = items.map((a, i) =>
     `<span><i style="background:${PALETTE[i % PALETTE.length]}"></i>${esc(a.symbol)} · ${num(a.pct, 1)}%</span>`).join("") || `<span class="muted">No allocation yet</span>`;
 }
+function drawRiskGauge(ratio, downPct) {
+  const canvas = $("dashRiskGauge");
+  if (!canvas) return;
+  const { ctx, w, h } = prepCanvas(canvas, 140);
+  const cx = w / 2, cy = h - 16, r = Math.min(w / 2 - 14, h - 30);
+  const start = Math.PI, end = 2 * Math.PI;
+  const val = Math.max(0, Math.min(1, ratio));
+  ctx.clearRect(0, 0, w, h);
+  ctx.lineWidth = 12; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.arc(cx, cy, r, start, end); ctx.strokeStyle = "rgba(127,140,180,.22)"; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r, start, start + (end - start) * val);
+  ctx.strokeStyle = val >= 1 ? cssVar("--danger") : val >= 0.6 ? cssVar("--warn") : cssVar("--ok"); ctx.stroke();
+  if ($("dashRiskGaugeLabel")) $("dashRiskGaugeLabel").innerHTML = `<b>${num(downPct, 2)}%</b>drawdown vs limit`;
+}
 function redrawCharts() {
-  if (S.activeTab === "dashboard") { drawMarketChart(); drawAllocation(); }
+  if (S.activeTab !== "dashboard") return;
+  drawEquityChart(); drawAllocation();
+  if (S.portfolio) drawRiskGauge(S.gaugeRatio || 0, S.gaugeDown || 0);
+  document.querySelectorAll(".kpi .spark").forEach((cv) => drawSpark(cv, JSON.parse(cv.dataset.vals || "[]")));
+  document.querySelectorAll(".watch-row .wspark").forEach((cv) => drawSpark(cv, JSON.parse(cv.dataset.vals || "[]")));
 }
 
 /* ------------------------------------------------------------ refresh */
@@ -251,9 +315,12 @@ async function refreshAll() {
       api("GET", "/api/v1/audit?limit=15"), api("GET", "/api/v1/ai/proposals").catch(() => ({ proposals: [] })),
       api("GET", "/api/v1/ai/models").catch(() => ({ models: [] })),
       (S.user && S.user.role === "admin") ? api("GET", "/api/v1/users") : Promise.resolve({ users: [] }),
+      api("GET", "/api/v1/portfolio/snapshots?limit=300").catch(() => ({ snapshots: [] })),
+      api("GET", "/api/v1/reports/performance").catch(() => ({ available: false })),
     ];
     const [health, ready, state, portfolio, risk, limits, accounts, trial, bs, orders, alerts, strategies,
-      backtests, entries, auditV, audit, aiProps, aiMods, users] = await Promise.all(reqs);
+      backtests, entries, auditV, audit, aiProps, aiMods, users, snapsRes, perfRes] = await Promise.all(reqs);
+    S.snapshots = snapsRes.snapshots || []; S.perf = perfRes || {};
     S.state = state; S.portfolio = portfolio;
 
     /* header status */
@@ -265,27 +332,8 @@ async function refreshAll() {
     $("bUser").textContent = S.user.email + " · " + S.user.role;
 
     /* dashboard */
-    const equity = Number(portfolio.equity_minor) || 0;
-    const upnl = Number(portfolio.unrealised_pnl_minor) || 0;
-    const rpnl = Number(portfolio.realised_pnl_minor) || 0;
-    setSection("portfolio", `<div class="stat-grid">
-      ${stat("Equity", esc(money(equity)) + " " + esc(portfolio.base_currency), "simulated valuation")}
-      ${stat("Cash", esc(money(portfolio.cash_minor)), "ledger account 1000")}
-      ${stat("Positions", esc(money(portfolio.positions_value_minor)), (portfolio.positions || []).length + " open")}
-      ${stat("Unrealised P&L", esc(money(upnl)), "vs average cost", upnl >= 0 ? "pos" : "neg")}
-      ${stat("Realised P&L", esc(money(rpnl)), "ledger income − expense", rpnl >= 0 ? "pos" : "neg")}
-      ${stat("Drawdown", num(risk.drawdown_pct, 2) + "%", "peak " + money(risk.peak_equity_minor), risk.circuit_breaker ? "neg" : "")}
-    </div>`);
-    $("healthPanel").innerHTML =
-      rowLine("Service", esc(health.status) + " · v" + esc(health.version)) +
-      rowLine("Database", health.database ? "ok" : "down") +
-      rowLine("Migrations", `<span class="mono">${esc(ready.migrations.join(", "))}</span>`) +
-      rowLine("Live adapter", esc(health.live_adapter)) +
-      rowLine("Market data", health.simulated_data ? "simulated" : "live");
-    if ($("marketSym") && !$("marketSym").options.length && S.instruments.length) {
-      $("marketSym").innerHTML = S.instruments.filter((i) => i.asset_class !== "cash").map((i) => `<option value="${esc(i.symbol)}">${esc(i.symbol)} — ${esc(i.name)}</option>`).join("");
-      $("marketSym").value = S.marketSymbol;
-    }
+    if ($("lastRefresh")) $("lastRefresh").textContent = "updated " + new Date().toLocaleTimeString();
+    await renderDashboard({ health, ready, state, portfolio, risk, limits, alerts, orders, audit, aiProps });
 
     /* ledger */
     $("accounts").innerHTML = table([["Code", (a) => a.code], ["Name", (a) => a.name], ["Type", (a) => a.type],
@@ -371,11 +419,7 @@ async function refreshAll() {
       ["Disabled", (u) => u.disabled ? "yes" : "no"]], users.users) : `<div class="empty">Administrator role required.</div>`;
     if ($("mfaStatus")) $("mfaStatus").textContent = S.user.mfa_enabled ? "MFA is enabled on your account." : (S.user.mfa_pending ? "MFA enrollment pending activation." : "MFA is not enabled.");
 
-    /* charts + metrics */
-    if (S.activeTab === "dashboard") {
-      await loadCandles(S.marketSymbol);
-      drawAllocation();
-    }
+    /* metrics */
     if (S.activeTab === "admin") {
       try { $("metrics").textContent = JSON.stringify(await api("GET", "/api/v1/metrics"), null, 2); } catch (e) { /* ignore */ }
     }
@@ -384,14 +428,186 @@ async function refreshAll() {
     else toast(e.message || "Refresh failed", "error");
   }
 }
-async function loadCandles(symbol) {
+
+/* ------------------------------------------------------------ dashboard */
+async function ensureCandles(symbol, days) {
+  const key = symbol + ":" + days;
+  if (S.candlesBySym[key]) return S.candlesBySym[key];
   try {
-    const res = await api("GET", `/api/v1/prices/${encodeURIComponent(symbol)}/candles?days=90`);
-    S.candles = res.candles || [];
-    S.marketSymbol = symbol;
-    if ($("pageSub") && S.activeTab === "dashboard") $("pageSub").textContent = `Market pulse: ${symbol} (simulated) · ${S.candles.length} daily candles`;
-    drawMarketChart();
-  } catch (e) { /* leave previous chart */ }
+    const r = await api("GET", `/api/v1/prices/${encodeURIComponent(symbol)}/candles?days=${days}`);
+    S.candlesBySym[key] = r.candles || [];
+  } catch (e) { S.candlesBySym[key] = []; }
+  return S.candlesBySym[key];
+}
+function greetingText() {
+  const h = new Date().getHours();
+  const part = h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
+  return part + ", " + (S.user ? S.user.email.split("@")[0] : "");
+}
+function renderDashboard(d) {
+  const { health, ready, portfolio, risk, limits, alerts, orders, audit, aiProps } = d;
+  if ($("dashGreeting")) $("dashGreeting").textContent = greetingText();
+  const equity = Number(portfolio.equity_minor) || 0;
+  const upnl = Number(portfolio.unrealised_pnl_minor) || 0;
+  const rpnl = Number(portfolio.realised_pnl_minor) || 0;
+  const eqSeries = (S.snapshots || []).map((x) => Number(x.equity_minor));
+  const delta = eqSeries.length >= 2 && eqSeries[0] > 0 ? ((eqSeries[eqSeries.length - 1] / eqSeries[0]) - 1) * 100 : null;
+  const ddLimit = Number((risk.limits || {})["global:max_drawdown_pct"] || 15) || 15;
+  S.gaugeRatio = Math.min(1, Math.max(0, Number(risk.drawdown_pct) / ddLimit));
+  S.gaugeDown = Number(risk.drawdown_pct);
+  const kpi = $("kpiGrid");
+  if (kpi) {
+    kpi.innerHTML = `
+      <div class="kpi"><div class="k">Equity ${delta === null ? "" : `<span class="delta ${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : ""}${num(delta, 2)}%</span>`}</div>
+        <div class="v">${esc(money(equity))} <small class="muted">${esc(portfolio.base_currency)}</small></div>
+        <div class="s">simulated valuation · ${eqSeries.length} snapshots</div>
+        <canvas class="spark" data-vals='${JSON.stringify(eqSeries.slice(-30))}' aria-hidden="true"></canvas></div>
+      <div class="kpi"><div class="k">Cash</div><div class="v">${esc(money(portfolio.cash_minor))}</div><div class="s">ledger account 1000</div></div>
+      <div class="kpi"><div class="k">Positions</div><div class="v">${esc(money(portfolio.positions_value_minor))}</div><div class="s">${(portfolio.positions || []).length} open</div></div>
+      <div class="kpi"><div class="k">Unrealised P&L</div><div class="v ${upnl >= 0 ? "pos" : "neg"}">${esc(money(upnl))}</div><div class="s">vs average cost</div></div>
+      <div class="kpi"><div class="k">Realised P&L</div><div class="v ${rpnl >= 0 ? "pos" : "neg"}">${esc(money(rpnl))}</div><div class="s">ledger income − expense</div></div>
+      <div class="kpi"><div class="k">Drawdown</div><div class="v ${risk.drawdown_pct > 0 ? "neg" : "pos"}">${num(risk.drawdown_pct, 2)}%</div><div class="s">peak ${esc(money(risk.peak_equity_minor))} · limit ${ddLimit}%</div></div>`;
+    drawSpark(kpi.querySelector(".spark"), eqSeries.slice(-30));
+  }
+  $("healthPanel").innerHTML =
+    rowLine("Service", esc(health.status) + " · v" + esc(health.version)) +
+    rowLine("Database", health.database ? "ok" : "down") +
+    rowLine("Migrations", `<span class="mono">${esc(ready.migrations.join(", "))}</span>`) +
+    rowLine("Live adapter", esc(health.live_adapter)) +
+    rowLine("Market data", health.simulated_data ? "simulated" : "live");
+
+  /* risk widget */
+  const breakerTag = $("dashBreakerTag");
+  if (breakerTag) { breakerTag.textContent = risk.circuit_breaker ? "BREAKER TRIPPED" : "breaker armed"; breakerTag.className = "tag " + (risk.circuit_breaker ? "danger" : "sim"); }
+  drawRiskGauge(S.gaugeRatio, S.gaugeDown);
+  const lim = risk.limits || {};
+  const openMax = Number(lim["global:max_open_orders"] || 0) || 1;
+  const lossMax = Number(lim["global:max_daily_loss_minor"] || 0) || 1;
+  const lossUsed = Math.max(0, -Number(risk.realised_pnl_today_minor || 0));
+  const positions = (portfolio.positions || []);
+  const largest = positions.reduce((m, p) => Math.max(m, Number(p.value_minor) || 0), 0);
+  const concPct = equity > 0 ? (largest / equity) * 100 : 0;
+  const concMax = Number(lim["global:max_asset_class_pct"] || 60) || 60;
+  const bars = [
+    ["Open orders", risk.open_orders, openMax, risk.open_orders / openMax],
+    ["Daily loss used", money(lossUsed), money(lossMax), lossUsed / lossMax],
+    ["Drawdown vs limit", num(risk.drawdown_pct, 2) + "%", ddLimit + "%", Number(risk.drawdown_pct) / ddLimit],
+    ["Largest position vs cap", num(concPct, 1) + "%", concMax + "%", concPct / concMax],
+  ];
+  $("dashLimitBars").innerHTML = bars.map(([lbl, val, max, ratio]) => {
+    const pct = Math.max(0, Math.min(100, ratio * 100));
+    const cls = ratio >= 1 ? "danger" : ratio >= 0.6 ? "warn" : "";
+    return `<div class="bar-row"><div class="lbl"><span>${esc(lbl)}</span><span>${esc(val)} / ${esc(max)}</span></div>
+      <div class="bar-track"><div class="bar-fill ${cls}" style="width:${pct.toFixed(1)}%"></div></div></div>`;
+  }).join("");
+
+  /* positions */
+  $("positionsTable").innerHTML = table([["Symbol", (p) => p.symbol], ["Qty", (p) => p.qty], ["Avg", (p) => money(p.avg_cost_minor)],
+    ["Value", (p) => money(p.value_minor)], ["P&L", (p) => `<span style="color:${p.unrealised_pnl_minor >= 0 ? "var(--ok)" : "var(--danger)"}">${money(p.unrealised_pnl_minor)}</span>`, true]],
+    positions, "No open positions.");
+
+  /* alerts */
+  const unackAlerts = (alerts.alerts || []).filter((a) => !a.acknowledged).slice(0, 6);
+  $("dashAlerts").innerHTML = unackAlerts.length ? unackAlerts.map((a) =>
+    `<div class="feed-item"><span class="dot ${a.severity === "critical" ? "danger" : "warn"}"></span>
+      <span class="ftext"><b>${esc(a.code)}</b> — ${esc(a.message)}</span><span class="ftime">${esc(ago(a.ts).slice(5, 16))}</span></div>`).join("")
+    : `<div class="feed-empty">No unacknowledged alerts.</div>`;
+
+  /* activity feed */
+  const acts = [];
+  (orders.orders || []).slice(0, 6).forEach((o) => acts.push({
+    ts: o.created_at, kind: o.status === "filled" ? "ok" : (o.status.includes("rejected") ? "warn" : ""),
+    text: `Order #${o.id} ${esc(o.symbol)} ${esc(o.side)} ${esc(o.qty)} → ${esc(o.status)}${o.reason ? " (" + esc(String(o.reason).slice(0, 48)) + ")" : ""}`,
+  }));
+  (audit.audit || []).slice(0, 10).forEach((a) => acts.push({
+    ts: a.ts, kind: a.action.includes("emergency") || a.action.includes("rejected") ? "warn" : "",
+    text: `${esc(a.action)} · ${esc(a.actor)}`,
+  }));
+  acts.sort((x, y) => String(y.ts).localeCompare(String(x.ts)));
+  $("activityFeed").innerHTML = acts.length ? acts.slice(0, 9).map((a) =>
+    `<div class="feed-item"><span class="dot ${a.kind}"></span><span class="ftext">${a.text}</span><span class="ftime">${esc(ago(a.ts).slice(5, 16))}</span></div>`).join("")
+    : `<div class="feed-empty">No activity yet.</div>`;
+
+  /* market data widgets (async) */
+  loadDashboardMarket(d);
+}
+async function loadDashboardMarket(d) {
+  /* movers + fallback chart data */
+  const syms = S.instruments.filter((i) => i.asset_class !== "cash").map((i) => i.symbol);
+  const [btc90] = await Promise.all([ensureCandles("BTC", 90), ...syms.map((sym) => ensureCandles(sym, 31))]);
+  drawEquityChart(); drawAllocation();
+  const movers = syms.map((sym) => {
+    const c = S.candlesBySym[sym + ":31"] || [];
+    const vals = c.map((x) => Number(x.price_minor));
+    const last = vals[vals.length - 1] || 0;
+    const chg1 = vals.length > 1 ? ((last / vals[vals.length - 2]) - 1) * 100 : 0;
+    const chg7 = vals.length > 7 ? ((last / vals[vals.length - 8]) - 1) * 100 : 0;
+    const chg30 = vals.length > 1 ? ((last / vals[0]) - 1) * 100 : 0;
+    const inst = S.instruments.find((i) => i.symbol === sym) || {};
+    return { sym, name: inst.name || sym, aclass: inst.asset_class || "", last, chg1, chg7, chg30, vals };
+  });
+  movers.sort((a, b) => b.chg7 - a.chg7);
+  S.movers = movers;
+  const arrow = (v) => `<span style="color:${v >= 0 ? "var(--ok)" : "var(--danger)"}">${v >= 0 ? "▲" : "▼"} ${num(Math.abs(v), 2)}%</span>`;
+  $("movers").innerHTML = table([["Symbol", (m) => m.sym], ["Name", (m) => m.name], ["Class", (m) => m.aclass],
+    ["Price", (m) => money(m.last)], ["1d", (m) => arrow(m.chg1), true], ["7d", (m) => arrow(m.chg7), true], ["30d", (m) => arrow(m.chg30), true]], movers);
+
+  /* watchlist */
+  const watch = $("watchlist");
+  if (watch) {
+    S.watchlist = S.watchlist.filter((sym) => syms.includes(sym));
+    if (!S.watchlist.length) S.watchlist = DEFAULT_WATCH.filter((sym) => syms.includes(sym)).slice(0, 3);
+    const rows = [];
+    for (const sym of S.watchlist) {
+      const c = await ensureCandles(sym, 14);
+      const vals = c.map((x) => Number(x.price_minor));
+      const last = vals[vals.length - 1] || 0;
+      const chg = vals.length > 1 ? ((last / vals[0]) - 1) * 100 : 0;
+      rows.push(`<div class="watch-row" data-watch="${esc(sym)}">
+        <span class="wsym">${esc(sym)}</span>
+        <canvas class="wspark" data-vals='${JSON.stringify(vals)}' aria-hidden="true"></canvas>
+        <span class="wprice">${esc(money(last))}</span>
+        <span class="wchg ${chg >= 0 ? "up" : "down"}">${chg >= 0 ? "+" : ""}${num(chg, 2)}%</span>
+        <button class="wdel" data-watch-del="${esc(sym)}" title="Remove ${esc(sym)}" aria-label="Remove ${esc(sym)}">✕</button></div>`);
+    }
+    watch.innerHTML = rows.join("") || `<div class="feed-empty">Watchlist is empty — add a symbol.</div>`;
+    watch.querySelectorAll(".wspark").forEach((cv) => drawSpark(cv, JSON.parse(cv.dataset.vals || "[]")));
+  }
+
+  /* dashboard AI card */
+  await renderDashAi();
+  if ($("allocationChart")) drawAllocation();
+}
+async function renderDashAi() {
+  const body = $("dashAiBody");
+  if (!body) return;
+  const sym = ($("dashAiSym") && $("dashAiSym").value) || "BTC";
+  body.innerHTML = `<div class="skeleton" style="height:64px"></div>`;
+  try {
+    const a = await api("GET", `/api/v1/ai/analyze/${encodeURIComponent(sym)}`);
+    S.dashAi = a;
+    const pred = a.prediction;
+    const prob = pred ? pred.probability_up : 0.5;
+    body.innerHTML = `
+      <div class="chips">
+        <span class="pill">${esc(a.regime.label)}</span>
+        <span class="pill">VaR95 ${num(a.risk_forecast.var95_1d_pct, 2)}%</span>
+        <span class="pill">vol ${num(a.features.vol20_annualised_pct, 1)}%</span>
+        ${pred ? `<span class="pill ${pred.suggested_side === "buy" ? "ok" : pred.suggested_side === "sell" ? "danger" : ""}">AI ${esc(pred.suggested_side)} · ${num(pred.confidence * 100, 0)}%</span>` : `<span class="pill warn">no champion model</span>`}
+      </div>
+      ${pred ? `<div class="prob"><div class="prob-fill" style="width:${(prob * 100).toFixed(1)}%"></div></div>
+        <div class="prob-scale"><span>P(down) ${num((1 - prob) * 100, 1)}%</span><span>P(up) ${num(prob * 100, 1)}%</span></div>`
+        : `<div class="muted small">Train a challenger model in the AI tab to enable predictions.</div>`}
+      <div class="muted small">${esc(a.regime.reasons[0])}</div>
+      <div class="muted small">Model: ${pred ? esc(pred.model_name + " v" + pred.version) : "—"} · AI proposes only · simulated data</div>`;
+  } catch (e) {
+    body.innerHTML = `<div class="feed-empty">AI analysis unavailable: ${esc(e.message)}</div>`;
+  }
+}
+function startAutoRefresh() {
+  if (S.autoTimer) { clearInterval(S.autoTimer); S.autoTimer = null; }
+  const secs = Number(localStorage.getItem("fs_autorefresh") || "0");
+  if (secs > 0) S.autoTimer = setInterval(() => { if (S.token && !document.hidden) refreshAll(); }, secs * 1000);
 }
 
 /* ------------------------------------------------------------ actions */
@@ -415,8 +631,9 @@ async function enterApp() {
   const inst = await api("GET", "/api/v1/instruments");
   S.instruments = inst.instruments;
   const opts = S.instruments.filter((i) => i.asset_class !== "cash").map((i) => `<option value="${esc(i.symbol)}">${esc(i.symbol)} — ${esc(i.name)}</option>`).join("");
-  ["osym", "bsym", "psym", "aisym", "aipsym", "aitrainsym", "aibtsym", "marketSym"].forEach((id) => { if ($(id)) $(id).innerHTML = opts; });
-  if ($("marketSym")) { S.marketSymbol = (S.instruments.find((i) => i.symbol === "BTC") || { symbol: "BTC" }).symbol; $("marketSym").value = S.marketSymbol; }
+  ["osym", "bsym", "psym", "aisym", "aipsym", "aitrainsym", "aibtsym", "dashAiSym", "watchSym"].forEach((id) => { if ($(id)) $(id).innerHTML = opts; });
+  if ($("dashAiSym")) $("dashAiSym").value = "BTC";
+  startAutoRefresh();
   switchTab("dashboard");
 }
 async function doLogin() {
@@ -457,7 +674,20 @@ window.addEventListener("DOMContentLoaded", () => {
     if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") { ev.preventDefault(); $("palette").classList.contains("hidden") ? openPalette() : closePalette(); }
     if (ev.key === "Escape") { closePalette(); closeDrawer(); $("sidebar").classList.remove("open"); }
   });
-  $("marketSym").addEventListener("change", (ev) => loadCandles(ev.target.value));
+  /* dashboard controls */
+  $("snapshotBtn").addEventListener("click", async () => { try { const s = await api("POST", "/api/v1/portfolio/snapshot", {}); toast("Snapshot recorded · equity " + money(s.equity_minor), "ok"); await refreshAll(); } catch (e) { toast(e.message, "error"); } });
+  $("equityRange").addEventListener("change", drawEquityChart);
+  $("dashAiSym").addEventListener("change", renderDashAi);
+  $("dashAiGo").addEventListener("click", () => { const sym = $("dashAiSym").value; switchTab("ai"); setTimeout(() => { if ($("aisym")) { $("aisym").value = sym; $("aiAnalyzeBtn").click(); } }, 200); });
+  $("dashAiPropose").addEventListener("click", async () => {
+    const sym = $("dashAiSym").value;
+    try { const p = await api("POST", "/api/v1/ai/proposals", { symbol: sym, mode: "paper" }); toast("AI proposal #" + p.id + " created — approve it in the AI tab", "ok"); switchTab("ai"); await refreshAll(); }
+    catch (e) { toast(e.message, "error"); }
+  });
+  $("watchAddBtn").addEventListener("click", async () => { const sym = $("watchSym").value; if (sym && !S.watchlist.includes(sym)) { S.watchlist.push(sym); saveWatch(); await refreshAll(); toast(sym + " added to watchlist", "ok"); } });
+  $("watchlist").addEventListener("click", async (ev) => { const b = ev.target.closest("[data-watch-del]"); if (!b) return; S.watchlist = S.watchlist.filter((x) => x !== b.dataset.watchDel); saveWatch(); await refreshAll(); });
+  $("autoRefreshSel").addEventListener("change", (ev) => { localStorage.setItem("fs_autorefresh", ev.target.value); startAutoRefresh(); toast("Auto refresh: " + (ev.target.value === "0" ? "off" : ev.target.value + "s"), "ok"); });
+  const ar = localStorage.getItem("fs_autorefresh") || "0"; if ($("autoRefreshSel")) $("autoRefreshSel").value = ar; startAutoRefresh();
   let rz = null;
   window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(redrawCharts, 180); });
 

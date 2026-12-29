@@ -5,15 +5,15 @@
   "financial_system/"
  ],
  "registry_counts": {
-  "SRC": 51,
+  "SRC": 52,
   "DOC": 0,
   "RES": 0,
-  "KNW": 147,
-  "BLK": 773,
+  "KNW": 151,
+  "BLK": 792,
   "REQ": 165,
   "CAP": 102,
   "FTR": 0,
-  "FNC": 252,
+  "FNC": 267,
   "MEC": 0,
   "ARC": 30,
   "SYS": 0,
@@ -55,7 +55,7 @@
   "WPK": 3,
   "VRF": 1,
   "LRN": 0,
-  "REL": 4576
+  "REL": 4674
  },
  "block_ids": [
   "BLK-000001",
@@ -830,7 +830,26 @@
   "BLK-000770",
   "BLK-000771",
   "BLK-000772",
-  "BLK-000773"
+  "BLK-000773",
+  "BLK-000774",
+  "BLK-000775",
+  "BLK-000776",
+  "BLK-000777",
+  "BLK-000778",
+  "BLK-000779",
+  "BLK-000780",
+  "BLK-000781",
+  "BLK-000782",
+  "BLK-000783",
+  "BLK-000784",
+  "BLK-000785",
+  "BLK-000786",
+  "BLK-000787",
+  "BLK-000788",
+  "BLK-000789",
+  "BLK-000790",
+  "BLK-000791",
+  "BLK-000792"
  ],
  "requirement_ids": [
   "REQ-000001",
@@ -1246,18 +1265,22 @@
    "status": "INGESTED"
   },
   "SRC-000048": {
-   "name": "app.js",
+   "name": "005_dashboard.sql",
    "status": "INGESTED"
   },
   "SRC-000049": {
-   "name": "index.html",
+   "name": "app.js",
    "status": "INGESTED"
   },
   "SRC-000050": {
-   "name": "styles.css",
+   "name": "index.html",
    "status": "INGESTED"
   },
   "SRC-000051": {
+   "name": "styles.css",
+   "status": "INGESTED"
+  },
+  "SRC-000052": {
    "name": "legacy-financial-requirements.json",
    "status": "INGESTED"
   }
@@ -1268,8 +1291,8 @@
  },
  "coverage": {
   "source_ingestion_coverage": {
-   "numerator": 50,
-   "denominator": 50,
+   "numerator": 51,
+   "denominator": 51,
    "unit": "items",
    "percent": 100.0,
    "scope": "all non-binary sources discovered in this build",
@@ -1277,23 +1300,23 @@
   },
   "extraction_coverage": {
    "numerator": 42,
-   "denominator": 50,
+   "denominator": 51,
    "unit": "items",
-   "percent": 84.0,
+   "percent": 82.4,
    "scope": "parsed text sources",
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 773,
-   "denominator": 773,
+   "numerator": 792,
+   "denominator": 792,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 773,
-   "denominator": 773,
+   "numerator": 792,
+   "denominator": 792,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",
