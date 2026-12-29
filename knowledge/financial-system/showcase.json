@@ -5,20 +5,20 @@
   "financial_system/"
  ],
  "registry_counts": {
-  "SRC": 51,
+  "SRC": 52,
   "DOC": 0,
   "RES": 0,
   "KNW": 146,
-  "BLK": 746,
+  "BLK": 749,
   "REQ": 164,
   "CAP": 102,
   "FTR": 0,
-  "FNC": 227,
+  "FNC": 229,
   "MEC": 0,
   "ARC": 29,
   "SYS": 0,
   "MOD": 0,
-  "CMP": 21,
+  "CMP": 22,
   "APP": 0,
   "SVC": 0,
   "API": 0,
@@ -55,7 +55,7 @@
   "WPK": 3,
   "VRF": 1,
   "LRN": 0,
-  "REL": 4441
+  "REL": 4457
  },
  "block_ids": [
   "BLK-000001",
@@ -803,7 +803,10 @@
   "BLK-000743",
   "BLK-000744",
   "BLK-000745",
-  "BLK-000746"
+  "BLK-000746",
+  "BLK-000747",
+  "BLK-000748",
+  "BLK-000749"
  ],
  "requirement_ids": [
   "REQ-000001",
@@ -1126,110 +1129,114 @@
    "status": "INGESTED"
   },
   "SRC-000025": {
-   "name": "policy.py",
+   "name": "paper_settlement.py",
    "status": "INGESTED"
   },
   "SRC-000026": {
-   "name": "portfolio.py",
+   "name": "policy.py",
    "status": "INGESTED"
   },
   "SRC-000027": {
-   "name": "reconcile.py",
+   "name": "portfolio.py",
    "status": "INGESTED"
   },
   "SRC-000028": {
-   "name": "reports.py",
+   "name": "reconcile.py",
    "status": "INGESTED"
   },
   "SRC-000029": {
-   "name": "risk.py",
+   "name": "reports.py",
    "status": "INGESTED"
   },
   "SRC-000030": {
-   "name": "service.py",
+   "name": "risk.py",
    "status": "INGESTED"
   },
   "SRC-000031": {
-   "name": "store_audit.py",
-   "status": "INGESTED"
-  },
-  "SRC-000032": {
-   "name": "strategy.py",
-   "status": "INGESTED"
-  },
-  "SRC-000033": {
-   "name": "trading.py",
-   "status": "INGESTED"
-  },
-  "SRC-000034": {
-   "name": "yieldcalc.py",
-   "status": "INGESTED"
-  },
-  "SRC-000035": {
-   "name": "__init__.py",
-   "status": "INGESTED"
-  },
-  "SRC-000036": {
-   "name": "backtest.py",
-   "status": "INGESTED"
-  },
-  "SRC-000037": {
-   "name": "features.py",
-   "status": "INGESTED"
-  },
-  "SRC-000038": {
-   "name": "knowledge.py",
-   "status": "INGESTED"
-  },
-  "SRC-000039": {
-   "name": "models.py",
-   "status": "INGESTED"
-  },
-  "SRC-000040": {
-   "name": "optimizer.py",
-   "status": "INGESTED"
-  },
-  "SRC-000041": {
-   "name": "regime.py",
-   "status": "INGESTED"
-  },
-  "SRC-000042": {
-   "name": "riskforecast.py",
-   "status": "INGESTED"
-  },
-  "SRC-000043": {
    "name": "service.py",
    "status": "INGESTED"
   },
+  "SRC-000032": {
+   "name": "store_audit.py",
+   "status": "INGESTED"
+  },
+  "SRC-000033": {
+   "name": "strategy.py",
+   "status": "INGESTED"
+  },
+  "SRC-000034": {
+   "name": "trading.py",
+   "status": "INGESTED"
+  },
+  "SRC-000035": {
+   "name": "yieldcalc.py",
+   "status": "INGESTED"
+  },
+  "SRC-000036": {
+   "name": "__init__.py",
+   "status": "INGESTED"
+  },
+  "SRC-000037": {
+   "name": "backtest.py",
+   "status": "INGESTED"
+  },
+  "SRC-000038": {
+   "name": "features.py",
+   "status": "INGESTED"
+  },
+  "SRC-000039": {
+   "name": "knowledge.py",
+   "status": "INGESTED"
+  },
+  "SRC-000040": {
+   "name": "models.py",
+   "status": "INGESTED"
+  },
+  "SRC-000041": {
+   "name": "optimizer.py",
+   "status": "INGESTED"
+  },
+  "SRC-000042": {
+   "name": "regime.py",
+   "status": "INGESTED"
+  },
+  "SRC-000043": {
+   "name": "riskforecast.py",
+   "status": "INGESTED"
+  },
   "SRC-000044": {
-   "name": "001_init.sql",
+   "name": "service.py",
    "status": "INGESTED"
   },
   "SRC-000045": {
-   "name": "002_fullstack.sql",
+   "name": "001_init.sql",
    "status": "INGESTED"
   },
   "SRC-000046": {
-   "name": "003_risk_mfa.sql",
+   "name": "002_fullstack.sql",
    "status": "INGESTED"
   },
   "SRC-000047": {
-   "name": "004_ai.sql",
+   "name": "003_risk_mfa.sql",
    "status": "INGESTED"
   },
   "SRC-000048": {
-   "name": "app.js",
+   "name": "004_ai.sql",
    "status": "INGESTED"
   },
   "SRC-000049": {
-   "name": "index.html",
+   "name": "app.js",
    "status": "INGESTED"
   },
   "SRC-000050": {
-   "name": "styles.css",
+   "name": "index.html",
    "status": "INGESTED"
   },
   "SRC-000051": {
+   "name": "styles.css",
+   "status": "INGESTED"
+  },
+  "SRC-000052": {
    "name": "legacy-financial-requirements.json",
    "status": "INGESTED"
   }
@@ -1240,32 +1247,32 @@
  },
  "coverage": {
   "source_ingestion_coverage": {
-   "numerator": 50,
-   "denominator": 50,
+   "numerator": 51,
+   "denominator": 51,
    "unit": "items",
    "percent": 100.0,
    "scope": "all non-binary sources discovered in this build",
    "method": "sources with an archived copy and successfully parsed text / non-binary sources discovered"
   },
   "extraction_coverage": {
-   "numerator": 42,
-   "denominator": 50,
+   "numerator": 43,
+   "denominator": 51,
    "unit": "items",
-   "percent": 84.0,
+   "percent": 84.3,
    "scope": "parsed text sources",
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 746,
-   "denominator": 746,
+   "numerator": 749,
+   "denominator": 749,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 746,
-   "denominator": 746,
+   "numerator": 749,
+   "denominator": 749,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",

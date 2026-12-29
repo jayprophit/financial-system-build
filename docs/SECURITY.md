@@ -63,3 +63,34 @@ Regression tests exercise synthetic paper orders and a concurrent exact retry
 against a disposable SQLite database; they verify one order and one journal
 settlement. This is not production broker, regulatory, or live-execution
 qualification. Live execution remains outside this change.
+
+### Atomic paper risk and settlement (offline only)
+
+For paper orders, the risk gate receives the same simulated price, rounded
+minor-unit notional and fee later used by the immediate fill. Exposure checks
+do not weaken the previous quote-based bound: they use the greater of the
+simulated quote and settlement/limit price. Cash and reserve checks include the
+fee and enforce the more conservative cash requirement. The candidate's own
+proposed order row is not treated as an already occupied open-order slot;
+other accepted/proposed orders still count. Sub-minor notionals, zero/net
+fee-exhausted sells, out-of-range settlement values and sales above the
+stored paper quantity are rejected before settlement. Zero gain/loss amounts
+do not generate invalid zero-valued ledger postings.
+
+Paper-order admission, risk and policy evidence, journal entry/postings,
+position change, filled-order status and audit links are committed as one
+SQLite transaction. Independent connections take the same SQLite write lock;
+nested ledger and audit operations use savepoints rather than committing an
+outer transaction. An unexpected failure rolls the entire paper operation back,
+so a retry cannot inherit a newly stranded accepted row or partial settlement.
+The hash-chain append itself also takes the database write lock when standalone.
+
+These controls do not introduce a live exchange connection, alter live-mode
+activation requirements or authorize execution. AI advisory previews still use
+their existing quote-only preview; the paper order must pass the final risk
+gate using actual simulated settlement terms. Resting paper limit orders are
+recorded/cancellable but do not reserve funds or constitute a fill engine;
+future execution would need a fresh admission/settlement protocol. Existing
+historical incomplete orders are not deleted or auto-reconciled by this change.
+The realised P&L daily-loss rule retains its existing accounting definition;
+the fee-inclusive check here concerns paper cash and reserve.

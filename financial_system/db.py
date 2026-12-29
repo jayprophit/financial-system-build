@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from contextlib import contextmanager
 from typing import Any, Iterable, List, Optional
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,6 +63,34 @@ def connect(db_path: str) -> sqlite3.Connection:
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
     return conn
+
+
+@contextmanager
+def atomic_write(conn: sqlite3.Connection):
+    """Serialize independent SQLite writers and nest via a local savepoint.
+
+    A nested ledger/audit operation never commits its caller's transaction.
+    The outer transaction owns the paper order, risk decision and settlement.
+    """
+    nested = conn.in_transaction
+    if nested:
+        conn.execute("SAVEPOINT financial_nested_write")
+    else:
+        conn.execute("BEGIN IMMEDIATE")
+    try:
+        yield
+        if nested:
+            conn.execute("RELEASE financial_nested_write")
+        else:
+            conn.execute("COMMIT")
+    except BaseException:
+        if conn.in_transaction:
+            if nested:
+                conn.execute("ROLLBACK TO financial_nested_write")
+                conn.execute("RELEASE financial_nested_write")
+            else:
+                conn.execute("ROLLBACK")
+        raise
 
 
 def init_db(db_path: str) -> sqlite3.Connection:

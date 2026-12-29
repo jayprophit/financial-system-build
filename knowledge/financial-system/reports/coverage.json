@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-29T19:30:40Z",
+ "generated_at": "2026-12-29T19:36:54Z",
  "metrics": {
   "source_ingestion_coverage": {
-   "numerator": 50,
-   "denominator": 50,
+   "numerator": 51,
+   "denominator": 51,
    "unit": "items",
    "percent": 100.0,
    "scope": "all non-binary sources discovered in this build",
    "method": "sources with an archived copy and successfully parsed text / non-binary sources discovered"
   },
   "extraction_coverage": {
-   "numerator": 42,
-   "denominator": 50,
+   "numerator": 43,
+   "denominator": 51,
    "unit": "items",
-   "percent": 84.0,
+   "percent": 84.3,
    "scope": "parsed text sources",
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 746,
-   "denominator": 746,
+   "numerator": 749,
+   "denominator": 749,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 746,
-   "denominator": 746,
+   "numerator": 749,
+   "denominator": 749,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",
@@ -90,9 +90,9 @@
    "method": "requirements with acceptance_status ACCEPTED / source-defined requirements"
   },
   "_counts": {
-   "sources_discovered": 51,
-   "sources_accessible": 50,
-   "sources_processed": 50,
+   "sources_discovered": 52,
+   "sources_accessible": 51,
+   "sources_processed": 51,
    "sources_partial": 3,
    "sources_inaccessible": 1,
    "sources_without_blocks": [
@@ -111,7 +111,7 @@
      "file_path": "instrument-map.xlsx",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:ca869af02819337eb99e703155fcc6fcd33e94ab9b00e9d0f51c7a3c8fa71cf1",
      "checksum": "ca869af02819337eb99e703155fcc6fcd33e94ab9b00e9d0f51c7a3c8fa71cf1",
@@ -133,9 +133,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000009__instrument-map.xlsx",
      "extraction_path": "extracted/SRC-000009.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -158,7 +158,7 @@
      "file_path": "__init__.py",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:4eb7df089889ba8e440b17ffbaa41827dc50d3b21b25a6a4cba404aba1e6e014",
      "checksum": "4eb7df089889ba8e440b17ffbaa41827dc50d3b21b25a6a4cba404aba1e6e014",
@@ -180,9 +180,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000013____init__.py",
      "extraction_path": "extracted/SRC-000013.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -191,9 +191,9 @@
      }
     },
     {
-     "id": "SRC-000035",
+     "id": "SRC-000036",
      "registry": "sources",
-     "permanent_id": "SRC-000035",
+     "permanent_id": "SRC-000036",
      "name": "__init__.py",
      "original_filename": "__init__.py",
      "source_type": "code",
@@ -205,7 +205,7 @@
      "file_path": "ai/__init__.py",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:03fa8077de175d76990e25eb6b9b2d00fa61a6ba796f4eceb0bc4eb284a00bcf",
      "checksum": "03fa8077de175d76990e25eb6b9b2d00fa61a6ba796f4eceb0bc4eb284a00bcf",
@@ -225,11 +225,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000035____init__.py",
-     "extraction_path": "extracted/SRC-000035.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "archived_path": "sources/raw/SRC-000036____init__.py",
+     "extraction_path": "extracted/SRC-000036.txt",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -238,9 +238,9 @@
      }
     },
     {
-     "id": "SRC-000044",
+     "id": "SRC-000045",
      "registry": "sources",
-     "permanent_id": "SRC-000044",
+     "permanent_id": "SRC-000045",
      "name": "001_init.sql",
      "original_filename": "001_init.sql",
      "source_type": "sql",
@@ -252,7 +252,7 @@
      "file_path": "migrations/001_init.sql",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:c9126e5434418678791b08df425f119797779f5aba88ade75397fa3b6291a554",
      "checksum": "c9126e5434418678791b08df425f119797779f5aba88ade75397fa3b6291a554",
@@ -272,11 +272,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000044__001_init.sql",
-     "extraction_path": "extracted/SRC-000044.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "archived_path": "sources/raw/SRC-000045__001_init.sql",
+     "extraction_path": "extracted/SRC-000045.txt",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -285,9 +285,9 @@
      }
     },
     {
-     "id": "SRC-000045",
+     "id": "SRC-000046",
      "registry": "sources",
-     "permanent_id": "SRC-000045",
+     "permanent_id": "SRC-000046",
      "name": "002_fullstack.sql",
      "original_filename": "002_fullstack.sql",
      "source_type": "sql",
@@ -299,7 +299,7 @@
      "file_path": "migrations/002_fullstack.sql",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:8490fd8cc9af76b4659aa400d5cda682641e2b8da3877cfd09a91504afbfe916",
      "checksum": "8490fd8cc9af76b4659aa400d5cda682641e2b8da3877cfd09a91504afbfe916",
@@ -319,11 +319,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000045__002_fullstack.sql",
-     "extraction_path": "extracted/SRC-000045.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "archived_path": "sources/raw/SRC-000046__002_fullstack.sql",
+     "extraction_path": "extracted/SRC-000046.txt",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -332,9 +332,9 @@
      }
     },
     {
-     "id": "SRC-000046",
+     "id": "SRC-000047",
      "registry": "sources",
-     "permanent_id": "SRC-000046",
+     "permanent_id": "SRC-000047",
      "name": "003_risk_mfa.sql",
      "original_filename": "003_risk_mfa.sql",
      "source_type": "sql",
@@ -346,7 +346,7 @@
      "file_path": "migrations/003_risk_mfa.sql",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:54491e965ec1046d70b76f36374b398f7867f4724752d29f2b7b10fa24da0bb6",
      "checksum": "54491e965ec1046d70b76f36374b398f7867f4724752d29f2b7b10fa24da0bb6",
@@ -366,11 +366,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000046__003_risk_mfa.sql",
-     "extraction_path": "extracted/SRC-000046.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "archived_path": "sources/raw/SRC-000047__003_risk_mfa.sql",
+     "extraction_path": "extracted/SRC-000047.txt",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -379,9 +379,9 @@
      }
     },
     {
-     "id": "SRC-000047",
+     "id": "SRC-000048",
      "registry": "sources",
-     "permanent_id": "SRC-000047",
+     "permanent_id": "SRC-000048",
      "name": "004_ai.sql",
      "original_filename": "004_ai.sql",
      "source_type": "sql",
@@ -393,7 +393,7 @@
      "file_path": "migrations/004_ai.sql",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:0d511dc7e410a78ab4cfeccbeae42d70c11533c0c2c3bb7c4945431fc68abcfb",
      "checksum": "0d511dc7e410a78ab4cfeccbeae42d70c11533c0c2c3bb7c4945431fc68abcfb",
@@ -413,11 +413,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000047__004_ai.sql",
-     "extraction_path": "extracted/SRC-000047.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "archived_path": "sources/raw/SRC-000048__004_ai.sql",
+     "extraction_path": "extracted/SRC-000048.txt",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -426,9 +426,9 @@
      }
     },
     {
-     "id": "SRC-000050",
+     "id": "SRC-000051",
      "registry": "sources",
-     "permanent_id": "SRC-000050",
+     "permanent_id": "SRC-000051",
      "name": "styles.css",
      "original_filename": "styles.css",
      "source_type": "code",
@@ -440,7 +440,7 @@
      "file_path": "static/styles.css",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T19:29:41Z",
+     "modification_date": "2026-12-29T19:32:31Z",
      "version": "1",
      "content_checksum": "sha256:116437143b497d16ce845d9666d2376c96e823e8db27539ddaa145673ae5e814",
      "checksum": "116437143b497d16ce845d9666d2376c96e823e8db27539ddaa145673ae5e814",
@@ -460,11 +460,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000050__styles.css",
-     "extraction_path": "extracted/SRC-000050.txt",
-     "ingested_at": "2026-12-29T19:30:38Z",
+     "archived_path": "sources/raw/SRC-000051__styles.css",
+     "extraction_path": "extracted/SRC-000051.txt",
+     "ingested_at": "2026-12-29T19:36:53Z",
      "runs": [
-      "2026-12-29T19:30:38Z"
+      "2026-12-29T19:36:53Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -473,7 +473,7 @@
      }
     }
    ],
-   "building_blocks": 746,
+   "building_blocks": 749,
    "requirements": 164,
    "source_defined_requirements": 152,
    "proposed_requirements": 6,
@@ -485,8 +485,8 @@
     "CAP": 102,
     "FTR": 0,
     "MEC": 0,
-    "FNC": 227,
-    "CMP": 21,
+    "FNC": 229,
+    "CMP": 22,
     "MOD": 0,
     "SVC": 0,
     "INT": 0,
