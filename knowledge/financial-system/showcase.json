@@ -5,17 +5,17 @@
   "financial_system/"
  ],
  "registry_counts": {
-  "SRC": 51,
+  "SRC": 52,
   "DOC": 0,
   "RES": 0,
-  "KNW": 146,
-  "BLK": 746,
-  "REQ": 164,
+  "KNW": 151,
+  "BLK": 793,
+  "REQ": 165,
   "CAP": 102,
   "FTR": 0,
-  "FNC": 227,
+  "FNC": 268,
   "MEC": 0,
-  "ARC": 29,
+  "ARC": 30,
   "SYS": 0,
   "MOD": 0,
   "CMP": 21,
@@ -55,7 +55,7 @@
   "WPK": 3,
   "VRF": 1,
   "LRN": 0,
-  "REL": 4441
+  "REL": 4679
  },
  "block_ids": [
   "BLK-000001",
@@ -803,7 +803,54 @@
   "BLK-000743",
   "BLK-000744",
   "BLK-000745",
-  "BLK-000746"
+  "BLK-000746",
+  "BLK-000747",
+  "BLK-000748",
+  "BLK-000749",
+  "BLK-000750",
+  "BLK-000751",
+  "BLK-000752",
+  "BLK-000753",
+  "BLK-000754",
+  "BLK-000755",
+  "BLK-000756",
+  "BLK-000757",
+  "BLK-000758",
+  "BLK-000759",
+  "BLK-000760",
+  "BLK-000761",
+  "BLK-000762",
+  "BLK-000763",
+  "BLK-000764",
+  "BLK-000765",
+  "BLK-000766",
+  "BLK-000767",
+  "BLK-000768",
+  "BLK-000769",
+  "BLK-000770",
+  "BLK-000771",
+  "BLK-000772",
+  "BLK-000773",
+  "BLK-000774",
+  "BLK-000775",
+  "BLK-000776",
+  "BLK-000777",
+  "BLK-000778",
+  "BLK-000779",
+  "BLK-000780",
+  "BLK-000781",
+  "BLK-000782",
+  "BLK-000783",
+  "BLK-000784",
+  "BLK-000785",
+  "BLK-000786",
+  "BLK-000787",
+  "BLK-000788",
+  "BLK-000789",
+  "BLK-000790",
+  "BLK-000791",
+  "BLK-000792",
+  "BLK-000793"
  ],
  "requirement_ids": [
   "REQ-000001",
@@ -969,7 +1016,8 @@
   "REQ-000161",
   "REQ-000162",
   "REQ-000163",
-  "REQ-000164"
+  "REQ-000164",
+  "REQ-000165"
  ],
  "legacy_ids_preserved": [
   "FIN-0001",
@@ -980,7 +1028,7 @@
  ],
  "implementation_links": [
   {
-   "requirement": "REQ-000160",
+   "requirement": "REQ-000161",
    "legacy_ids": [
     "FIN-0001"
    ],
@@ -990,7 +1038,7 @@
    ]
   },
   {
-   "requirement": "REQ-000161",
+   "requirement": "REQ-000162",
    "legacy_ids": [
     "FIN-0002"
    ],
@@ -999,7 +1047,7 @@
    ]
   },
   {
-   "requirement": "REQ-000162",
+   "requirement": "REQ-000163",
    "legacy_ids": [
     "FIN-0003"
    ],
@@ -1009,7 +1057,7 @@
    ]
   },
   {
-   "requirement": "REQ-000163",
+   "requirement": "REQ-000164",
    "legacy_ids": [
     "FIN-0004"
    ],
@@ -1019,7 +1067,7 @@
    ]
   },
   {
-   "requirement": "REQ-000164",
+   "requirement": "REQ-000165",
    "legacy_ids": [
     "FIN-0005"
    ],
@@ -1218,18 +1266,22 @@
    "status": "INGESTED"
   },
   "SRC-000048": {
-   "name": "app.js",
+   "name": "005_dashboard.sql",
    "status": "INGESTED"
   },
   "SRC-000049": {
-   "name": "index.html",
+   "name": "app.js",
    "status": "INGESTED"
   },
   "SRC-000050": {
-   "name": "styles.css",
+   "name": "index.html",
    "status": "INGESTED"
   },
   "SRC-000051": {
+   "name": "styles.css",
+   "status": "INGESTED"
+  },
+  "SRC-000052": {
    "name": "legacy-financial-requirements.json",
    "status": "INGESTED"
   }
@@ -1240,8 +1292,8 @@
  },
  "coverage": {
   "source_ingestion_coverage": {
-   "numerator": 50,
-   "denominator": 50,
+   "numerator": 51,
+   "denominator": 51,
    "unit": "items",
    "percent": 100.0,
    "scope": "all non-binary sources discovered in this build",
@@ -1249,39 +1301,39 @@
   },
   "extraction_coverage": {
    "numerator": 42,
-   "denominator": 50,
+   "denominator": 51,
    "unit": "items",
-   "percent": 84.0,
+   "percent": 82.4,
    "scope": "parsed text sources",
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 746,
-   "denominator": 746,
+   "numerator": 793,
+   "denominator": 793,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 746,
-   "denominator": 746,
+   "numerator": 793,
+   "denominator": 793,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",
    "method": "blocks mapped to at least one of the 40 protocol architecture layers / all blocks"
   },
   "architecture_layer_breadth": {
-   "numerator": 29,
+   "numerator": 30,
    "denominator": 40,
    "unit": "items",
-   "percent": 72.5,
+   "percent": 75.0,
    "scope": "40 protocol architecture layers",
    "method": "layers referenced by at least one block / 40 layers"
   },
   "specification_coverage": {
-   "numerator": 152,
-   "denominator": 152,
+   "numerator": 153,
+   "denominator": 153,
    "unit": "items",
    "percent": 100.0,
    "scope": "source-defined (non-proposed) requirements",
@@ -1289,7 +1341,7 @@
   },
   "implementation_coverage": {
    "numerator": 5,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 3.3,
    "scope": "source-defined requirements",
@@ -1297,7 +1349,7 @@
   },
   "integration_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -1305,7 +1357,7 @@
   },
   "testing_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -1313,7 +1365,7 @@
   },
   "independent_verification_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -1321,7 +1373,7 @@
   },
   "acceptance_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",

@@ -236,6 +236,12 @@ class TradingService:
         audit(self.conn, actor, "order.filled",
               {"order_id": order_id, "symbol": symbol, "side": side, "qty": qty,
                "fill_price_minor": fill_price, "fee_minor": fee, "simulated": True})
+        # keep the equity curve current for the dashboard / performance report
+        try:
+            from .portfolio import PortfolioService
+            PortfolioService(self.conn).take_snapshot("fill", actor)
+        except Exception:  # noqa: BLE001 - snapshot failure must never break a fill
+            pass
 
     def cancel_order(self, session: dict, order_id: int) -> dict:
         with _LOCK:

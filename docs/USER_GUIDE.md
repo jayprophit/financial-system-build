@@ -8,6 +8,28 @@
 
 The header always shows the current mode, whether LIVE is enabled, emergency-stop state and unacknowledged alert count.
 
+## Interface (2026/2027 themes)
+
+- **Theme**: the ◐ button cycles dark → light → auto (auto follows the device). The accent select next to it switches between Aurora, Cyan, Emerald, Amber and Magenta. Both choices are remembered on the device.
+- **Command palette**: press ⌘K / Ctrl+K (or the ⌘K button in the top bar) to jump to any view or run quick actions such as Refresh, Emergency stop, Toggle theme or Ask the analysed documents.
+- **Layout**: the sidebar becomes a slide-in drawer on narrow screens (☰ button). Cards use a responsive bento grid; tables scroll horizontally on phones.
+- **Detail drawer & toasts**: every action pops a toast (success/warn/error) and JSON results can be inspected in a slide-over drawer (Esc closes it).
+- **Charts**: the Dashboard shows a simulated 90-day market chart for the selected instrument and an allocation donut of portfolio value.
+
+## The dashboard (home)
+
+The Dashboard is an executive overview built from live API data:
+
+- **Hero bar** — greeting, auto-refresh (off / 10s / 30s / 60s), last-updated time, **＋ Snapshot** (records an equity snapshot; fills also record one automatically) and **■ Emergency stop**.
+- **KPI tiles** — Equity (with delta chip and 30-point sparkline), Cash, Positions value, Unrealised P&L, Realised P&L, Drawdown (vs peak and limit).
+- **Equity curve** — from equity snapshots with a range selector and TWR / vol / Sharpe / max-drawdown meta from `/api/v1/reports/performance`; falls back to the simulated BTC market when fewer than two snapshots exist.
+- **Allocation donut** — portfolio value by symbol/asset class with centre equity total and legend.
+- **Risk panel** — drawdown gauge vs limit, circuit-breaker badge, utilisation bars for open orders, daily loss, drawdown and largest-position concentration.
+- **AI insight** — regime chips, VaR, model confidence and P(up)/P(down) bar for the chosen symbol, with **Propose trade** (creates a paper AI proposal, still requiring approval in the AI tab).
+- **Watchlist** — add/remove symbols; each row shows a 14-day sparkline, price and change (saved in the browser).
+- **Market movers** — 1d / 7d / 30d change for every simulated instrument.
+- **Open positions, Alerts, Activity, Service health** — positions table, unacknowledged alerts feed, merged order + audit activity feed, health/readiness rows and quick actions.
+
 ## Tabs
 
 - **Dashboard** — portfolio valuation (simulated prices), equity, P&L, service health and readiness, quick refresh and quick emergency stop.

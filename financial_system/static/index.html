@@ -2,287 +2,435 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Financial System Build — Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Financial System Build — Command Center</title>
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-<div id="loginView" class="login">
-  <h1>Financial System Build</h1>
-  <p class="small">Genesis Financial Intelligence System — working slice. Simulated market data. LIVE trading disabled by default. No guaranteed returns.</p>
-  <label>Email<input id="email" type="email" autocomplete="username" value="admin@example.test"></label>
-  <label>Password<input id="password" type="password" autocomplete="current-password" value="admin-pass-123"></label>
-  <button id="loginBtn" style="width:100%">Sign in</button>
-  <div id="loginError" class="small" style="color:#fca5a5;margin-top:8px"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ============================== Login ============================== -->
+<div id="loginView" class="login-shell">
+  <div class="login-card glass">
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">◆</div>
+      <div>
+        <h1>Financial System Build</h1>
+        <p class="muted">Genesis Financial Intelligence System</p>
+      </div>
+    </div>
+    <p class="fineprint">Simulated market data · LIVE trading disabled by default · No guaranteed returns · Not financial advice</p>
+    <label class="field"><span>Email</span><input id="email" type="email" autocomplete="username" value="admin@example.test" placeholder="you@example.test"></label>
+    <label class="field"><span>Password</span><input id="password" type="password" autocomplete="current-password" value="admin-pass-123" placeholder="••••••••"></label>
+    <button id="loginBtn" class="btn primary block">Sign in <kbd>↵</kbd></button>
+    <div id="loginError" class="error-line" role="alert"></div>
+    <div class="login-foot">
+      <span class="muted">Demo admin: admin@example.test / admin-pass-123</span>
+      <button id="loginThemeToggle" class="btn ghost tiny" type="button">Theme</button>
+    </div>
+  </div>
 </div>
 
-<div id="appView" class="hide">
-<header>
-  <h1>Financial System Build</h1>
-  <span id="bMode" class="badge">mode: …</span>
-  <span id="bLive" class="badge">live: …</span>
-  <span id="bStop" class="badge">emergency stop: …</span>
-  <span id="bAlerts" class="badge">alerts: …</span>
-  <span id="bUser" class="badge">…</span>
-  <button id="logoutBtn" class="secondary" style="margin-left:auto">Sign out</button>
-</header>
-<nav id="tabs">
-  <button data-tab="dashboard" class="active">Dashboard</button>
-  <button data-tab="ledger">Ledger</button>
-  <button data-tab="trading">Trading</button>
-  <button data-tab="risk">Risk &amp; Alerts</button>
-  <button data-tab="ai">AI</button>
-  <button data-tab="strategies">Strategies</button>
-  <button data-tab="governance">Governance</button>
-  <button data-tab="simulator">Simulator</button>
-  <button data-tab="audit">Audit</button>
-  <button data-tab="admin">Admin</button>
-</nav>
-<main>
-  <!-- Dashboard -->
-  <section class="tab" data-tab="dashboard">
-    <div class="card"><h2>Portfolio (simulated valuation)</h2><div id="portfolio"></div></div>
-    <div class="card"><h2>Health &amp; readiness</h2><div id="healthPanel"></div></div>
-    <div class="card wide"><h2>Quick actions</h2>
-      <div class="grid2">
-        <button id="qaRefresh" class="secondary">Refresh all data</button>
-        <button id="qaStop" class="danger">Activate emergency stop</button>
-      </div>
-      <p class="small">All prices and FX are simulated. Live trading is disabled and no exchange adapter is connected.</p>
+<!-- ============================== App shell ============================== -->
+<div id="appView" class="app hidden">
+  <aside class="sidebar glass" id="sidebar" aria-label="Primary">
+    <div class="brand-row compact">
+      <div class="logo" aria-hidden="true">◆</div>
+      <div class="brand-text"><b>Financial System</b><span class="muted">Command Center</span></div>
     </div>
-  </section>
+    <nav id="tabs" class="nav" aria-label="Views">
+      <button data-tab="dashboard" class="active"><i data-ico="grid"></i><span>Dashboard</span></button>
+      <button data-tab="ledger"><i data-ico="book"></i><span>Ledger</span></button>
+      <button data-tab="trading"><i data-ico="bolt"></i><span>Trading</span></button>
+      <button data-tab="risk"><i data-ico="shield"></i><span>Risk &amp; Alerts</span></button>
+      <button data-tab="ai"><i data-ico="spark"></i><span>AI</span><em class="nav-pill">NEW</em></button>
+      <button data-tab="strategies"><i data-ico="layers"></i><span>Strategies</span></button>
+      <button data-tab="governance"><i data-ico="scale"></i><span>Governance</span></button>
+      <button data-tab="simulator"><i data-ico="flask"></i><span>Simulator</span></button>
+      <button data-tab="audit"><i data-ico="link"></i><span>Audit</span></button>
+      <button data-tab="admin"><i data-ico="users"></i><span>Admin</span></button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="user-chip"><span id="bUser" class="badge">…</span></div>
+      <div class="row gap">
+        <button id="themeToggle" class="btn ghost tiny" type="button" title="Cycle theme (dark / light / auto)">◐ Theme</button>
+        <select id="accentSel" class="mini" aria-label="Accent colour" title="Accent colour">
+          <option value="aurora">Aurora</option>
+          <option value="cyan">Cyan</option>
+          <option value="emerald">Emerald</option>
+          <option value="amber">Amber</option>
+          <option value="magenta">Magenta</option>
+        </select>
+      </div>
+      <button id="logoutBtn" class="btn ghost tiny block" type="button">Sign out</button>
+    </div>
+  </aside>
 
-  <!-- Ledger -->
-  <section class="tab hide" data-tab="ledger">
-    <div class="card"><h2>Accounts</h2><div id="accounts"></div></div>
-    <div class="card"><h2>Trial balance</h2><div id="trial"></div><h3>Balance sheet</h3><div id="balanceSheet"></div></div>
-    <div class="card"><h2>Post journal entry</h2>
-      <label>Reference (idempotency key)<input id="jref" placeholder="entry-0001"></label>
-      <label>Description<input id="jdesc" placeholder="Owner capital injection"></label>
-      <label>Lines (JSON array)<textarea id="jlines" rows="4">[{"account_code":"1000","direction":"debit","amount_minor":10000},{"account_code":"3000","direction":"credit","amount_minor":10000}]</textarea></label>
-      <button id="postEntryBtn">Post entry</button>
-      <pre id="entryResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>Reconciliation</h2>
-      <label>Statement reference<input id="rref" placeholder="broker-statement-2026-12-29"></label>
-      <label>Statement lines (JSON array of {ref, direction: inflow|outflow, amount_minor})<textarea id="rlines" rows="4">[{"ref":"opening-1","direction":"inflow","amount_minor":100000}]</textarea></label>
-      <button id="reconBtn">Reconcile against broker statement</button>
-      <pre id="reconResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>Journal entries</h2><div id="entries"></div></div>
-  </section>
+  <div class="main">
+    <header class="topbar glass">
+      <button id="menuBtn" class="btn ghost icon" type="button" aria-label="Toggle navigation">☰</button>
+      <div class="page-head">
+        <h2 id="pageTitle">Dashboard</h2>
+        <span class="muted small" id="pageSub">Portfolio, health and quick actions</span>
+      </div>
+      <div class="status-row">
+        <span id="bMode" class="pill ok">mode: …</span>
+        <span id="bLive" class="pill ok">live: …</span>
+        <span id="bStop" class="pill ok">stop: …</span>
+        <span id="bAlerts" class="pill ok">alerts: …</span>
+      </div>
+      <button id="paletteBtn" class="btn ghost tiny" type="button" title="Command palette (⌘K / Ctrl+K)">⌘K Search</button>
+    </header>
 
-  <!-- Trading -->
-  <section class="tab hide" data-tab="trading">
-    <div class="card"><h2>Order ticket</h2>
-      <div class="grid2">
-        <label>Client order id<input id="oid" placeholder="ord-1"></label>
-        <label>Symbol<select id="osym"></select></label>
-        <label>Side<select id="oside"><option value="buy">buy</option><option value="sell">sell</option></select></label>
-        <label>Order type<select id="otype"><option value="market">market</option><option value="limit">limit</option></select></label>
-        <label>Quantity<input id="oqty" type="number" step="any" value="0.001"></label>
-        <label>Limit price (minor)<input id="olimit" type="number" placeholder="optional"></label>
-        <label>Mode<select id="omode"><option value="paper">paper</option><option value="research">research</option><option value="live">live</option></select></label>
-        <label>Proposed by<select id="oby"><option value="human">human</option><option value="ai">ai (proposes only)</option></select></label>
-      </div>
-      <button id="placeOrderBtn">Submit through risk &amp; policy engines</button>
-      <pre id="orderResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>Orders</h2><div id="orders"></div></div>
-    <div class="card wide"><h2>Instruments (simulated prices)</h2><div id="instruments"></div></div>
-  </section>
-
-  <!-- Risk -->
-  <section class="tab hide" data-tab="risk">
-    <div class="card"><h2>Risk status</h2><div id="risk"></div></div>
-    <div class="card"><h2>Risk limits</h2><div id="limits"></div>
-      <h3>Change limit (admin, audited)</h3>
-      <div class="grid2">
-        <label>Scope<select id="lscope"><option value="global">global</option><option value="symbol">symbol</option></select></label>
-        <label>Key<input id="lkey" placeholder="max_order_notional_minor"></label>
-        <label>New value (minor)<input id="lval" type="number" placeholder="50000"></label>
-        <label>&nbsp;<button id="limitBtn">Update limit</button></label>
-      </div>
-      <pre id="limitResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>Position protections</h2>
-      <div class="grid2">
-        <label>Symbol<select id="psym"></select></label>
-        <label>Stop loss (minor)<input id="psl" type="number" placeholder="optional"></label>
-        <label>Take profit (minor)<input id="ptp" type="number" placeholder="optional"></label>
-        <label>&nbsp;<button id="protectBtn">Set protection</button></label>
-      </div>
-      <button id="evalProtectBtn" class="secondary">Evaluate protections (paper)</button>
-      <pre id="protectResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>Circuit breaker</h2><div id="breakerPanel"></div>
-      <label>Reset reason<input id="cbReason" placeholder="reviewed by risk owner"></label>
-      <button id="cbResetBtn" class="secondary">Reset circuit breaker (admin)</button>
-      <pre id="cbResult" class="hide"></pre>
-    </div>
-    <div class="card wide"><h2>Alerts</h2><div id="alerts"></div></div>
-  </section>
-
-  <!-- AI Intelligence -->
-  <section class="tab hide" data-tab="ai">
-    <div class="card"><h2>AI analysis</h2>
-      <div class="grid2">
-        <label>Symbol<select id="aisym"></select></label>
-        <label>&nbsp;<button id="aiAnalyzeBtn">Analyze regime &amp; forecast</button></label>
-      </div>
-      <pre id="aiAnalysis" class="hide"></pre>
-    </div>
-    <div class="card"><h2>AI proposal (proposes only)</h2>
-      <div class="grid2">
-        <label>Symbol<select id="aipsym"></select></label>
-        <label>Mode<select id="aipmode"><option value="paper">paper</option><option value="live">live</option></select></label>
-        <label>Side<select id="aipside"><option value="">auto (model/regime)</option><option value="buy">buy</option><option value="sell">sell</option></select></label>
-        <label>Notional (minor, optional)<input id="aipnotional" type="number" placeholder="default 5% equity"></label>
-      </div>
-      <button id="aiProposeBtn">Generate AI proposal</button>
-      <pre id="aiProposalResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>AI models (champion / challenger)</h2>
-      <div class="grid2">
-        <label>Symbol<select id="aitrainsym"></select></label>
-        <label>Name<input id="aitrainname" placeholder="btc-direction"></label>
-        <label>Lookback days<input id="aitrainlookback" type="number" value="400"></label>
-        <label>Seed<input id="aitrainseed" type="number" value="42"></label>
-      </div>
-      <button id="aiTrainBtn">Train challenger (reproducible)</button>
-      <pre id="aiTrainResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>Backtest (realistic, simulated)</h2>
-      <div class="grid2">
-        <label>Strategy<select id="aibtstrategy"><option value="momentum">momentum</option><option value="mean_reversion">mean_reversion</option><option value="dca">dca</option><option value="buy_hold">buy_hold</option></select></label>
-        <label>Symbol<select id="aibtsym"></select></label>
-        <label>Days<input id="aibtdays" type="number" value="180"></label>
-        <label>Fee bps<input id="aibtfee" type="number" value="10"></label>
-      </div>
-      <button id="aiBacktestBtn">Run backtest</button>
-      <pre id="aiBacktestResult" class="hide"></pre>
-    </div>
-    <div class="card wide"><h2>AI proposals</h2><div id="aiProposals"></div></div>
-    <div class="card wide"><h2>Models registry</h2><div id="aiModels"></div></div>
-    <div class="card"><h2>Ask the analysed chat-feed documents</h2>
-      <label>Question<input id="aiQuestion" placeholder="Why must AI propose only?"></label>
-      <button id="aiAskBtn">Retrieve passages</button>
-      <pre id="aiAskResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>Allocation proposal &amp; attribution</h2>
-      <div class="grid2">
-        <button id="aiOptimizeBtn" class="secondary">Optimise allocation (proposal only)</button>
-        <button id="aiAttributionBtn" class="secondary">P&amp;L attribution</button>
-      </div>
-      <pre id="aiPortfolioResult" class="hide"></pre>
-    </div>
-  </section>
-
-  <!-- Strategies -->
-  <section class="tab hide" data-tab="strategies">
-    <div class="card"><h2>Create strategy</h2>
-      <div class="grid2">
-        <label>Name<input id="sname" placeholder="btc-dca-core"></label>
-        <label>Kind<select id="skind"><option value="dca">dca</option><option value="rebalance">rebalance</option><option value="grid">grid</option><option value="manual">manual</option></select></label>
-      </div>
-      <button id="createStrategyBtn">Create strategy (starts in research)</button>
-      <pre id="strategyResult" class="hide"></pre>
-    </div>
-    <div class="card wide"><h2>Strategies &amp; promotion stages</h2><div id="strategies"></div></div>
-    <div class="card wide"><h2>Backtest runs (simulated)</h2><div id="backtests"></div></div>
-  </section>
-
-  <!-- Governance -->
-  <section class="tab hide" data-tab="governance">
-    <div class="card"><h2>System state</h2><div id="sysState"></div>
-      <h3>Mode</h3>
-      <div class="grid2">
-        <label>Mode<select id="modeSel"><option value="research">research</option><option value="paper">paper</option><option value="live">live</option></select></label>
-        <label>&nbsp;<button id="modeBtn">Set mode (admin)</button></label>
-      </div>
-    </div>
-    <div class="card"><h2>Emergency stop</h2>
-      <label>Reason<input id="stopReason" placeholder="risk incident"></label>
-      <div class="grid2">
-        <button id="stopOnBtn" class="danger">Activate (trader+)</button>
-        <button id="stopOffBtn" class="secondary">Release (admin)</button>
-      </div>
-    </div>
-    <div class="card"><h2>Live mode</h2>
-      <label>Confirmation phrase<input id="liveConfirm" placeholder="ENABLE LIVE"></label>
-      <div class="grid2">
-        <button id="liveOnBtn">Enable live (admin)</button>
-        <button id="liveOffBtn" class="secondary">Disable live</button>
-      </div>
-      <p class="small">Live orders are still refused while no exchange adapter is connected.</p>
-    </div>
-    <div class="card"><h2>Global promotion gates</h2><div id="gates"></div></div>
-    <div class="card"><h2>Terms &amp; disclosures</h2>
-      <label>Terms version<input id="termsVer" placeholder="2026.1"></label>
-      <label style="display:block"><input id="termsAck" type="checkbox" style="width:auto"> risk disclosures acknowledged</label>
-      <button id="termsBtn" class="secondary">Record terms version</button>
-    </div>
-    <div class="card wide"><div id="govResult" class="small"></div></div>
-  </section>
-
-  <!-- Simulator -->
-  <section class="tab hide" data-tab="simulator">
-    <div class="card"><h2>Yield projection (simulated estimate)</h2>
-      <div class="grid2">
-        <label>Principal (minor)<input id="yp" type="number" value="100000"></label>
-        <label>Annual rate %<input id="yr" type="number" step="any" value="5"></label>
-        <label>Years<input id="yy" type="number" step="any" value="10"></label>
-        <label>Monthly contribution (minor)<input id="yc" type="number" value="1000"></label>
-      </div>
-      <button id="yieldBtn" class="secondary">Project</button>
-      <pre id="yieldResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>DCA backtest (simulated prices)</h2>
-      <div class="grid2">
-        <label>Symbol<select id="bsym"></select></label>
-        <label>Daily (minor)<input id="bdaily" type="number" value="100"></label>
-        <label>Days<input id="bdays" type="number" value="90"></label>
-        <label>Fee bps<input id="bfee" type="number" value="10"></label>
-      </div>
-      <button id="backtestBtn" class="secondary">Run backtest</button>
-      <pre id="backtestResult" class="hide"></pre>
-    </div>
-  </section>
-
-  <!-- Audit -->
-  <section class="tab hide" data-tab="audit">
-    <div class="card wide"><h2>Audit trail</h2><div id="auditVerify"></div><div id="audit" style="margin-top:8px"></div></div>
-  </section>
-
-  <!-- Admin -->
-  <section class="tab hide" data-tab="admin">
-    <div class="card wide"><h2>Users (admin)</h2><div id="users"></div>
-      <h3>Create user</h3>
-      <div class="grid2">
-        <label>Email<input id="uemail" placeholder="new@example.test"></label>
-        <label>Password<input id="upass" type="password" placeholder="min 8 chars"></label>
-        <label>Role<select id="urole"><option value="viewer">viewer</option><option value="trader">trader</option><option value="admin">admin</option></select></label>
-        <label>&nbsp;<button id="createUserBtn">Create user</button></label>
-      </div>
-      <pre id="userResult" class="hide"></pre>
-    </div>
-    <div class="card"><h2>My MFA (TOTP)</h2><div id="mfaStatus" class="small"></div>
-      <button id="mfaEnrollBtn" class="secondary">Enroll MFA</button>
-      <div id="mfaEnrollBox" class="hide">
-        <p class="small">Add this secret to an authenticator app, then enter its 6-digit code.</p>
-        <pre id="mfaSecret"></pre>
-        <label>Authenticator code<input id="mfaCode" placeholder="123456"></label>
-        <div class="grid2">
-          <button id="mfaActivateBtn">Activate</button>
-          <button id="mfaDisableBtn" class="secondary">Disable MFA</button>
+    <main class="views" id="views">
+      <!-- ============================== Dashboard ============================== -->
+      <section class="view active" data-tab="dashboard" aria-label="Dashboard">
+        <div class="dash-hero card glass">
+          <div class="hero-text">
+            <h3 id="dashGreeting">Welcome back</h3>
+            <div class="muted small" id="dashSub">Executive overview — portfolio, risk, AI insight, watchlist and activity</div>
+          </div>
+          <div class="row gap wrap hero-actions">
+            <label class="mini-field" title="Auto refresh interval"><span>Auto</span>
+              <select id="autoRefreshSel" class="mini" aria-label="Auto refresh">
+                <option value="0">off</option><option value="10">10s</option><option value="30">30s</option><option value="60">60s</option>
+              </select></label>
+            <span class="muted small" id="lastRefresh">—</span>
+            <button id="snapshotBtn" class="btn secondary tiny" type="button">＋ Snapshot</button>
+            <button id="qaStop" class="btn danger tiny" type="button">■ Emergency stop</button>
+          </div>
         </div>
-      </div>
-      <pre id="mfaResult" class="hide"></pre>
-    </div>
-    <div class="card wide"><h2>Process metrics</h2><pre id="metrics"></pre></div>
-  </section>
-</main>
+
+        <div id="kpiGrid" class="kpi-grid" aria-label="Key performance indicators"></div>
+
+        <div class="bento dash-bento">
+          <div class="card glass span-2">
+            <div class="card-head"><h3>Equity curve</h3>
+              <div class="row gap">
+                <span class="tag" id="equitySourceTag">snapshots</span>
+                <select id="equityRange" class="mini" aria-label="Equity range">
+                  <option value="all">All</option><option value="30">Last 30</option><option value="10">Last 10</option>
+                </select>
+              </div>
+            </div>
+            <canvas id="equityChart" class="chart tall" height="230" aria-label="Equity curve chart"></canvas>
+            <div class="muted small" id="equityMeta">—</div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Allocation</h3></div>
+            <div class="donut-wrap"><canvas id="allocationChart" height="200" aria-label="Allocation donut"></canvas>
+              <div class="donut-center" id="allocationCenter"></div></div>
+            <div id="allocationLegend" class="legend"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Risk</h3><span class="tag" id="dashBreakerTag">—</span></div>
+            <div class="gauge-wrap">
+              <canvas id="dashRiskGauge" height="140" aria-label="Drawdown gauge"></canvas>
+              <div class="gauge-label" id="dashRiskGaugeLabel"></div>
+            </div>
+            <div id="dashLimitBars" class="bars"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>AI insight</h3><select id="dashAiSym" class="mini" aria-label="AI symbol"></select></div>
+            <div id="dashAiBody" class="dash-ai"></div>
+            <div class="row gap wrap" style="margin-top:8px">
+              <button id="dashAiGo" class="btn secondary tiny" type="button">Open AI tab</button>
+              <button id="dashAiPropose" class="btn primary tiny" type="button">Propose trade</button>
+            </div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Watchlist</h3>
+              <div class="row gap"><select id="watchSym" class="mini" aria-label="Watchlist symbol"></select>
+                <button id="watchAddBtn" class="btn secondary tiny" type="button">＋ Add</button></div></div>
+            <div id="watchlist" class="watchlist"></div>
+          </div>
+
+          <div class="card glass span-2">
+            <div class="card-head"><h3>Market movers <span class="tag sim">simulated</span></h3></div>
+            <div id="movers" class="scroll-x"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Open positions</h3></div>
+            <div id="positionsTable" class="scroll-x"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Alerts</h3></div>
+            <div id="dashAlerts" class="feed"></div>
+          </div>
+
+          <div class="card glass span-2">
+            <div class="card-head"><h3>Activity</h3></div>
+            <div id="activityFeed" class="feed"></div>
+          </div>
+
+          <div class="card glass">
+            <div class="card-head"><h3>Service health</h3></div>
+            <div id="healthPanel"></div>
+            <div class="row gap wrap" style="margin-top:8px">
+              <button id="qaRefresh" class="btn secondary tiny" type="button">↻ Refresh</button>
+              <button class="btn ghost tiny" data-goto="ai">AI</button>
+              <button class="btn ghost tiny" data-goto="ledger">Ledger</button>
+              <button class="btn ghost tiny" data-goto="governance">Governance</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== Ledger ============================== -->
+      <section class="view" data-tab="ledger" aria-label="Ledger">
+        <div class="bento">
+          <div class="card glass span-2"><div class="card-head"><h3>Chart of accounts</h3></div><div id="accounts" class="scroll-x"></div></div>
+          <div class="card glass"><div class="card-head"><h3>Trial balance</h3></div><div id="trial"></div>
+            <div class="card-head sub"><h3>Balance sheet</h3></div><div id="balanceSheet" class="scroll-x"></div></div>
+          <div class="card glass"><div class="card-head"><h3>Post journal entry</h3><span class="tag">idempotent ref</span></div>
+            <label class="field"><span>Reference</span><input id="jref" placeholder="entry-0001"></label>
+            <label class="field"><span>Description</span><input id="jdesc" placeholder="Owner capital injection"></label>
+            <label class="field"><span>Lines (JSON)</span><textarea id="jlines" rows="4">[{"account_code":"1000","direction":"debit","amount_minor":10000},{"account_code":"3000","direction":"credit","amount_minor":10000}]</textarea></label>
+            <button id="postEntryBtn" class="btn primary">Post entry</button>
+            <pre id="entryResult" class="outlet hidden"></pre>
+          </div>
+          <div class="card glass"><div class="card-head"><h3>Reconciliation</h3><span class="tag">broker statement</span></div>
+            <label class="field"><span>Statement reference</span><input id="rref" placeholder="broker-statement-2026-12-29"></label>
+            <label class="field"><span>Statement lines (JSON: ref, direction inflow|outflow, amount_minor)</span><textarea id="rlines" rows="4">[{"ref":"opening-1","direction":"inflow","amount_minor":100000}]</textarea></label>
+            <button id="reconBtn" class="btn primary">Reconcile against statement</button>
+            <pre id="reconResult" class="outlet hidden"></pre>
+          </div>
+          <div class="card glass span-2"><div class="card-head"><h3>Journal entries</h3></div><div id="entries" class="scroll-x"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================== Trading ============================== -->
+      <section class="view" data-tab="trading" aria-label="Trading">
+        <div class="bento">
+          <div class="card glass"><div class="card-head"><h3>Order ticket</h3><span class="tag">risk → policy gate</span></div>
+            <div class="grid2">
+              <label class="field"><span>Client order id</span><input id="oid" placeholder="ord-1"></label>
+              <label class="field"><span>Symbol</span><select id="osym"></select></label>
+              <label class="field"><span>Side</span><select id="oside"><option value="buy">buy</option><option value="sell">sell</option></select></label>
+              <label class="field"><span>Order type</span><select id="otype"><option value="market">market</option><option value="limit">limit</option></select></label>
+              <label class="field"><span>Quantity</span><input id="oqty" type="number" step="any" value="0.001"></label>
+              <label class="field"><span>Limit price (minor)</span><input id="olimit" type="number" placeholder="optional"></label>
+              <label class="field"><span>Mode</span><select id="omode"><option value="paper">paper</option><option value="research">research</option><option value="live">live</option></select></label>
+              <label class="field"><span>Proposed by</span><select id="oby"><option value="human">human</option><option value="ai">ai (proposes only)</option></select></label>
+            </div>
+            <button id="placeOrderBtn" class="btn primary">Submit through risk &amp; policy engines</button>
+            <pre id="orderResult" class="outlet hidden"></pre>
+          </div>
+          <div class="card glass span-2"><div class="card-head"><h3>Orders</h3></div><div id="orders" class="scroll-x"></div></div>
+          <div class="card glass span-3"><div class="card-head"><h3>Instruments <span class="tag sim">simulated prices</span></h3></div><div id="instruments" class="scroll-x"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================== Risk ============================== -->
+      <section class="view" data-tab="risk" aria-label="Risk and alerts">
+        <div class="bento">
+          <div class="card glass"><div class="card-head"><h3>Risk status</h3></div><div id="risk"></div>
+            <div class="meter" aria-hidden="true"><div id="drawdownBar" class="meter-fill"></div></div>
+            <div class="muted small" id="drawdownLabel"></div></div>
+          <div class="card glass"><div class="card-head"><h3>Circuit breaker</h3></div><div id="breakerPanel"></div>
+            <label class="field"><span>Reset reason</span><input id="cbReason" placeholder="reviewed by risk owner"></label>
+            <button id="cbResetBtn" class="btn secondary">Reset circuit breaker (admin)</button>
+            <pre id="cbResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Risk limits</h3><span class="tag">admin only · audited</span></div><div id="limits" class="scroll-x"></div>
+            <div class="grid2">
+              <label class="field"><span>Scope</span><select id="lscope"><option value="global">global</option><option value="symbol">symbol</option></select></label>
+              <label class="field"><span>Key</span><input id="lkey" placeholder="max_order_notional_minor"></label>
+              <label class="field"><span>New value (minor)</span><input id="lval" type="number" placeholder="50000"></label>
+              <label class="field"><span>&nbsp;</span><button id="limitBtn" class="btn primary block">Update limit</button></label>
+            </div>
+            <pre id="limitResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Position protections</h3><span class="tag">stop-loss · take-profit</span></div>
+            <div class="grid2">
+              <label class="field"><span>Symbol</span><select id="psym"></select></label>
+              <label class="field"><span>Stop loss (minor)</span><input id="psl" type="number" placeholder="optional"></label>
+              <label class="field"><span>Take profit (minor)</span><input id="ptp" type="number" placeholder="optional"></label>
+              <label class="field"><span>&nbsp;</span><button id="protectBtn" class="btn primary block">Set protection</button></label>
+            </div>
+            <button id="evalProtectBtn" class="btn secondary">Evaluate protections (paper)</button>
+            <pre id="protectResult" class="outlet hidden"></pre></div>
+          <div class="card glass span-2"><div class="card-head"><h3>Alerts</h3></div><div id="alerts" class="scroll-x"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================== AI ============================== -->
+      <section class="view" data-tab="ai" aria-label="AI Intelligence">
+        <div class="bento">
+          <div class="card glass"><div class="card-head"><h3>AI analysis</h3><span class="tag">deterministic · simulated</span></div>
+            <div class="grid2">
+              <label class="field"><span>Symbol</span><select id="aisym"></select></label>
+              <label class="field"><span>&nbsp;</span><button id="aiAnalyzeBtn" class="btn primary block">Analyze regime &amp; forecast</button></label>
+            </div>
+            <div id="aiSummary" class="chips"></div>
+            <pre id="aiAnalysis" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>AI proposal</h3><span class="tag warn">proposes only</span></div>
+            <div class="grid2">
+              <label class="field"><span>Symbol</span><select id="aipsym"></select></label>
+              <label class="field"><span>Mode</span><select id="aipmode"><option value="paper">paper</option><option value="live">live</option></select></label>
+              <label class="field"><span>Side</span><select id="aipside"><option value="">auto (model/regime)</option><option value="buy">buy</option><option value="sell">sell</option></select></label>
+              <label class="field"><span>Notional (minor, optional)</span><input id="aipnotional" type="number" placeholder="default 5% equity"></label>
+            </div>
+            <button id="aiProposeBtn" class="btn primary">Generate AI proposal</button>
+            <p class="fineprint">Every proposal carries risk + policy previews. A human must approve before anything executes.</p>
+            <pre id="aiProposalResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>AI models</h3><span class="tag">champion / challenger</span></div>
+            <div class="grid2">
+              <label class="field"><span>Symbol</span><select id="aitrainsym"></select></label>
+              <label class="field"><span>Name</span><input id="aitrainname" placeholder="btc-direction"></label>
+              <label class="field"><span>Lookback days</span><input id="aitrainlookback" type="number" value="400"></label>
+              <label class="field"><span>Seed</span><input id="aitrainseed" type="number" value="42"></label>
+            </div>
+            <button id="aiTrainBtn" class="btn primary">Train challenger (reproducible)</button>
+            <pre id="aiTrainResult" class="outlet hidden"></pre></div>
+          <div class="card glass span-2"><div class="card-head"><h3>Backtest <span class="tag sim">realistic · simulated</span></h3></div>
+            <div class="grid4">
+              <label class="field"><span>Strategy</span><select id="aibtstrategy"><option value="momentum">momentum</option><option value="mean_reversion">mean_reversion</option><option value="dca">dca</option><option value="buy_hold">buy_hold</option></select></label>
+              <label class="field"><span>Symbol</span><select id="aibtsym"></select></label>
+              <label class="field"><span>Days</span><input id="aibtdays" type="number" value="180"></label>
+              <label class="field"><span>Fee bps</span><input id="aibtfee" type="number" value="10"></label>
+            </div>
+            <button id="aiBacktestBtn" class="btn primary">Run backtest</button>
+            <pre id="aiBacktestResult" class="outlet hidden"></pre></div>
+          <div class="card glass span-3"><div class="card-head"><h3>AI proposals</h3><span class="muted small">Approve → Execute (through risk &amp; policy gates as proposed_by=ai)</span></div><div id="aiProposals" class="scroll-x"></div></div>
+          <div class="card glass span-3"><div class="card-head"><h3>Model registry</h3></div><div id="aiModels" class="scroll-x"></div></div>
+          <div class="card glass"><div class="card-head"><h3>Ask the analysed chat-feed documents</h3><span class="tag">extractive · citations</span></div>
+            <label class="field"><span>Question</span><input id="aiQuestion" placeholder="Why must AI propose only?"></label>
+            <button id="aiAskBtn" class="btn primary">Retrieve passages</button>
+            <pre id="aiAskResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Allocation &amp; attribution</h3><span class="tag">proposal only</span></div>
+            <div class="grid2">
+              <button id="aiOptimizeBtn" class="btn secondary">Optimise allocation</button>
+              <button id="aiAttributionBtn" class="btn secondary">P&amp;L attribution</button>
+            </div>
+            <pre id="aiPortfolioResult" class="outlet hidden"></pre></div>
+        </div>
+      </section>
+
+      <!-- ============================== Strategies ============================== -->
+      <section class="view" data-tab="strategies" aria-label="Strategies">
+        <div class="bento">
+          <div class="card glass"><div class="card-head"><h3>Create strategy</h3><span class="tag">starts in research</span></div>
+            <div class="grid2">
+              <label class="field"><span>Name</span><input id="sname" placeholder="btc-dca-core"></label>
+              <label class="field"><span>Kind</span><select id="skind"><option value="dca">dca</option><option value="rebalance">rebalance</option><option value="grid">grid</option><option value="manual">manual</option></select></label>
+            </div>
+            <button id="createStrategyBtn" class="btn primary">Create strategy</button>
+            <pre id="strategyResult" class="outlet hidden"></pre></div>
+          <div class="card glass span-2"><div class="card-head"><h3>Strategies &amp; promotion stages</h3><span class="muted small">research → backtest → walk-forward → out-of-sample → paper → risk validation → approved</span></div><div id="strategies"></div></div>
+          <div class="card glass span-3"><div class="card-head"><h3>Backtest runs (simulated)</h3></div><div id="backtests" class="scroll-x"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================== Governance ============================== -->
+      <section class="view" data-tab="governance" aria-label="Governance">
+        <div class="bento">
+          <div class="card glass"><div class="card-head"><h3>System state</h3></div><div id="sysState"></div>
+            <div class="grid2">
+              <label class="field"><span>Mode</span><select id="modeSel"><option value="research">research</option><option value="paper">paper</option><option value="live">live</option></select></label>
+              <label class="field"><span>&nbsp;</span><button id="modeBtn" class="btn primary block">Set mode (admin)</button></label>
+            </div></div>
+          <div class="card glass"><div class="card-head"><h3>Emergency stop</h3><span class="tag danger">halts new orders</span></div>
+            <label class="field"><span>Reason</span><input id="stopReason" placeholder="risk incident"></label>
+            <div class="grid2">
+              <button id="stopOnBtn" class="btn danger">Activate (trader+)</button>
+              <button id="stopOffBtn" class="btn secondary">Release (admin)</button>
+            </div></div>
+          <div class="card glass"><div class="card-head"><h3>Live mode</h3><span class="tag warn">off by default</span></div>
+            <label class="field"><span>Confirmation phrase</span><input id="liveConfirm" placeholder="ENABLE LIVE"></label>
+            <div class="grid2">
+              <button id="liveOnBtn" class="btn primary">Enable live (admin)</button>
+              <button id="liveOffBtn" class="btn secondary">Disable live</button>
+            </div>
+            <p class="fineprint">No exchange adapter is connected: live orders stay refused (<code>live_not_connected</code>).</p></div>
+          <div class="card glass"><div class="card-head"><h3>Global promotion gates</h3></div><div id="gates"></div></div>
+          <div class="card glass"><div class="card-head"><h3>Terms &amp; disclosures</h3></div>
+            <label class="field"><span>Terms version</span><input id="termsVer" placeholder="2026.1"></label>
+            <label class="check"><input id="termsAck" type="checkbox"><span>risk disclosures acknowledged</span></label>
+            <button id="termsBtn" class="btn secondary">Record terms version</button></div>
+          <div class="card glass span-3"><div id="govResult" class="muted small"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================== Simulator ============================== -->
+      <section class="view" data-tab="simulator" aria-label="Simulator">
+        <div class="bento">
+          <div class="card glass"><div class="card-head"><h3>Yield projection</h3><span class="tag sim">estimate · not a guarantee</span></div>
+            <div class="grid2">
+              <label class="field"><span>Principal (minor)</span><input id="yp" type="number" value="100000"></label>
+              <label class="field"><span>Annual rate %</span><input id="yr" type="number" step="any" value="5"></label>
+              <label class="field"><span>Years</span><input id="yy" type="number" step="any" value="10"></label>
+              <label class="field"><span>Monthly contribution (minor)</span><input id="yc" type="number" value="1000"></label>
+            </div>
+            <button id="yieldBtn" class="btn primary">Project</button>
+            <pre id="yieldResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>DCA backtest</h3><span class="tag sim">simulated prices</span></div>
+            <div class="grid2">
+              <label class="field"><span>Symbol</span><select id="bsym"></select></label>
+              <label class="field"><span>Daily (minor)</span><input id="bdaily" type="number" value="100"></label>
+              <label class="field"><span>Days</span><input id="bdays" type="number" value="90"></label>
+              <label class="field"><span>Fee bps</span><input id="bfee" type="number" value="10"></label>
+            </div>
+            <button id="backtestBtn" class="btn primary">Run backtest</button>
+            <pre id="backtestResult" class="outlet hidden"></pre></div>
+        </div>
+      </section>
+
+      <!-- ============================== Audit ============================== -->
+      <section class="view" data-tab="audit" aria-label="Audit">
+        <div class="bento">
+          <div class="card glass span-3"><div class="card-head"><h3>Audit trail</h3><span class="tag">SHA-256 hash chain</span></div><div id="auditVerify"></div><div id="audit" class="scroll-x"></div></div>
+        </div>
+      </section>
+
+      <!-- ============================== Admin ============================== -->
+      <section class="view" data-tab="admin" aria-label="Admin">
+        <div class="bento">
+          <div class="card glass span-2"><div class="card-head"><h3>Users</h3><span class="tag">admin only</span></div><div id="users" class="scroll-x"></div>
+            <div class="grid4">
+              <label class="field"><span>Email</span><input id="uemail" placeholder="new@example.test"></label>
+              <label class="field"><span>Password</span><input id="upass" type="password" placeholder="min 8 chars"></label>
+              <label class="field"><span>Role</span><select id="urole"><option value="viewer">viewer</option><option value="trader">trader</option><option value="admin">admin</option></select></label>
+              <label class="field"><span>&nbsp;</span><button id="createUserBtn" class="btn primary block">Create user</button></label>
+            </div>
+            <pre id="userResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>My MFA (TOTP)</h3></div><div id="mfaStatus" class="muted small"></div>
+            <button id="mfaEnrollBtn" class="btn secondary">Enroll MFA</button>
+            <div id="mfaEnrollBox" class="hidden">
+              <p class="fineprint">Add this secret to an authenticator app, then enter its 6-digit code.</p>
+              <pre id="mfaSecret"></pre>
+              <label class="field"><span>Authenticator code</span><input id="mfaCode" placeholder="123456"></label>
+              <div class="grid2">
+                <button id="mfaActivateBtn" class="btn primary">Activate</button>
+                <button id="mfaDisableBtn" class="btn secondary">Disable MFA</button>
+              </div></div>
+            <pre id="mfaResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Process metrics</h3></div><pre id="metrics" class="outlet"></pre></div>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
+
+<!-- ============================== Overlays ============================== -->
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<aside id="drawer" class="drawer glass" aria-hidden="true">
+  <div class="drawer-head"><h3 id="drawerTitle">Detail</h3><button id="drawerClose" class="btn ghost tiny" type="button">✕</button></div>
+  <pre id="drawerBody" class="outlet"></pre>
+</aside>
+<div id="palette" class="palette-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette glass">
+    <input id="paletteInput" placeholder="Jump to a view or run an action…" autocomplete="off">
+    <div id="paletteList" class="palette-list"></div>
+    <div class="palette-foot muted small">↑↓ navigate · ↵ run · esc close</div>
+  </div>
+</div>
+
 <script src="/static/app.js"></script>
 </body>
 </html>
