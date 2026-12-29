@@ -1,6 +1,6 @@
 # Coverage and Progress Report
 
-Generated: 2026-12-29T19:20:11Z
+Generated: 2026-12-29T19:30:40Z
 
 Percentages are shown only where a denominator exists; `unknown` means the denominator is zero or not measurable.
 
@@ -8,8 +8,8 @@ Percentages are shown only where a denominator exists; `unknown` means the denom
 | --- | --- | --- | --- | --- |
 | source_ingestion_coverage | 50/50 | 100.0% | all non-binary sources discovered in this build | sources with an archived copy and successfully parsed text / non-binary sources discovered |
 | extraction_coverage | 42/50 | 84.0% | parsed text sources | parsed sources that produced at least one registered building block / parsed sources |
-| registration_coverage | 745/745 | 100.0% | extracted candidate items registered as canonical building blocks | canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately) |
-| architecture_mapping_coverage | 745/745 | 100.0% | all building blocks | blocks mapped to at least one of the 40 protocol architecture layers / all blocks |
+| registration_coverage | 746/746 | 100.0% | extracted candidate items registered as canonical building blocks | canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately) |
+| architecture_mapping_coverage | 746/746 | 100.0% | all building blocks | blocks mapped to at least one of the 40 protocol architecture layers / all blocks |
 | architecture_layer_breadth | 29/40 | 72.5% | 40 protocol architecture layers | layers referenced by at least one block / 40 layers |
 | specification_coverage | 152/152 | 100.0% | source-defined (non-proposed) requirements | requirements with a generated specification / source-defined requirements |
 | implementation_coverage | 5/152 | 3.3% | source-defined requirements | requirements with a linked implementation reference or IMPLEMENTS/SATISFIES edge / source-defined requirements |
@@ -25,7 +25,7 @@ Percentages are shown only where a denominator exists; `unknown` means the denom
 - **sources_processed**: 50
 - **sources_partial**: 3
 - **sources_inaccessible**: 1
-- **building_blocks**: 745
+- **building_blocks**: 746
 - **requirements**: 164
 - **source_defined_requirements**: 152
 - **proposed_requirements**: 6
@@ -38,7 +38,7 @@ Percentages are shown only where a denominator exists; `unknown` means the denom
 
 - REQ: 164
 - CAP: 102
-- FNC: 226
+- FNC: 227
 - CMP: 21
 - DAT: 25
 - CFG: 24
@@ -56,7 +56,7 @@ Physical hardware, Process management, Storage and file systems, Networking, Con
 
 - **requirements_without_implementation**: 153 — REQ-000001, REQ-000002, REQ-000003, REQ-000004, REQ-000005, REQ-000006, REQ-000007, REQ-000008 …
 - **implementations_without_requirements**: 1 — BLK-000127
-- **components_without_tests**: 246 — CMP-000002, CMP-000003, CMP-000004, CMP-000005, CMP-000006, CMP-000007, CMP-000008, CMP-000009 …
+- **components_without_tests**: 247 — CMP-000002, CMP-000003, CMP-000004, CMP-000005, CMP-000006, CMP-000007, CMP-000008, CMP-000009 …
 - **tests_without_acceptance_criteria**: 8 — TST-000001, TST-000002, TST-000003, TST-000004, TST-000005, TST-000006, TST-000007, TST-000008
 - **dependencies_without_providers**: 0
 - **interfaces_without_consumers**: 0
@@ -68,8 +68,8 @@ Physical hardware, Process management, Storage and file systems, Networking, Con
 
 ## Graph analysis
 
-- nodes: 1563
-- edges: 4434
+- nodes: 1565
+- edges: 4439
 - dangling edges: 0
 - cycles (DEPENDS_ON/REQUIRES/PROPOSED_FROM): 0
 - orphan blocks: 0
