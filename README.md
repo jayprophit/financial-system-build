@@ -17,9 +17,9 @@ Everything here is **pure Python standard library** (SQLite + `http.server`), ru
 | **Data sources** | The requirement corpus: the Genesis financial-intelligence handoff and conversation, a derived financial-system specification, accounting controls, risk-limit table, engine config, test plan, DOCX/XLSX/PDF/PNG fixtures | `sources/` |
 | **Legacy requirements** | Existing `FIN-0001 … FIN-0005` identifiers (double-entry ledger, deterministic risk gate, AI-proposes-only policy, promotion gate, emergency stop) reconciled without renumbering, with implementation references | `registries/legacy-financial-requirements.json` |
 | **Knowledge engine** | The Universal Document-to-Architecture Protocol pipeline: ingestion with provenance, extraction, evidence classification, atomic building blocks, 50 registries, 40-layer mapping, relationship graph, traceability matrix, gap analysis, specs, work packages, verification, exports | `ekae/` |
-| **Curated knowledge build** | Output of the pipeline over the finance corpus and code: coverage report, traceability matrix, verification report, specifications, work packages, 584 building blocks, 127 requirements | `knowledge/financial-system/` |
+| **Curated knowledge build** | Output of the pipeline over the finance corpus and code: coverage report, traceability matrix, verification report, specifications, work packages, 625 building blocks, 127 requirements | `knowledge/financial-system/` |
 | **Financial system app** | The working slice: multi-currency double-entry ledger, deterministic risk engine, policy engine, paper trading with simulated fills, portfolio valuation, FX, yield projection, DCA backtest, hash-chained audit trail, versioned REST API, web dashboard | `financial_system/` |
-| **Tests** | 59 knowledge-engine tests + 56 full-stack financial-system tests (real HTTP server, SQLite, migrations, ledger invariants, risk/policy gates, governance, reconciliation, strategies/backtests, admin/RBAC, alerts, audit tamper detection, dashboard assets) | `tests/`, `tests_app/` |
+| **Tests** | 59 knowledge-engine tests + 68 full-stack financial-system tests (real HTTP server, SQLite, migrations, ledger invariants, risk/policy gates, circuit breaker, protections, MFA, governance, reconciliation, strategies/backtests, admin/RBAC, alerts, audit tamper detection, adapters contract, backup/restore, dashboard assets) | `tests/`, `tests_app/` |
 
 ---
 
@@ -47,13 +47,23 @@ Open `http://127.0.0.1:8080` and sign in with one of the seeded demo accounts:
 
 Or create your own administrator: `python3 -m financial_system init-admin --email you@example.com --password 'a-strong-password'`.
 
+Useful operations:
+
+```bash
+python3 -m financial_system backup  --db data/financial.db --out backups/financial.db   # online backup + integrity check
+python3 -m financial_system restore --db data/restored.db  --input backups/financial.db
+```
+
+MFA: `POST /api/v1/auth/mfa/enroll` → add the secret to an authenticator app → `POST /api/v1/auth/mfa/activate {"totp_code": "..."}`; login then requires `totp_code`.
+
 ### 2. Run the tests
 
 ```bash
-# knowledge engine
+# knowledge engine — 59 tests
 cd tests && python3 -m unittest
 
-# financial system (real HTTP server, SQLite, ledger, risk, policy, governance)
+# financial system — 68 full-stack tests (HTTP server, SQLite, ledger, risk/policy gates,
+# circuit breaker, protections, MFA, reconciliation, strategies, admin, backup/restore)
 cd tests_app && python3 -m unittest
 ```
 
@@ -92,6 +102,9 @@ python3 -m ekae --root knowledge-store status
 | `financial_system/migrations.py` + `migrations/*.sql` | Versioned schema migrations tracked in `schema_migrations` | — |
 | `financial_system/static/index.html` · `styles.css` · `app.js` | Tabbed dashboard: Dashboard, Ledger (+ reconciliation), Trading, Risk & Alerts, Strategies, Governance, Simulator, Audit, Admin (users + metrics) | — |
 | `financial_system/openapi.json` | OpenAPI 3.1 description served at `/api/v1/openapi.json` | — |
+| `financial_system/adapters.py` | Provider-neutral `ExchangeAdapter` contract (11 methods), `NullExchangeAdapter` (refuses live with `live_not_connected`), `SimulatedExchangeAdapter` (offline sandbox for contract tests — never a live venue) | handoff req. 8 |
+| `financial_system/backup.py` + CLI | Online SQLite backup/restore with integrity check and SHA-256; corrupt files refused | — |
+| `financial_system/auth.py` (TOTP) | Optional RFC 6238 MFA: enroll → activate → login with code → disable | handoff req. 23 |
 
 ### REST API (`/api/v1`)
 
@@ -125,6 +138,10 @@ python3 -m ekae --root knowledge-store status
 | GET / POST | `/alerts` · POST `/alerts/{id}/acknowledge` | viewer / trader+ | risk & governance alerts |
 | GET / POST | `/users` · PUT `/users/{id}/role` · PUT `/users/{id}/disabled` | admin | user administration |
 | GET | `/reports/balance-sheet` | viewer | accounting equation per currency |
+| GET / POST | `/auth/mfa` · `/auth/mfa/enroll` · `/auth/mfa/activate` · `/auth/mfa/disable` | any | TOTP MFA status and enrollment; login takes `totp_code` when enabled |
+| PUT | `/positions/{symbol}/protection` | trader | set stop-loss / take-profit for an open position |
+| POST | `/risk/protections/evaluate` | trader | evaluate protections against simulated prices, place deterministic paper sells |
+| POST | `/risk/circuit-breaker/reset` | admin | reset a tripped drawdown circuit breaker (audited) |
 | GET | `/meta` · `/metrics` · `/ready` · `/openapi.json` | viewer / public | build metadata, counters, readiness, OpenAPI 3.1 |
 | POST | `/yield/projection` · `/backtests/dca` | viewer | simulated projections & backtest |
 
@@ -139,15 +156,21 @@ python3 -m ekae --root knowledge-store status
 7. Re-opening any promotion gate automatically disables live mode.
 8. The emergency stop blocks new orders immediately, is audited, and can only be released by an admin.
 9. Every state-changing action appends to a SHA-256 hash-chained audit log; tampering with any row is detected.
-10. Live orders are refused with `live_not_connected` — **no real exchange adapter is connected in this build.**
+10. Live orders are refused with `live_not_connected` — **no real exchange adapter is connected in this build.** A `SimulatedExchangeAdapter` implements the full 11-method adapter contract for offline contract tests and labels everything as a simulated sandbox.
+11. Drawdown from peak equity above `max_drawdown_pct` trips a **circuit breaker**: buys are refused, a critical alert is raised, and only an admin can reset it (audited).
+12. Asset-class concentration above `max_asset_class_pct` is refused by the risk engine (limit change admin-only, audited).
+13. Stop-loss / take-profit protections trigger deterministic paper sells when simulated prices breach them.
+14. TOTP MFA (RFC 6238) can be enabled per account; login then requires the 6-digit code.
+15. Backup/restore uses SQLite's online backup API with `PRAGMA integrity_check` and SHA-256; restore refuses corrupt files.
 
 ### Honest limitations (by design)
 
 - **Market data is simulated.** Prices, FX rates, fees and slippage are deterministic reference values for paper mode and tests — not live market facts.
-- **No live trading.** LIVE is gated end-to-end but the exchange adapter is a `NullExchangeAdapter`; any live order is rejected with a clear reason.
+- **No live trading.** LIVE is gated end-to-end and the full `ExchangeAdapter` contract (11 methods) is defined, but the production adapter is `NullExchangeAdapter`; any live order is rejected with `live_not_connected`. `SimulatedExchangeAdapter` exists only for offline contract tests and labels everything simulated.
 - **No profit guarantees.** Projections and backtests are labelled `simulated: true, guaranteed: false`; past performance is not claimed as predictive.
-- **Single-process SQLite slice.** The schema is portable to PostgreSQL and the service boundaries (ledger / risk / policy / trading / portfolio / system) are separated, but this slice is not a hardened production deployment and is not regulatory-approved.
+- **Single-process SQLite slice.** The schema is portable to PostgreSQL and the service boundaries (ledger / risk / policy / trading / portfolio / system / reconciliation / strategy / alerts / reports / adapters / backup) are separated, but this slice is not a hardened production deployment and is not regulatory-approved.
 - **Compliance is a draft.** Terms versioning and disclosure acknowledgement exist; jurisdiction-specific assessments remain open (see `sources/financial-system-specification.md` §14).
+- **Ops gaps listed honestly** in `docs/DEPLOYMENT.md`: TLS terminates at a reverse proxy; managed PostgreSQL, external secret manager, independent penetration test and regulatory sign-off are not done. Security model: `docs/SECURITY.md`; incident procedures: `docs/RUNBOOK.md`; walkthrough: `docs/USER_GUIDE.md`.
 
 ---
 
@@ -157,11 +180,11 @@ The finance corpus in `sources/` (including the verbatim Genesis handoff and con
 
 ```
 sources/ + financial_system/ + registries/legacy-financial-requirements.json
-   → ingest (36 sources: md, csv, yaml, docx, xlsx, pdf, png, py) with provenance & checksums
+   → ingest (40 sources: md, csv, yaml, docx, xlsx, pdf, png, py) with provenance & checksums
    → extract requirements, controls, risks, constraints, decisions, code symbols
    → classify evidence (code = EXISTING_IMPLEMENTATION, never VERIFIED)
-   → register 584 atomic building blocks + 127 requirements (117 source-defined, 4 proposed, 5 legacy FIN ids)
-   → map 40 architecture layers, build 3,510 typed relationships
+   → register 625 atomic building blocks + 127 requirements (117 source-defined, 4 proposed, 5 legacy FIN ids)
+   → map 40 architecture layers, build 3,758 typed relationships
    → traceability matrix + gap analysis + 123 specifications + 3 work packages
    → verification: PASS (9/9 integrity checks)
    → curated excerpt committed in knowledge/financial-system/
@@ -169,7 +192,7 @@ sources/ + financial_system/ + registries/legacy-financial-requirements.json
 
 Key results from the committed build:
 
-- **Sources:** 36 registered (3 `PARTIAL`: docx/xlsx/pdf best-effort; 1 `INACCESSIBLE`: binary png; 32 fully parsed), including every `financial_system/*.py` module as `EXISTING_IMPLEMENTATION`.
+- **Sources:** 40 discovered — 39 text/code sources accessible (3 `PARTIAL`: docx/xlsx/pdf best-effort; 36 fully parsed) and 1 binary PNG catalogued `INACCESSIBLE`; every `financial_system/*.py` module is ingested as `EXISTING_IMPLEMENTATION`.
 - **Legacy programme preserved:** `FIN-0001 … FIN-0005` reconciled with original ladder states and `DEPENDS_ON` edges.
 - **Implementation linking:** requirements with code references (`LedgerService.post_entry`, `RiskEngine.evaluate_order`, `PolicyEngine.evaluate_order`, `SystemService.enable_live_mode`, `SystemService.set_emergency_stop`, …) are linked to real `EXISTING_IMPLEMENTATION` code blocks via `IMPLEMENTS` edges — **implementation coverage 5/117 (4.3%)**, honestly reported.
 - **Not claimed:** testing coverage 0/117, independent verification 0/117, acceptance 0/117 — the knowledge pipeline does not treat its own existence or the app's tests as verification of every requirement.
@@ -188,10 +211,10 @@ registries/            legacy FIN requirement registry (reconciled, never renumb
 knowledge/financial-system/   curated knowledge base excerpt (showcase.json + reports)
 ekae/                  document-to-architecture protocol engine (50 registries, 40 layers)
 tests/                 59 engine tests
-tests_app/             56 full-stack financial-system tests
+tests_app/             68 full-stack financial-system tests
 scripts/               build_financial_knowledge.py, make_fixtures.py
 schemas/               JSON Schemas for SRC, BLK, REQ, relationships, work packages
-docs/                  architecture, schemas, learning path, reconciliation note
+docs/                  architecture, schemas, learning path, reconciliation note, SECURITY.md, RUNBOOK.md, USER_GUIDE.md, DEPLOYMENT.md
 PROTOCOL.md            protocol section-by-section mapping
 .github/workflows/     CI: engine tests, app tests, knowledge build, verification, showcase check
 ```

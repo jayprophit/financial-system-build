@@ -9,7 +9,8 @@ import threading
 
 from .alerts import add_alert
 from .ledger import LedgerService
-from .marketdata import NullExchangeAdapter, SimulatedMarketData
+from .adapters import NullExchangeAdapter
+from .marketdata import SimulatedMarketData
 from .policy import PolicyEngine
 from .risk import RiskEngine
 from .store_audit import ApiError, audit, iso_now
@@ -21,13 +22,14 @@ _LOCK = threading.RLock()
 
 
 class TradingService:
-    def __init__(self, conn):
+    def __init__(self, conn, live_adapter=None):
         self.conn = conn
         self.market = SimulatedMarketData(conn)
         self.risk = RiskEngine(conn)
         self.policy = PolicyEngine(conn)
         self.ledger = LedgerService(conn)
-        self.live_adapter = NullExchangeAdapter()  # no live provider is connected
+        # No live provider is connected by default; injection is for contract tests only.
+        self.live_adapter = live_adapter or NullExchangeAdapter()
 
     # ------------------------------------------------------------------ orders
     def place_order(self, session: dict, payload: dict) -> dict:
@@ -110,12 +112,21 @@ class TradingService:
 
             if mode == "live":
                 try:
-                    self.live_adapter.place_order({"id": order_id, "symbol": symbol, "side": side, "qty": qty})
+                    resp = self.live_adapter.place_order({"id": order_id, "symbol": symbol, "side": side, "qty": qty})
                 except ApiError as exc:
                     self.conn.execute("UPDATE orders SET status='rejected', reason=? WHERE id=?",
                                       (f"live:{exc.code}:{exc.message}"[:240], order_id))
                     audit(self.conn, session["email"], "order.live_rejected", {"order_id": order_id, "reason": exc.code})
                     return self.get_order(order_id)
+                # Only a simulated sandbox adapter can accept here; it never places a real trade.
+                adapter_name = getattr(self.live_adapter, "name", "unknown")
+                simul = bool(getattr(self.live_adapter, "simulated", False))
+                reason = (f"accepted by {adapter_name} (SIMULATED sandbox, not a live venue; adapter_id="
+                          f"{resp.get('id', '?')})" if simul else f"accepted by {adapter_name}")
+                self.conn.execute("UPDATE orders SET status='accepted', reason=? WHERE id=?", (reason[:240], order_id))
+                audit(self.conn, session["email"], "order.live_routed",
+                      {"order_id": order_id, "adapter": adapter_name, "simulated": simul})
+                return self.get_order(order_id)
 
             # paper mode: accept
             self.conn.execute("UPDATE orders SET status='accepted', reason='' WHERE id=?", (order_id,))
@@ -167,7 +178,8 @@ class TradingService:
             gross = notional
             net = gross - fee
             cost_basis = int(round(qty * pos["avg_cost_minor"]))
-            pnl = net - cost_basis
+            # disposal P&L excludes fees (fees are expensed separately to 5000)
+            pnl = gross - cost_basis
             lines = [
                 {"account_code": "1000", "direction": "debit", "amount_minor": net},
                 {"account_code": "5000", "direction": "debit", "amount_minor": fee},
@@ -211,3 +223,56 @@ class TradingService:
 
     def list_orders(self, limit: int = 100) -> list:
         return [dict(r) for r in self.conn.execute("SELECT * FROM orders ORDER BY id DESC LIMIT ?", (limit,))]
+
+
+    # ------------------------------------------------------------ protections
+    def set_protection(self, session: dict, symbol: str, stop_loss_minor=None, take_profit_minor=None) -> dict:
+        if not session or session.get("role") not in ("trader", "admin"):
+            raise ApiError(403, "forbidden", "traders or administrators may set position protections")
+        symbol = str(symbol or "").strip().upper()
+        pos = self.conn.execute("SELECT * FROM positions WHERE symbol = ?", (symbol,)).fetchone()
+        if not pos:
+            raise ApiError(404, "position_not_found", f"no open position in '{symbol}'")
+        for name, val in (("stop_loss_minor", stop_loss_minor), ("take_profit_minor", take_profit_minor)):
+            if val is not None and (isinstance(val, bool) or not isinstance(val, int) or val <= 0):
+                raise ApiError(422, "invalid_" + name, f"{name} must be a positive integer in minor units or null")
+        if stop_loss_minor is None and take_profit_minor is None:
+            raise ApiError(422, "invalid_protection", "provide stop_loss_minor and/or take_profit_minor")
+        self.conn.execute("UPDATE positions SET stop_loss_minor = ?, take_profit_minor = ?, updated_at = ? WHERE symbol = ?",
+                          (stop_loss_minor, take_profit_minor, iso_now(), symbol))
+        audit(self.conn, session["email"], "position.protection_set",
+              {"symbol": symbol, "stop_loss_minor": stop_loss_minor, "take_profit_minor": take_profit_minor})
+        row = self.conn.execute("SELECT * FROM positions WHERE symbol = ?", (symbol,)).fetchone()
+        return dict(row)
+
+    def evaluate_protections(self, session: dict) -> dict:
+        """Check stop-loss / take-profit levels against simulated prices and place
+        deterministic PAPER market sells when a level is breached."""
+        if not session or session.get("role") not in ("trader", "admin"):
+            raise ApiError(403, "forbidden", "traders or administrators may evaluate protections")
+        triggered = []
+        today = iso_now()[:10]
+        rows = [dict(r) for r in self.conn.execute(
+            "SELECT * FROM positions WHERE stop_loss_minor IS NOT NULL OR take_profit_minor IS NOT NULL ORDER BY symbol")]
+        for pos in rows:
+            symbol = pos["symbol"]
+            try:
+                price = self.market.get_ticker(symbol)["price_minor"]
+            except ApiError:
+                continue
+            kind = None
+            if pos["stop_loss_minor"] is not None and price <= pos["stop_loss_minor"]:
+                kind = "stop_loss"
+            elif pos["take_profit_minor"] is not None and price >= pos["take_profit_minor"]:
+                kind = "take_profit"
+            if not kind:
+                continue
+            order = self.place_order(session, {
+                "client_order_id": f"protect-{kind}-{symbol}-{today}",
+                "symbol": symbol, "side": "sell", "qty": float(pos["qty"]),
+                "order_type": "market", "mode": "paper", "proposed_by": "human",
+            })
+            triggered.append({"symbol": symbol, "trigger": kind, "price_minor": price, "order": order})
+            audit(self.conn, session["email"], "position.protection_triggered",
+                  {"symbol": symbol, "trigger": kind, "price_minor": price, "order_id": order["id"]})
+        return {"evaluated": len(rows), "triggered": triggered, "price_source": "simulated"}

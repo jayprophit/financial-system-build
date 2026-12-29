@@ -8,6 +8,7 @@ import sys
 
 from . import __version__
 from .api import App, create_admin, make_server
+from .backup import backup_db, restore_db
 from .auth import create_user, login
 from .db import connect, init_db
 from .ledger import LedgerService
@@ -69,6 +70,26 @@ def cmd_seed_demo(args) -> int:
     return 0
 
 
+def cmd_backup(args) -> int:
+    try:
+        info = backup_db(args.db, args.out)
+    except ApiError as exc:
+        print(f"error: {exc.code}: {exc.message}", file=sys.stderr)
+        return 2
+    print(json.dumps(info))
+    return 0
+
+
+def cmd_restore(args) -> int:
+    try:
+        info = restore_db(args.db, args.input)
+    except ApiError as exc:
+        print(f"error: {exc.code}: {exc.message}", file=sys.stderr)
+        return 2
+    print(json.dumps(info))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="financial_system", description="Financial System Build (Genesis Financial Intelligence System slice)")
     p.add_argument("--version", action="version", version=__version__)
@@ -89,6 +110,16 @@ def build_parser() -> argparse.ArgumentParser:
     sp = sub.add_parser("seed-demo", help="seed demo users and an opening balance (simulated data)")
     sp.add_argument("--db", default="data/financial.db")
     sp.set_defaults(func=cmd_seed_demo)
+
+    sp = sub.add_parser("backup", help="online backup of the SQLite database with integrity check")
+    sp.add_argument("--db", default="data/financial.db")
+    sp.add_argument("--out", required=True)
+    sp.set_defaults(func=cmd_backup)
+
+    sp = sub.add_parser("restore", help="restore the database from a verified backup file")
+    sp.add_argument("--db", default="data/financial.db")
+    sp.add_argument("--input", required=True)
+    sp.set_defaults(func=cmd_restore)
     return p
 
 

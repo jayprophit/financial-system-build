@@ -54,7 +54,8 @@ reads no secrets from the image, and writes only to the `/data` volume.
 - [x] Security headers (CSP, nosniff, frame deny, referrer policy) on static assets; JSON no-store
 - [x] Non-root container, read-only root filesystem in compose, no secrets in image
 - [ ] TLS termination and reverse proxy (expected in front of the service)
-- [ ] Managed PostgreSQL with backups and point-in-time recovery (schema is portable; driver not bundled)
+- [x] Online SQLite backup/restore with integrity check and SHA-256 (`python3 -m financial_system backup|restore`)
+- [ ] Managed PostgreSQL with point-in-time recovery (schema is portable; driver not bundled)
 - [ ] External secret manager for provider keys and rotation
 - [ ] Live exchange adapter — deliberately not connected; live orders are refused with `live_not_connected`
 - [ ] Independent security review and regulatory sign-off

@@ -1,15 +1,15 @@
 # Coverage and Progress Report
 
-Generated: 2026-12-29T13:40:19Z
+Generated: 2026-12-29T19:03:12Z
 
 Percentages are shown only where a denominator exists; `unknown` means the denominator is zero or not measurable.
 
 | Metric | Progress | Percent | Scope | Method |
 | --- | --- | --- | --- | --- |
-| source_ingestion_coverage | 36/36 | 100.0% | all non-binary sources discovered in this build | sources with an archived copy and successfully parsed text / non-binary sources discovered |
-| extraction_coverage | 31/36 | 86.1% | parsed text sources | parsed sources that produced at least one registered building block / parsed sources |
-| registration_coverage | 584/584 | 100.0% | extracted candidate items registered as canonical building blocks | canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately) |
-| architecture_mapping_coverage | 584/584 | 100.0% | all building blocks | blocks mapped to at least one of the 40 protocol architecture layers / all blocks |
+| source_ingestion_coverage | 39/39 | 100.0% | all non-binary sources discovered in this build | sources with an archived copy and successfully parsed text / non-binary sources discovered |
+| extraction_coverage | 33/39 | 84.6% | parsed text sources | parsed sources that produced at least one registered building block / parsed sources |
+| registration_coverage | 625/625 | 100.0% | extracted candidate items registered as canonical building blocks | canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately) |
+| architecture_mapping_coverage | 625/625 | 100.0% | all building blocks | blocks mapped to at least one of the 40 protocol architecture layers / all blocks |
 | architecture_layer_breadth | 28/40 | 70.0% | 40 protocol architecture layers | layers referenced by at least one block / 40 layers |
 | specification_coverage | 117/117 | 100.0% | source-defined (non-proposed) requirements | requirements with a generated specification / source-defined requirements |
 | implementation_coverage | 5/117 | 4.3% | source-defined requirements | requirements with a linked implementation reference or IMPLEMENTS/SATISFIES edge / source-defined requirements |
@@ -20,12 +20,12 @@ Percentages are shown only where a denominator exists; `unknown` means the denom
 
 ## Inventory counts
 
-- **sources_discovered**: 37
-- **sources_accessible**: 36
-- **sources_processed**: 36
+- **sources_discovered**: 40
+- **sources_accessible**: 39
+- **sources_processed**: 39
 - **sources_partial**: 3
 - **sources_inaccessible**: 1
-- **building_blocks**: 584
+- **building_blocks**: 625
 - **requirements**: 127
 - **source_defined_requirements**: 117
 - **proposed_requirements**: 4
@@ -38,15 +38,15 @@ Percentages are shown only where a denominator exists; `unknown` means the denom
 
 - REQ: 127
 - CAP: 102
-- FNC: 133
-- CMP: 19
+- FNC: 170
+- CMP: 20
 - DAT: 25
 - CFG: 24
 - TST: 8
 - RSK: 4
 - ADR: 2
 - GAP: 10
-- KNW: 124
+- KNW: 127
 
 ## Architecture layers used
 
@@ -56,20 +56,20 @@ Physical hardware, Process management, Storage and file systems, Networking, Con
 
 - **requirements_without_implementation**: 118 — REQ-000001, REQ-000002, REQ-000003, REQ-000004, REQ-000005, REQ-000006, REQ-000007, REQ-000008 …
 - **implementations_without_requirements**: 1 — BLK-000069
-- **components_without_tests**: 151 — CMP-000002, CMP-000003, CMP-000004, CMP-000005, CMP-000006, CMP-000007, CMP-000008, CMP-000009 …
+- **components_without_tests**: 189 — CMP-000002, CMP-000003, CMP-000004, CMP-000005, CMP-000006, CMP-000007, CMP-000008, CMP-000009 …
 - **tests_without_acceptance_criteria**: 8 — TST-000001, TST-000002, TST-000003, TST-000004, TST-000005, TST-000006, TST-000007, TST-000008
 - **dependencies_without_providers**: 0
 - **interfaces_without_consumers**: 0
 - **features_without_evidence**: 0
-- **documents_without_extracted_records**: 26 — SRC-000004, SRC-000008, SRC-000009, SRC-000011, SRC-000012, SRC-000013, SRC-000014, SRC-000015 …
+- **documents_without_extracted_records**: 29 — SRC-000004, SRC-000008, SRC-000009, SRC-000011, SRC-000012, SRC-000013, SRC-000014, SRC-000015 …
 - **building_blocks_without_architecture_mappings**: 0
 - **completed_claims_without_verification**: 5 — REQ-000123, REQ-000124, REQ-000125, REQ-000126, REQ-000127
 - **requirements_without_source**: 0
 
 ## Graph analysis
 
-- nodes: 1230
-- edges: 3510
+- nodes: 1315
+- edges: 3758
 - dangling edges: 0
 - cycles (DEPENDS_ON/REQUIRES/PROPOSED_FROM): 0
 - orphan blocks: 0

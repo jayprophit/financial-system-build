@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.2.0 — 2026-12-29
+
+Finishing pass — the remaining financial-system controls and operations.
+
+### Added
+- TOTP MFA (RFC 6238) per account: `/api/v1/auth/mfa` (status), `/enroll`, `/activate`, `/disable`; login accepts `totp_code` when enabled. Migration `003_risk_mfa`.
+- Drawdown **circuit breaker**: peak equity tracked, breach of `max_drawdown_pct` trips it (buys refused, critical alert, audit), admin-only audited reset `/api/v1/risk/circuit-breaker/reset`.
+- Asset-class **concentration limit** (`max_asset_class_pct`) enforced by the risk engine.
+- Position **protections**: `PUT /api/v1/positions/{symbol}/protection` (stop-loss / take-profit) and `POST /api/v1/risk/protections/evaluate` placing deterministic paper sells on breach.
+- Provider-neutral `ExchangeAdapter` contract (11 methods) with `NullExchangeAdapter` (default; refuses live) and `SimulatedExchangeAdapter` (offline sandbox for contract tests, clearly labelled simulated).
+- Online **backup/restore** CLI with integrity check and SHA-256 (`financial_system backup|restore`).
+- Dashboard additions: drawdown/breaker panel, protections card, breaker reset, MFA enrollment panel.
+- Docs: `docs/SECURITY.md`, `docs/RUNBOOK.md`, `docs/USER_GUIDE.md`; OpenAPI updated.
+- Fixed disposal accounting so realised P&L excludes fees (fees expensed to 5000) and realised-today is derived from ledger postings.
+- 12 new tests (68 financial-system tests; 127 total).
+
 ## 2.1.0 — 2026-12-29
 
 Full-stack completion of the Financial System Build.

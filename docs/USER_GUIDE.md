@@ -1,0 +1,32 @@
+# User guide
+
+## Sign in
+
+1. Seed the demo database: `python3 -m financial_system seed-demo --db data/financial.db`
+2. Start the server: `python3 -m financial_system serve --db data/financial.db`
+3. Open `http://127.0.0.1:8080` and sign in (`admin@example.test` / `admin-pass-123` for the demo admin).
+
+The header always shows the current mode, whether LIVE is enabled, emergency-stop state and unacknowledged alert count.
+
+## Tabs
+
+- **Dashboard** — portfolio valuation (simulated prices), equity, P&L, service health and readiness, quick refresh and quick emergency stop.
+- **Ledger** — chart of accounts with balances, trial balance, balance sheet (assets = liabilities + equity + retained earnings), post a balanced journal entry (idempotent reference), reconcile against broker statement lines, recent journal entries.
+- **Trading** — order ticket (market/limit, buy/sell, paper/research/live, human/AI proposer) that passes through the risk engine and policy engine before acceptance; order list with rejection reasons; simulated instrument prices.
+- **Risk & Alerts** — equity, peak equity, drawdown, realised P&L today, open orders; live risk limits; admin limit editor; position protections (stop-loss / take-profit) and paper evaluation; circuit-breaker status and admin reset; alerts with acknowledgement.
+- **Strategies** — create a strategy (dca/rebalance/grid/manual), see its seven promotion stages, run a simulated backtest (automatically completes the `backtest` stage), review backtest runs.
+- **Governance** — system state, mode switch (admin), emergency stop (activate: trader+; release: admin), live-mode enablement (admin + exact phrase `ENABLE LIVE` + all gates), global promotion gates, terms version with disclosure acknowledgement.
+- **Simulator** — compound-interest projection (principal, rate, years, contributions; labelled estimate, never a guarantee) and DCA backtest over simulated prices.
+- **Audit** — hash-chain verification status and recent audit records.
+- **Admin** — user list/create, MFA (TOTP) enrollment for your own account, process metrics. Role changes and disabling users are via `PUT /api/v1/users/{id}/role|disabled`.
+
+## MFA
+
+Admin tab → **Enroll MFA** shows a secret and `otpauth://` URI; add it to an authenticator app, enter the 6-digit code and **Activate**. From then on login requires the code. Disable with a current code.
+
+## Interpreting results honestly
+
+- Prices, FX, fees and slippage are **simulated**; portfolio and P&L are simulated valuations.
+- LIVE mode can be enabled only through governance, but **no exchange adapter is connected**: live orders are accepted for routing only by a simulated sandbox adapter and refused by default (`live_not_connected`).
+- Backtests and yield projections are estimates on simulated data; they do not predict returns and are not advice.
+- Coverage of the specification is reported honestly in `knowledge/financial-system/reports/coverage.md`.

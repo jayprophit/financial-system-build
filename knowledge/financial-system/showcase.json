@@ -5,20 +5,20 @@
   "financial_system/"
  ],
  "registry_counts": {
-  "SRC": 37,
+  "SRC": 40,
   "DOC": 0,
   "RES": 0,
-  "KNW": 124,
-  "BLK": 584,
+  "KNW": 127,
+  "BLK": 625,
   "REQ": 127,
   "CAP": 102,
   "FTR": 0,
-  "FNC": 133,
+  "FNC": 170,
   "MEC": 0,
   "ARC": 28,
   "SYS": 0,
   "MOD": 0,
-  "CMP": 19,
+  "CMP": 20,
   "APP": 0,
   "SVC": 0,
   "API": 0,
@@ -55,7 +55,7 @@
   "WPK": 3,
   "VRF": 1,
   "LRN": 0,
-  "REL": 3512
+  "REL": 3760
  },
  "block_ids": [
   "BLK-000001",
@@ -641,7 +641,48 @@
   "BLK-000581",
   "BLK-000582",
   "BLK-000583",
-  "BLK-000584"
+  "BLK-000584",
+  "BLK-000585",
+  "BLK-000586",
+  "BLK-000587",
+  "BLK-000588",
+  "BLK-000589",
+  "BLK-000590",
+  "BLK-000591",
+  "BLK-000592",
+  "BLK-000593",
+  "BLK-000594",
+  "BLK-000595",
+  "BLK-000596",
+  "BLK-000597",
+  "BLK-000598",
+  "BLK-000599",
+  "BLK-000600",
+  "BLK-000601",
+  "BLK-000602",
+  "BLK-000603",
+  "BLK-000604",
+  "BLK-000605",
+  "BLK-000606",
+  "BLK-000607",
+  "BLK-000608",
+  "BLK-000609",
+  "BLK-000610",
+  "BLK-000611",
+  "BLK-000612",
+  "BLK-000613",
+  "BLK-000614",
+  "BLK-000615",
+  "BLK-000616",
+  "BLK-000617",
+  "BLK-000618",
+  "BLK-000619",
+  "BLK-000620",
+  "BLK-000621",
+  "BLK-000622",
+  "BLK-000623",
+  "BLK-000624",
+  "BLK-000625"
  ],
  "requirement_ids": [
   "REQ-000001",
@@ -883,98 +924,110 @@
    "status": "INGESTED"
   },
   "SRC-000014": {
-   "name": "alerts.py",
+   "name": "adapters.py",
    "status": "INGESTED"
   },
   "SRC-000015": {
-   "name": "api.py",
+   "name": "alerts.py",
    "status": "INGESTED"
   },
   "SRC-000016": {
-   "name": "auth.py",
+   "name": "api.py",
    "status": "INGESTED"
   },
   "SRC-000017": {
-   "name": "db.py",
+   "name": "auth.py",
    "status": "INGESTED"
   },
   "SRC-000018": {
-   "name": "ledger.py",
+   "name": "backup.py",
    "status": "INGESTED"
   },
   "SRC-000019": {
-   "name": "marketdata.py",
+   "name": "db.py",
    "status": "INGESTED"
   },
   "SRC-000020": {
-   "name": "migrations.py",
+   "name": "ledger.py",
    "status": "INGESTED"
   },
   "SRC-000021": {
-   "name": "openapi.json",
+   "name": "marketdata.py",
    "status": "INGESTED"
   },
   "SRC-000022": {
-   "name": "policy.py",
+   "name": "migrations.py",
    "status": "INGESTED"
   },
   "SRC-000023": {
-   "name": "portfolio.py",
+   "name": "openapi.json",
    "status": "INGESTED"
   },
   "SRC-000024": {
-   "name": "reconcile.py",
+   "name": "policy.py",
    "status": "INGESTED"
   },
   "SRC-000025": {
-   "name": "reports.py",
+   "name": "portfolio.py",
    "status": "INGESTED"
   },
   "SRC-000026": {
-   "name": "risk.py",
+   "name": "reconcile.py",
    "status": "INGESTED"
   },
   "SRC-000027": {
-   "name": "service.py",
+   "name": "reports.py",
    "status": "INGESTED"
   },
   "SRC-000028": {
-   "name": "store_audit.py",
+   "name": "risk.py",
    "status": "INGESTED"
   },
   "SRC-000029": {
-   "name": "strategy.py",
+   "name": "service.py",
    "status": "INGESTED"
   },
   "SRC-000030": {
-   "name": "trading.py",
+   "name": "store_audit.py",
    "status": "INGESTED"
   },
   "SRC-000031": {
-   "name": "yieldcalc.py",
+   "name": "strategy.py",
    "status": "INGESTED"
   },
   "SRC-000032": {
-   "name": "001_init.sql",
+   "name": "trading.py",
    "status": "INGESTED"
   },
   "SRC-000033": {
-   "name": "002_fullstack.sql",
+   "name": "yieldcalc.py",
    "status": "INGESTED"
   },
   "SRC-000034": {
-   "name": "app.js",
+   "name": "001_init.sql",
    "status": "INGESTED"
   },
   "SRC-000035": {
-   "name": "index.html",
+   "name": "002_fullstack.sql",
    "status": "INGESTED"
   },
   "SRC-000036": {
-   "name": "styles.css",
+   "name": "003_risk_mfa.sql",
    "status": "INGESTED"
   },
   "SRC-000037": {
+   "name": "app.js",
+   "status": "INGESTED"
+  },
+  "SRC-000038": {
+   "name": "index.html",
+   "status": "INGESTED"
+  },
+  "SRC-000039": {
+   "name": "styles.css",
+   "status": "INGESTED"
+  },
+  "SRC-000040": {
    "name": "legacy-financial-requirements.json",
    "status": "INGESTED"
   }
@@ -985,32 +1038,32 @@
  },
  "coverage": {
   "source_ingestion_coverage": {
-   "numerator": 36,
-   "denominator": 36,
+   "numerator": 39,
+   "denominator": 39,
    "unit": "items",
    "percent": 100.0,
    "scope": "all non-binary sources discovered in this build",
    "method": "sources with an archived copy and successfully parsed text / non-binary sources discovered"
   },
   "extraction_coverage": {
-   "numerator": 31,
-   "denominator": 36,
+   "numerator": 33,
+   "denominator": 39,
    "unit": "items",
-   "percent": 86.1,
+   "percent": 84.6,
    "scope": "parsed text sources",
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 584,
-   "denominator": 584,
+   "numerator": 625,
+   "denominator": 625,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 584,
-   "denominator": 584,
+   "numerator": 625,
+   "denominator": 625,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",

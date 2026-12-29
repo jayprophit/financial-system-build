@@ -19,8 +19,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from . import __version__
 from .alerts import acknowledge_alert, list_alerts
-from .auth import (authenticate, create_user, list_users, login, logout, require,
-                   set_user_disabled, set_user_role)
+from .auth import (authenticate, create_user, list_users, login, logout, mfa_activate,
+                   mfa_disable, mfa_enroll, mfa_status, require, set_user_disabled, set_user_role)
 from .db import connect, init_db
 from .reconcile import ReconciliationService
 from .reports import balance_sheet
@@ -133,12 +133,14 @@ class App:
             if method == "GET" and path == "/api/v1/openapi.json":
                 return self._openapi()
             if method == "POST" and path == "/api/v1/auth/login":
-                data = login(conn, str(body.get("email", "")), str(body.get("password", "")), ip=remote)
+                data = login(conn, str(body.get("email", "")), str(body.get("password", "")), ip=remote,
+                             totp_code=body.get("totp_code"))
                 self._count("login_success")
                 return self._json(200, data)
             if path == "/api/v1/me" and method == "GET":
                 require(session, "viewer")
-                return self._json(200, {"id": session["id"], "email": session["email"], "role": session["role"]})
+                return self._json(200, {"id": session["id"], "email": session["email"], "role": session["role"],
+                                        **mfa_status(conn, session)})
             if path == "/api/v1/auth/logout" and method == "POST":
                 require(session, "viewer")
                 logout(conn, session)
@@ -240,6 +242,31 @@ class App:
         market = SimulatedMarketData(conn)
         s = ctx.session
         b = ctx.body
+
+        # ---- MFA (self-service)
+        if path == "/api/v1/auth/mfa" and method == "GET":
+            require(s, "viewer")
+            return mfa_status(conn, s)
+        if path == "/api/v1/auth/mfa/enroll" and method == "POST":
+            require(s, "viewer")
+            return mfa_enroll(conn, s)
+        if path == "/api/v1/auth/mfa/activate" and method == "POST":
+            require(s, "viewer")
+            return mfa_activate(conn, s, str(b.get("totp_code", "")))
+        if path == "/api/v1/auth/mfa/disable" and method == "POST":
+            require(s, "viewer")
+            return mfa_disable(conn, s, str(b.get("totp_code", "")))
+
+        # ---- position protections / circuit breaker
+        m = re.fullmatch(r"/api/v1/positions/([A-Za-z0-9._-]+)/protection", path)
+        if m and method == "PUT":
+            require(s, "trader")
+            return trading.set_protection(s, m.group(1), b.get("stop_loss_minor"), b.get("take_profit_minor"))
+        if path == "/api/v1/risk/protections/evaluate" and method == "POST":
+            require(s, "trader")
+            return trading.evaluate_protections(s)
+        if path == "/api/v1/risk/circuit-breaker/reset" and method == "POST":
+            return risk.reset_circuit_breaker(s, str(b.get("reason", "")))
 
         # ---- observability / meta
         if path == "/api/v1/metrics" and method == "GET":

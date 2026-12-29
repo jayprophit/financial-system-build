@@ -21,6 +21,9 @@ DEFAULT_LIMITS = [
     ("symbol", "SPY", 150000, "maximum SPY position notional (minor units)"),
     ("symbol", "VWRL", 150000, "maximum VWRL position notional (minor units)"),
     ("symbol", "GB00B24XFJ94", 200000, "maximum UK gilt position notional (minor units)"),
+    # percentage limits are stored as whole percent in value_minor with _pct keys
+    ("global", "max_drawdown_pct", 15, "circuit breaker: max portfolio drawdown from peak equity (percent)"),
+    ("global", "max_asset_class_pct", 60, "maximum share of equity in one asset class (percent)"),
 ]
 
 DEFAULT_ACCOUNTS = [
@@ -95,7 +98,8 @@ def init_db(db_path: str) -> sqlite3.Connection:
             (stage, i),
         )
     for k, v in (("mode", "paper"), ("live_enabled", "false"), ("emergency_stop", "false"),
-                 ("halted_reason", ""), ("live_enabled_at", ""), ("terms_version", "0.1-draft")):
+                 ("halted_reason", ""), ("live_enabled_at", ""), ("terms_version", "0.1-draft"),
+                 ("peak_equity_minor", "0"), ("circuit_breaker", "false"), ("circuit_breaker_reason", "")):
         conn.execute("INSERT OR IGNORE INTO system_state(key, value) VALUES (?,?)", (k, v))
     return conn
 

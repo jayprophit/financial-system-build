@@ -89,26 +89,5 @@ class SimulatedMarketData(MarketDataAdapter):
         return int(round(amount_minor * rate))
 
 
-class ExchangeAdapter:
-    """Provider-neutral execution adapter interface (protocol for live brokers)."""
-
-    name = "abstract"
-
-    def place_order(self, order: dict) -> dict:
-        raise NotImplementedError
-
-    def cancel_order(self, order_id: str) -> dict:
-        raise NotImplementedError
-
-
-class NullExchangeAdapter(ExchangeAdapter):
-    """Honest placeholder: no real exchange is connected, so live orders are
-    refused with an explicit reason. Live trading is NOT implemented."""
-
-    name = "not-connected"
-
-    def place_order(self, order: dict) -> dict:
-        raise ApiError(501, "live_not_connected", "no live exchange adapter is connected; live trading is disabled in this build")
-
-    def cancel_order(self, order_id: str) -> dict:
-        raise ApiError(501, "live_not_connected", "no live exchange adapter is connected")
+# Execution adapters live in adapters.py (full provider-neutral contract).
+from .adapters import ExchangeAdapter, NullExchangeAdapter, SimulatedExchangeAdapter  # noqa: E402,F401

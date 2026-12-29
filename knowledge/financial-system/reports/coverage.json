@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-29T13:40:19Z",
+ "generated_at": "2026-12-29T19:03:12Z",
  "metrics": {
   "source_ingestion_coverage": {
-   "numerator": 36,
-   "denominator": 36,
+   "numerator": 39,
+   "denominator": 39,
    "unit": "items",
    "percent": 100.0,
    "scope": "all non-binary sources discovered in this build",
    "method": "sources with an archived copy and successfully parsed text / non-binary sources discovered"
   },
   "extraction_coverage": {
-   "numerator": 31,
-   "denominator": 36,
+   "numerator": 33,
+   "denominator": 39,
    "unit": "items",
-   "percent": 86.1,
+   "percent": 84.6,
    "scope": "parsed text sources",
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 584,
-   "denominator": 584,
+   "numerator": 625,
+   "denominator": 625,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 584,
-   "denominator": 584,
+   "numerator": 625,
+   "denominator": 625,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",
@@ -90,9 +90,9 @@
    "method": "requirements with acceptance_status ACCEPTED / source-defined requirements"
   },
   "_counts": {
-   "sources_discovered": 37,
-   "sources_accessible": 36,
-   "sources_processed": 36,
+   "sources_discovered": 40,
+   "sources_accessible": 39,
+   "sources_processed": 39,
    "sources_partial": 3,
    "sources_inaccessible": 1,
    "sources_without_blocks": [
@@ -133,9 +133,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000008__instrument-map.xlsx",
      "extraction_path": "extracted/SRC-000008.txt",
-     "ingested_at": "2026-12-29T13:40:18Z",
+     "ingested_at": "2026-12-29T19:03:11Z",
      "runs": [
-      "2026-12-29T13:40:18Z"
+      "2026-12-29T19:03:11Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -180,9 +180,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000012____init__.py",
      "extraction_path": "extracted/SRC-000012.txt",
-     "ingested_at": "2026-12-29T13:40:18Z",
+     "ingested_at": "2026-12-29T19:03:11Z",
      "runs": [
-      "2026-12-29T13:40:18Z"
+      "2026-12-29T19:03:11Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -191,9 +191,9 @@
      }
     },
     {
-     "id": "SRC-000032",
+     "id": "SRC-000034",
      "registry": "sources",
-     "permanent_id": "SRC-000032",
+     "permanent_id": "SRC-000034",
      "name": "001_init.sql",
      "original_filename": "001_init.sql",
      "source_type": "sql",
@@ -225,11 +225,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000032__001_init.sql",
-     "extraction_path": "extracted/SRC-000032.txt",
-     "ingested_at": "2026-12-29T13:40:18Z",
+     "archived_path": "sources/raw/SRC-000034__001_init.sql",
+     "extraction_path": "extracted/SRC-000034.txt",
+     "ingested_at": "2026-12-29T19:03:11Z",
      "runs": [
-      "2026-12-29T13:40:18Z"
+      "2026-12-29T19:03:11Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -238,9 +238,9 @@
      }
     },
     {
-     "id": "SRC-000033",
+     "id": "SRC-000035",
      "registry": "sources",
-     "permanent_id": "SRC-000033",
+     "permanent_id": "SRC-000035",
      "name": "002_fullstack.sql",
      "original_filename": "002_fullstack.sql",
      "source_type": "sql",
@@ -272,11 +272,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000033__002_fullstack.sql",
-     "extraction_path": "extracted/SRC-000033.txt",
-     "ingested_at": "2026-12-29T13:40:18Z",
+     "archived_path": "sources/raw/SRC-000035__002_fullstack.sql",
+     "extraction_path": "extracted/SRC-000035.txt",
+     "ingested_at": "2026-12-29T19:03:11Z",
      "runs": [
-      "2026-12-29T13:40:18Z"
+      "2026-12-29T19:03:11Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -288,6 +288,53 @@
      "id": "SRC-000036",
      "registry": "sources",
      "permanent_id": "SRC-000036",
+     "name": "003_risk_mfa.sql",
+     "original_filename": "003_risk_mfa.sql",
+     "source_type": "sql",
+     "original_location": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/76921/financial-system-build/financial_system/migrations/003_risk_mfa.sql",
+     "origin": "migrations/003_risk_mfa.sql",
+     "repository": "financial-system-build",
+     "branch": "",
+     "commit_hash": "",
+     "file_path": "migrations/003_risk_mfa.sql",
+     "author": "",
+     "creation_date": "",
+     "modification_date": "2026-12-29T18:58:09Z",
+     "version": "1",
+     "content_checksum": "sha256:54491e965ec1046d70b76f36374b398f7867f4724752d29f2b7b10fa24da0bb6",
+     "checksum": "54491e965ec1046d70b76f36374b398f7867f4724752d29f2b7b10fa24da0bb6",
+     "size_bytes": 305,
+     "licence": "UNKNOWN",
+     "ownership": "UNKNOWN",
+     "access_permissions": "read",
+     "classification": "INTERNAL",
+     "trust_level": "UNTRUSTED_CONTENT",
+     "processing_status": "INGESTED",
+     "lifecycle_status": "INGESTED",
+     "related_sources": [],
+     "extraction_coverage": 1.0,
+     "extracted_characters": 305,
+     "known_limitations": "",
+     "parser": "text",
+     "parse_error": "",
+     "untrusted_instruction_flags": [],
+     "supersession_history": [],
+     "archived_path": "sources/raw/SRC-000036__003_risk_mfa.sql",
+     "extraction_path": "extracted/SRC-000036.txt",
+     "ingested_at": "2026-12-29T19:03:11Z",
+     "runs": [
+      "2026-12-29T19:03:11Z"
+     ],
+     "content_ref": {
+      "section": "whole file",
+      "lines": "1-",
+      "revision": "1"
+     }
+    },
+    {
+     "id": "SRC-000039",
+     "registry": "sources",
+     "permanent_id": "SRC-000039",
      "name": "styles.css",
      "original_filename": "styles.css",
      "source_type": "code",
@@ -319,11 +366,11 @@
      "parse_error": "",
      "untrusted_instruction_flags": [],
      "supersession_history": [],
-     "archived_path": "sources/raw/SRC-000036__styles.css",
-     "extraction_path": "extracted/SRC-000036.txt",
-     "ingested_at": "2026-12-29T13:40:18Z",
+     "archived_path": "sources/raw/SRC-000039__styles.css",
+     "extraction_path": "extracted/SRC-000039.txt",
+     "ingested_at": "2026-12-29T19:03:11Z",
      "runs": [
-      "2026-12-29T13:40:18Z"
+      "2026-12-29T19:03:11Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -332,7 +379,7 @@
      }
     }
    ],
-   "building_blocks": 584,
+   "building_blocks": 625,
    "requirements": 127,
    "source_defined_requirements": 117,
    "proposed_requirements": 4,
@@ -344,8 +391,8 @@
     "CAP": 102,
     "FTR": 0,
     "MEC": 0,
-    "FNC": 133,
-    "CMP": 19,
+    "FNC": 170,
+    "CMP": 20,
     "MOD": 0,
     "SVC": 0,
     "INT": 0,
@@ -362,7 +409,7 @@
     "RSK": 4,
     "ADR": 2,
     "GAP": 10,
-    "KNW": 124
+    "KNW": 127
    },
    "layers_used": [
     "Physical hardware",

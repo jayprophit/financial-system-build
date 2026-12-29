@@ -104,6 +104,21 @@
       </div>
       <pre id="limitResult" class="hide"></pre>
     </div>
+    <div class="card"><h2>Position protections</h2>
+      <div class="grid2">
+        <label>Symbol<select id="psym"></select></label>
+        <label>Stop loss (minor)<input id="psl" type="number" placeholder="optional"></label>
+        <label>Take profit (minor)<input id="ptp" type="number" placeholder="optional"></label>
+        <label>&nbsp;<button id="protectBtn">Set protection</button></label>
+      </div>
+      <button id="evalProtectBtn" class="secondary">Evaluate protections (paper)</button>
+      <pre id="protectResult" class="hide"></pre>
+    </div>
+    <div class="card"><h2>Circuit breaker</h2><div id="breakerPanel"></div>
+      <label>Reset reason<input id="cbReason" placeholder="reviewed by risk owner"></label>
+      <button id="cbResetBtn" class="secondary">Reset circuit breaker (admin)</button>
+      <pre id="cbResult" class="hide"></pre>
+    </div>
     <div class="card wide"><h2>Alerts</h2><div id="alerts"></div></div>
   </section>
 
@@ -194,6 +209,19 @@
         <label>&nbsp;<button id="createUserBtn">Create user</button></label>
       </div>
       <pre id="userResult" class="hide"></pre>
+    </div>
+    <div class="card"><h2>My MFA (TOTP)</h2><div id="mfaStatus" class="small"></div>
+      <button id="mfaEnrollBtn" class="secondary">Enroll MFA</button>
+      <div id="mfaEnrollBox" class="hide">
+        <p class="small">Add this secret to an authenticator app, then enter its 6-digit code.</p>
+        <pre id="mfaSecret"></pre>
+        <label>Authenticator code<input id="mfaCode" placeholder="123456"></label>
+        <div class="grid2">
+          <button id="mfaActivateBtn">Activate</button>
+          <button id="mfaDisableBtn" class="secondary">Disable MFA</button>
+        </div>
+      </div>
+      <pre id="mfaResult" class="hide"></pre>
     </div>
     <div class="card wide"><h2>Process metrics</h2><pre id="metrics"></pre></div>
   </section>

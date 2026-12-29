@@ -22,6 +22,11 @@ def _state(conn, key: str, default: str = "") -> str:
     return row["value"] if row else default
 
 
+def _set_state(conn, key: str, value: str) -> None:
+    conn.execute("INSERT INTO system_state(key, value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                 (key, str(value)))
+
+
 class RiskEngine:
     def __init__(self, conn):
         self.conn = conn
@@ -45,22 +50,32 @@ class RiskEngine:
             positions_value += int(round(p["qty"] * price))
         equity = cash + positions_value
         today = iso_now()[:10]
+        # realised P&L today = today's postings to income/expense P&L accounts (4000 gains, 5100 losses)
         realised_today = 0
-        for o in self.conn.execute(
-            "SELECT o.symbol, o.qty, o.filled_price_minor, o.fee_minor FROM orders o "
-            "WHERE o.status='filled' AND o.side='sell' AND substr(o.filled_at,1,10)=?", (today,)
+        for row in self.conn.execute(
+            "SELECT p.direction, p.amount_minor FROM postings p JOIN accounts a ON a.id = p.account_id "
+            "JOIN journal_entries j ON j.id = p.entry_id WHERE a.code IN ('4000','5100') AND substr(j.created_at,1,10)=?",
+            (today,)
         ):
-            buy = self.conn.execute(
-                "SELECT avg_cost_minor FROM positions WHERE symbol = ?", (o["symbol"],)
-            ).fetchone()
-            avg_cost = buy["avg_cost_minor"] if buy else 0
-            realised_today += int(round((o["filled_price_minor"] - avg_cost) * o["qty"])) - int(o["fee_minor"] or 0)
+            realised_today += row["amount_minor"] if row["direction"] == "credit" else -row["amount_minor"]
         limits = {f"{r['scope']}:{r['key']}": r["value_minor"] for r in get_limits(self.conn)}
         open_orders = self.conn.execute("SELECT COUNT(*) AS c FROM orders WHERE status IN ('accepted','proposed')").fetchone()["c"]
+        try:
+            peak = int(_state(self.conn, "peak_equity_minor", "0") or 0)
+        except ValueError:
+            peak = 0
+        if equity > peak:
+            peak = equity
+            _set_state(self.conn, "peak_equity_minor", str(peak))
+        drawdown_pct = round((peak - equity) / peak * 100.0, 2) if peak > 0 else 0.0
         return {
             "cash_minor": cash,
             "positions_value_minor": positions_value,
             "equity_minor": equity,
+            "peak_equity_minor": peak,
+            "drawdown_pct": drawdown_pct,
+            "circuit_breaker": _state(self.conn, "circuit_breaker", "false") == "true",
+            "circuit_breaker_reason": _state(self.conn, "circuit_breaker_reason", ""),
             "realised_pnl_today_minor": realised_today,
             "open_orders": open_orders,
             "positions": pos,
@@ -71,6 +86,15 @@ class RiskEngine:
             "simulated_valuation": True,
             "generated_at": iso_now(),
         }
+
+    def reset_circuit_breaker(self, session: dict, reason: str = "") -> dict:
+        from .store_audit import ApiError, audit
+        if not session or session.get("role") != "admin":
+            raise ApiError(403, "admin_required", "only an administrator may reset the circuit breaker")
+        _set_state(self.conn, "circuit_breaker", "false")
+        _set_state(self.conn, "circuit_breaker_reason", "")
+        audit(self.conn, session["email"], "risk.circuit_breaker_reset", {"reason": str(reason or "")[:240]})
+        return self.risk_status()
 
     # --------------------------------------------------------------- evaluate
     def evaluate_order(self, order: dict, price_minor: int, actor: str = "") -> Tuple[bool, List[str], Dict[str, int]]:
@@ -109,6 +133,45 @@ class RiskEngine:
             reasons.append(f"max_open_orders_exceeded:{open_count}>={max_open}")
 
         status = self.risk_status()
+        # --- drawdown circuit breaker
+        max_dd = _limit(self.conn, "global", "max_drawdown_pct")
+        metrics["drawdown_pct_x100"] = int(status["drawdown_pct"] * 100)
+        metrics["max_drawdown_pct"] = max_dd
+        breaker = bool(status.get("circuit_breaker"))
+        if not breaker and max_dd and status["drawdown_pct"] > max_dd:
+            breaker = True
+            reason_txt = f"drawdown {status['drawdown_pct']}% exceeded max {max_dd}%"
+            _set_state(self.conn, "circuit_breaker", "true")
+            _set_state(self.conn, "circuit_breaker_reason", reason_txt)
+            from .alerts import add_alert
+            from .store_audit import audit
+            audit(self.conn, actor or "risk-engine", "risk.circuit_breaker_tripped",
+                  {"drawdown_pct": status["drawdown_pct"], "max_drawdown_pct": max_dd, "equity_minor": status["equity_minor"]})
+            add_alert(self.conn, "critical", "circuit_breaker", "circuit breaker tripped: " + reason_txt)
+        if breaker and side == "buy":
+            reasons.append("circuit_breaker_active")
+        # --- asset-class concentration (risk-increasing buys only)
+        if side == "buy":
+            max_pct = _limit(self.conn, "global", "max_asset_class_pct")
+            inst = self.conn.execute("SELECT asset_class FROM instruments WHERE symbol = ?", (symbol,)).fetchone()
+            aclass = inst["asset_class"] if inst else "unknown"
+            class_value = 0
+            for p in status["positions"]:
+                pi = self.conn.execute("SELECT asset_class FROM instruments WHERE symbol = ?", (p["symbol"],)).fetchone()
+                if pi and pi["asset_class"] == aclass:
+                    try:
+                        from .marketdata import SimulatedMarketData
+                        pp = SimulatedMarketData(self.conn).get_ticker(p["symbol"])["price_minor"]
+                    except Exception:  # noqa: BLE001
+                        pp = p["avg_cost_minor"]
+                    class_value += int(round(p["qty"] * pp))
+            equity = int(status["equity_minor"])
+            after_class = class_value + notional
+            pct = (100.0 * after_class / equity) if equity > 0 else 0.0
+            metrics["asset_class_after_pct_x100"] = int(round(pct * 100))
+            metrics["max_asset_class_pct"] = max_pct
+            if max_pct and pct > max_pct:
+                reasons.append(f"max_asset_class_concentration_exceeded:{aclass}:{round(pct, 2)}>{max_pct}")
         daily_loss = int(status["realised_pnl_today_minor"])
         max_daily_loss = _limit(self.conn, "global", "max_daily_loss_minor")
         metrics["realised_pnl_today_minor"] = daily_loss

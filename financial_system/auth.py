@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import base64
 import datetime as _dt
 import hashlib
 import hmac
 import secrets
+import struct
 import threading
 import time
 from typing import Optional
@@ -60,7 +62,73 @@ def _check_rate(ip: str) -> None:
         _login_attempts[ip] = window
 
 
-def login(conn, email: str, password: str, ip: str = "unknown") -> dict:
+# ---------------------------------------------------------------- TOTP (RFC 6238)
+TOTP_PERIOD = 30
+TOTP_DIGITS = 6
+
+
+def totp_secret() -> str:
+    return base64.b32encode(secrets.token_bytes(20)).decode().rstrip("=")
+
+
+def _totp_at(secret_b32: str, counter: int) -> str:
+    padded = secret_b32 + "=" * ((8 - len(secret_b32) % 8) % 8)
+    key = base64.b32decode(padded, casefold=True)
+    digest = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()
+    offset = digest[-1] & 0x0F
+    code = (struct.unpack(">I", digest[offset:offset + 4])[0] & 0x7FFFFFFF) % (10 ** TOTP_DIGITS)
+    return str(code).zfill(TOTP_DIGITS)
+
+
+def totp_code(secret_b32: str, at: Optional[float] = None) -> str:
+    return _totp_at(secret_b32, int((at if at is not None else time.time()) // TOTP_PERIOD))
+
+
+def verify_totp(secret_b32: str, code: str, window: int = 1, at: Optional[float] = None) -> bool:
+    if not secret_b32 or not code:
+        return False
+    code = str(code).strip()
+    if len(code) != TOTP_DIGITS or not code.isdigit():
+        return False
+    counter = int((at if at is not None else time.time()) // TOTP_PERIOD)
+    for delta in range(-window, window + 1):
+        if hmac.compare_digest(_totp_at(secret_b32, counter + delta), code):
+            return True
+    return False
+
+
+def mfa_enroll(conn, session: dict) -> dict:
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (session["id"],)).fetchone()
+    if row["totp_enabled"]:
+        raise ApiError(409, "mfa_already_enabled", "MFA is already enabled for this account")
+    secret = totp_secret()
+    conn.execute("UPDATE users SET totp_secret = ?, totp_enabled = 0 WHERE id = ?", (secret, session["id"]))
+    audit(conn, session["email"], "auth.mfa_enrolled", {"user_id": session["id"], "activated": False})
+    uri = f"otpauth://totp/FinancialSystem:{session['email']}?secret={secret}&issuer=FinancialSystem&digits={TOTP_DIGITS}&period={TOTP_PERIOD}"
+    return {"secret": secret, "otpauth_uri": uri, "note": "not active until /auth/mfa/activate is called with a valid code"}
+
+
+def mfa_activate(conn, session: dict, code: str) -> dict:
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (session["id"],)).fetchone()
+    if not row["totp_secret"]:
+        raise ApiError(409, "mfa_not_enrolled", "call /auth/mfa/enroll first")
+    if not verify_totp(row["totp_secret"], code):
+        raise ApiError(401, "invalid_totp", "the verification code is not valid")
+    conn.execute("UPDATE users SET totp_enabled = 1 WHERE id = ?", (session["id"],))
+    audit(conn, session["email"], "auth.mfa_activated", {"user_id": session["id"]})
+    return {"mfa_enabled": True}
+
+
+def mfa_disable(conn, session: dict, code: str) -> dict:
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (session["id"],)).fetchone()
+    if row["totp_enabled"] and not verify_totp(row["totp_secret"], code):
+        raise ApiError(401, "invalid_totp", "the verification code is not valid")
+    conn.execute("UPDATE users SET totp_secret = NULL, totp_enabled = 0 WHERE id = ?", (session["id"],))
+    audit(conn, session["email"], "auth.mfa_disabled", {"user_id": session["id"]})
+    return {"mfa_enabled": False}
+
+
+def login(conn, email: str, password: str, ip: str = "unknown", totp_code: Optional[str] = None) -> dict:
     _check_rate(ip)
     email = (email or "").strip().lower()
     row = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
@@ -74,6 +142,13 @@ def login(conn, email: str, password: str, ip: str = "unknown") -> dict:
     if not hmac.compare_digest(pw_hash, row["password_hash"]):
         audit(conn, email, "auth.login_failed", {"reason": "bad_password", "ip": ip})
         raise ApiError(401, "invalid_credentials", "invalid email or password")
+    if row["totp_enabled"]:
+        if not totp_code:
+            audit(conn, email, "auth.mfa_required", {"ip": ip})
+            raise ApiError(401, "mfa_required", "a TOTP verification code is required")
+        if not verify_totp(row["totp_secret"], totp_code):
+            audit(conn, email, "auth.login_failed", {"reason": "invalid_totp", "ip": ip})
+            raise ApiError(401, "invalid_totp", "the verification code is not valid")
     token = secrets.token_urlsafe(32)
     token_hash = hashlib.sha256(token.encode()).hexdigest()
     now = _dt.datetime.now(_dt.timezone.utc)
@@ -99,6 +174,11 @@ def authenticate(conn, token: Optional[str]) -> Optional[dict]:
     if row["expires_at"] < iso_now():
         return None
     return {"id": row["user_id"], "email": row["email"], "role": row["role"], "token_hash": token_hash}
+
+
+def mfa_status(conn, session: dict) -> dict:
+    row = conn.execute("SELECT totp_enabled, totp_secret FROM users WHERE id = ?", (session["id"],)).fetchone()
+    return {"mfa_enabled": bool(row["totp_enabled"]), "mfa_pending": bool(row["totp_secret"]) and not bool(row["totp_enabled"])}
 
 
 def logout(conn, session: dict) -> None:

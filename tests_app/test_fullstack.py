@@ -22,7 +22,7 @@ class TestPlatform(ApiTestCase):
         status, ready = self.call("GET", "/api/v1/ready")
         self.assertEqual(status, 200)
         self.assertTrue(ready["ready"])
-        self.assertEqual(ready["migrations"], ["001_init", "002_fullstack"])
+        self.assertEqual(ready["migrations"], ["001_init", "002_fullstack", "003_risk_mfa"])
         status, meta = self.call("GET", "/api/v1/meta", tok=self.viewer)
         self.assertEqual(status, 200)
         self.assertEqual(meta["live_adapter"], "not-connected")

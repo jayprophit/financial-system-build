@@ -54,7 +54,7 @@ async function enterApp() {
   const inst = await api("GET", "/api/v1/instruments");
   S.instruments = inst.instruments;
   const opts = S.instruments.filter((i) => i.asset_class !== "cash").map((i) => `<option value="${esc(i.symbol)}">${esc(i.symbol)} — ${esc(i.name)}</option>`).join("");
-  el("osym").innerHTML = opts; el("bsym").innerHTML = opts;
+  el("osym").innerHTML = opts; el("bsym").innerHTML = opts; el("psym").innerHTML = opts;
   await refreshAll();
 }
 if (S.token) enterApp().catch(() => { S.token = ""; el("loginView").classList.remove("hide"); });
@@ -105,9 +105,13 @@ async function refreshAll() {
 
     el("risk").innerHTML = `
       <div class="row"><span>Equity</span><span>${money(risk.equity_minor)}</span></div>
+      <div class="row"><span>Peak equity</span><span>${money(risk.peak_equity_minor)}</span></div>
+      <div class="row"><span>Drawdown</span><span>${risk.drawdown_pct}%</span></div>
       <div class="row"><span>Realised P&amp;L today</span><span>${money(risk.realised_pnl_today_minor)}</span></div>
       <div class="row"><span>Open orders</span><span>${risk.open_orders}</span></div>
       <div class="row"><span>Emergency stop</span><span>${risk.emergency_stop ? "ACTIVE" : "off"}</span></div>`;
+    el("breakerPanel").innerHTML = `<div class="row"><span>Circuit breaker</span><b style="color:${risk.circuit_breaker ? "#fecaca" : "#86efac"}">${risk.circuit_breaker ? "TRIPPED — " + esc(risk.circuit_breaker_reason) : "not tripped"}</b></div>`;
+    el("mfaStatus").textContent = S.user.mfa_enabled ? "MFA is enabled on your account." : (S.user.mfa_pending ? "MFA enrollment pending activation." : "MFA is not enabled.");
     el("limits").innerHTML = table([["Scope", (l) => l.scope], ["Key", (l) => l.key], ["Value", (l) => l.value_minor],
       ["Updated by", (l) => l.updated_by], ["At", (l) => l.updated_at]], limits.limits);
     el("alerts").innerHTML = table([["#", (a) => a.id], ["Severity", (a) => a.severity], ["Code", (a) => a.code],
@@ -236,4 +240,39 @@ el("createUserBtn").addEventListener("click", async () => {
     const u = await api("POST", "/api/v1/users", { email: el("uemail").value, password: el("upass").value, role: el("urole").value });
     show("userResult", u); el("upass").value = ""; await refreshAll();
   } catch (e) { show("userResult", "Error: " + e.message); }
+});
+
+// ---------------------------------------------------------------- protections / breaker / mfa
+el("protectBtn").addEventListener("click", async () => {
+  try {
+    const body = {};
+    if (el("psl").value) body.stop_loss_minor = parseInt(el("psl").value, 10);
+    if (el("ptp").value) body.take_profit_minor = parseInt(el("ptp").value, 10);
+    const res = await api("PUT", `/api/v1/positions/${encodeURIComponent(el("psym").value)}/protection`, body);
+    show("protectResult", res); await refreshAll();
+  } catch (e) { show("protectResult", "Error: " + e.message); }
+});
+el("evalProtectBtn").addEventListener("click", async () => {
+  try { show("protectResult", await api("POST", "/api/v1/risk/protections/evaluate", {})); await refreshAll(); }
+  catch (e) { show("protectResult", "Error: " + e.message); }
+});
+el("cbResetBtn").addEventListener("click", async () => {
+  try { show("cbResult", await api("POST", "/api/v1/risk/circuit-breaker/reset", { reason: el("cbReason").value })); await refreshAll(); }
+  catch (e) { show("cbResult", "Error: " + e.message); }
+});
+el("mfaEnrollBtn").addEventListener("click", async () => {
+  try {
+    const res = await api("POST", "/api/v1/auth/mfa/enroll", {});
+    el("mfaEnrollBox").classList.remove("hide");
+    el("mfaSecret").textContent = res.secret + "\n" + res.otpauth_uri;
+    await refreshAll();
+  } catch (e) { show("mfaResult", "Error: " + e.message); }
+});
+el("mfaActivateBtn").addEventListener("click", async () => {
+  try { show("mfaResult", await api("POST", "/api/v1/auth/mfa/activate", { totp_code: el("mfaCode").value })); await refreshAll(); }
+  catch (e) { show("mfaResult", "Error: " + e.message); }
+});
+el("mfaDisableBtn").addEventListener("click", async () => {
+  try { show("mfaResult", await api("POST", "/api/v1/auth/mfa/disable", { totp_code: el("mfaCode").value })); await refreshAll(); }
+  catch (e) { show("mfaResult", "Error: " + e.message); }
 });
