@@ -13,29 +13,51 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Unit tests
+
+      - name: Knowledge-engine tests (ekae)
         run: python3 -m unittest discover -s tests -t tests -v
-      - name: Build demo knowledge base from example sources
-        run: |
-          python3 -m ekae --root demo-knowledge run examples/sources \
-            --registry examples/external-registry/legacy-inf-registry.json \
-            --project demo --work-packages 2 --label "CI build"
+
+      - name: Financial system full-stack tests (API, ledger, risk, policy, dashboard)
+        run: python3 -m unittest discover -s tests_app -t tests_app -v
+
+      - name: Build the financial system knowledge base
+        run: python3 scripts/build_financial_knowledge.py --out demo-knowledge --showcase demo-showcase
+
       - name: Verify knowledge-base integrity
         run: python3 -m ekae --root demo-knowledge verify
+
       - name: Check committed showcase matches a fresh build
         run: |
           python3 - <<'PY'
           import json
           fresh = json.load(open("demo-knowledge/registries/building_blocks.json"))
-          show = json.load(open("examples/engineering-knowledge/showcase.json"))
-          assert sorted(fresh) == show["block_ids"], "block ids differ from examples/engineering-knowledge/showcase.json"
+          show = json.load(open("knowledge/financial-system/showcase.json"))
+          assert sorted(fresh) == show["block_ids"], "block ids differ from knowledge/financial-system/showcase.json"
           assert show["verification"]["result"] == "PASS"
+          assert set(show["legacy_ids_preserved"]) == {"FIN-0001", "FIN-0002", "FIN-0003", "FIN-0004", "FIN-0005"}
           print("showcase block ids match:", len(fresh))
           PY
+
+      - name: Seed demo database and check the CLI smoke path
+        run: |
+          python3 -m financial_system seed-demo --db demo-data/financial.db
+          python3 - <<'PY'
+          import json, os, sys, tempfile
+          sys.path.insert(0, os.getcwd())
+          from financial_system.api import App
+          app = App("demo-data/financial.db")
+          status, headers, body = app.handle("GET", "/", {}, b"")
+          assert status == 200 and b"Financial System Build" in body
+          status, headers, body = app.handle("GET", "/api/v1/health", {}, b"")
+          data = json.loads(body)
+          assert data["status"] == "ok" and data["live_enabled"] is False
+          print("health:", data)
+          PY
+
       - name: Upload reports
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-and-verification
+          name: financial-system-build-reports
           path: |
             demo-knowledge/reports/coverage.md
             demo-knowledge/traceability/matrix.md

@@ -1,0 +1,10 @@
+scope,key,value_minor,description
+global,max_order_notional_minor,50000,maximum notional value of a single paper order in minor units (GBP pence)
+global,max_daily_loss_minor,20000,maximum realised loss per day in minor units
+global,min_reserve_minor,900,minimum cash reserve that must remain unspent
+global,max_open_orders,20,maximum simultaneous open orders
+symbol,BTC,max_position_notional_minor,100000,maximum BTC position notional
+symbol,ETH,max_position_notional_minor,75000,maximum ETH position notional
+symbol,SPY,max_position_notional_minor,150000,maximum SPY position notional
+symbol,VWRL,max_position_notional_minor,150000,maximum VWRL ETF position notional
+symbol,GB00B24XFJ94,max_position_notional_minor,200000,maximum UK gilt position notional

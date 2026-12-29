@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://github.com/jayprophit/engineering-knowledge-engine/schemas/source.schema.json",
+ "$id": "https://github.com/jayprophit/financial-system-build/schemas/source.schema.json",
  "title": "EKEA Source Record (SRC)",
  "type": "object",
  "required": [

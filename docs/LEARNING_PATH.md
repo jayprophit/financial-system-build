@@ -19,7 +19,7 @@ connects), **Advanced** (interfaces, dependencies), **Expert** (trade-offs, veri
 
 ## 2. Atomic building block vs compound requirement
 
-- **Beginner** — "The OS must support encrypted sync with offline access, automatic conflict
+- **Beginner** — "The ledger must support encrypted sync with offline access, automatic conflict
   resolution and cloud storage" is really four separate jobs. EKEA splits it so each job can be
   assigned, built and tested on its own.
 - **Intermediate** — Each atomic clause becomes its own `REQ-…` + `BLK-…`, while the derived clauses
@@ -106,17 +106,14 @@ connects), **Advanced** (interfaces, dependencies), **Expert** (trade-offs, veri
 
 ## Practical exercises
 
-1. Add a new Markdown spec with three `must` sentences and one `should` sentence. Run `run` and find
-   the confidence difference between them in `registries/requirements.json`.
-2. Write a compound requirement with `with A, B and C` and verify it splits into four blocks;
-   inspect `relationships.json` for `DERIVED_FROM`/`CONTAINS`.
-3. Add a second copy of `sync-spec.md` under another name. Confirm `DUPLICATES` edges appear and the
+1. Add a new finance requirement note with three `must` sentences and one `should` sentence. Run the pipeline and find the confidence difference between them in `registries/requirements.json`.
+2. Write a compound finance requirement (e.g. "The ledger must support X with A, B and C") and verify it splits into four blocks; inspect `_relationships.json` for `DERIVED_FROM`/`CONTAINS`.
+3. Add a second copy of `financial-system-specification.md` under another name. Confirm `DUPLICATES` edges appear and the
    block count does not increase.
-4. Set a requirement's `lifecycle_status` to `VERIFIED` without evidence and run `verify` — read
-   which check fails and why.
+4. Set a requirement's `lifecycle_status` to `VERIFIED` without evidence and run `python3 -m ekae verify` — read which check fails and why.
 5. Create a failed/inaccessible source (e.g. rename a `.png`) and confirm it is catalogued as
    `INACCESSIBLE` with a limitation note.
-6. Export the SQL file and inspect `records` and `relationships` tables.
+6. Run `python3 -m ekae export` and inspect the SQL export's `records` and `relationships` tables.
 
 ## Glossary
 

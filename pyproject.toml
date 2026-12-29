@@ -3,28 +3,29 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ekae"
+name = "financial-system-build"
 version = "1.0.0"
-description = "Universal Document-to-Architecture Engineering Protocol v1.0 engine: ingestion, provenance, atomic building blocks, registries, traceability, gap analysis and verification"
+description = "Financial System Build — Genesis Financial Intelligence System: full-stack stdlib+SQLite financial slice and the document-to-architecture knowledge base that turns the specification into traceable requirements, specs and work packages."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Jonathan Powell", email = "jprophit@gmail.com" }]
-keywords = ["engineering-knowledge", "architecture", "requirements-traceability", "knowledge-graph", "provenance"]
+keywords = ["finance", "ledger", "double-entry", "risk-engine", "paper-trading", "policy-engine", "audit", "requirements-traceability"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Accounting",
     "Topic :: Software Development :: Documentation",
-    "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = []
 
 [project.scripts]
+financial-system = "financial_system.__main__:main"
 ekae = "ekae.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/jayprophit/engineering-knowledge-engine"
+Homepage = "https://github.com/jayprophit/financial-system-build"
 
 [tool.setuptools]
-packages = ["ekae"]
+packages = ["ekae", "financial_system"]

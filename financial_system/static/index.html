@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial System Build — Dashboard</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e2e8f0}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:#111a2e;border-bottom:1px solid #24314f}
+h1{font-size:16px;margin:0;letter-spacing:.02em}
+.badge{font-size:11px;padding:3px 9px;border-radius:999px;background:#1e293b;border:1px solid #334155}
+.badge.warn{background:#3b2f0b;border-color:#a16207;color:#fde68a}
+.badge.danger{background:#450a0a;border-color:#b91c1c;color:#fecaca}
+.badge.ok{background:#052e16;border-color:#15803d;color:#86efac}
+main{padding:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:#111a2e;border:1px solid #24314f;border-radius:12px;padding:14px;min-width:0}
+.card h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #24314f;font-size:13px}
+.row:last-child{border:none}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #24314f;overflow-wrap:anywhere}
+th{color:#94a3b8;font-weight:600}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:#0b1220;border:1px solid #334155;border-radius:8px;padding:7px 8px;margin:3px 0 8px}
+button{background:#2563eb;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+button.secondary{background:#334155}
+button.danger{background:#b91c1c}
+button:disabled{opacity:.5;cursor:not-allowed}
+label{font-size:12px;color:#94a3b8}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;background:#0b1220;border:1px solid #24314f;border-radius:8px;padding:8px;max-height:220px;overflow:auto}
+.login{max-width:360px;margin:8vh auto;background:#111a2e;border:1px solid #24314f;border-radius:14px;padding:20px}
+.small{font-size:11px;color:#94a3b8}
+.hide{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#status{margin-left:auto;font-size:12px}
+</style>
+</head>
+<body>
+<div id="loginView" class="login">
+  <h1>Financial System Build</h1>
+  <p class="small">Genesis Financial Intelligence System — working slice. Simulated market data. LIVE trading disabled by default. No guaranteed returns.</p>
+  <label>Email<input id="email" type="email" autocomplete="username" value="admin@example.test"></label>
+  <label>Password<input id="password" type="password" autocomplete="current-password" value="admin-pass-123"></label>
+  <button id="loginBtn" style="width:100%">Sign in</button>
+  <div id="loginError" class="small" style="color:#fca5a5;margin-top:8px"></div>
+</div>
+
+<div id="appView" class="hide">
+<header>
+  <h1>Financial System Build</h1>
+  <span id="bMode" class="badge">mode: …</span>
+  <span id="bLive" class="badge">live: …</span>
+  <span id="bStop" class="badge">emergency stop: …</span>
+  <span id="bUser" class="badge">…</span>
+  <button id="logoutBtn" class="secondary" style="margin-left:auto">Sign out</button>
+</header>
+<main>
+  <section class="card"><h2>Portfolio (simulated valuation)</h2><div id="portfolio"></div></section>
+  <section class="card"><h2>Risk status</h2><div id="risk"></div></section>
+
+  <section class="card"><h2>Accounts</h2><div id="accounts"></div></section>
+  <section class="card"><h2>Trial balance</h2><div id="trial"></div></section>
+
+  <section class="card"><h2>Post journal entry</h2>
+    <label>Reference (idempotency key)<input id="jref" placeholder="entry-0001"></label>
+    <label>Description<input id="jdesc" placeholder="Owner capital injection"></label>
+    <label>Lines (JSON array)<textarea id="jlines" rows="4">[{"account_code":"1000","direction":"debit","amount_minor":10000},{"account_code":"3000","direction":"credit","amount_minor":10000}]</textarea></label>
+    <button id="postEntryBtn">Post entry</button>
+    <pre id="entryResult" class="hide"></pre>
+  </section>
+
+  <section class="card"><h2>Paper order ticket</h2>
+    <div class="grid2">
+      <label>Client order id<input id="oid" placeholder="ord-1"></label>
+      <label>Symbol<select id="osym"></select></label>
+      <label>Side<select id="oside"><option value="buy">buy</option><option value="sell">sell</option></select></label>
+      <label>Order type<select id="otype"><option value="market">market</option><option value="limit">limit</option></select></label>
+      <label>Quantity<input id="oqty" type="number" step="any" value="0.001"></label>
+      <label>Limit price (minor)<input id="olimit" type="number" placeholder="optional"></label>
+      <label>Mode<select id="omode"><option value="paper">paper</option><option value="research">research</option><option value="live">live</option></select></label>
+      <label>Proposed by<select id="oby"><option value="human">human</option><option value="ai">ai (proposes only)</option></select></label>
+    </div>
+    <button id="placeOrderBtn">Submit order through risk &amp; policy engines</button>
+    <pre id="orderResult" class="hide"></pre>
+  </section>
+
+  <section class="card"><h2>Orders</h2><div id="orders"></div></section>
+
+  <section class="card"><h2>Governance controls</h2>
+    <label>Emergency stop reason<input id="stopReason" placeholder="risk incident"></label>
+    <div class="grid2">
+      <button id="stopOnBtn" class="danger">Activate emergency stop</button>
+      <button id="stopOffBtn" class="secondary">Release (admin)</button>
+    </div>
+    <label style="display:block;margin-top:10px">Live mode confirmation phrase<input id="liveConfirm" placeholder="ENABLE LIVE"></label>
+    <div class="grid2">
+      <button id="liveOnBtn">Enable live mode (admin)</button>
+      <button id="liveOffBtn" class="secondary">Disable live mode</button>
+    </div>
+    <div id="govResult" class="small" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card"><h2>Audit trail</h2>
+    <div id="auditVerify"></div>
+    <div id="audit" style="margin-top:8px"></div>
+  </section>
+
+  <section class="card"><h2>Yield projection (simulated estimate)</h2>
+    <div class="grid2">
+      <label>Principal (minor)<input id="yp" type="number" value="100000"></label>
+      <label>Annual rate %<input id="yr" type="number" step="any" value="5"></label>
+      <label>Years<input id="yy" type="number" step="any" value="10"></label>
+      <label>Monthly contribution (minor)<input id="yc" type="number" value="1000"></label>
+    </div>
+    <button id="yieldBtn" class="secondary">Project</button>
+    <pre id="yieldResult" class="hide"></pre>
+  </section>
+</main>
+</div>
+
+<script>
+const S = { token: sessionStorage.getItem("fs_token") || "", user: null, instruments: [] };
+const el = (id) => document.getElementById(id);
+const money = (m) => (m === null || m === undefined) ? "—" : (Number(m) / 100).toFixed(2);
+
+async function api(method, path, body) {
+  const res = await fetch(path, {
+    method,
+    headers: { "Content-Type": "application/json", ...(S.token ? { Authorization: "Bearer " + S.token } : {}) },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error((data.error && data.error.message) || res.statusText); e.code = data.error && data.error.code; e.status = res.status; throw e; }
+  return data;
+}
+function show(id, obj) { const n = el(id); n.classList.remove("hide"); n.textContent = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2); }
+function badge(n, text, cls) { n.textContent = text; n.className = "badge " + (cls || ""); }
+
+el("loginBtn").onclick = async () => {
+  try {
+    el("loginError").textContent = "";
+    const data = await api("POST", "/api/v1/auth/login", { email: el("email").value, password: el("password").value });
+    S.token = data.token; sessionStorage.setItem("fs_token", data.token);
+    await enterApp();
+  } catch (e) { el("loginError").textContent = e.message; }
+};
+el("logoutBtn").onclick = async () => {
+  try { await api("POST", "/api/v1/auth/logout", {}); } catch (e) {}
+  S.token = ""; sessionStorage.removeItem("fs_token");
+  el("appView").classList.add("hide"); el("loginView").classList.remove("hide");
+};
+
+async function enterApp() {
+  S.user = await api("GET", "/api/v1/me");
+  el("bUser").textContent = S.user.email + " (" + S.user.role + ")";
+  el("loginView").classList.add("hide"); el("appView").classList.remove("hide");
+  const inst = await api("GET", "/api/v1/instruments");
+  S.instruments = inst.instruments;
+  el("osym").innerHTML = S.instruments.filter(i => i.asset_class !== "cash").map(i => `<option value="${i.symbol}">${i.symbol} — ${i.name}</option>`).join("");
+  await refreshAll();
+}
+
+async function refreshAll() {
+  try {
+    const [health, state, portfolio, risk, accounts, trial, orders, auditV, audit] = await Promise.all([
+      api("GET", "/api/v1/health"), api("GET", "/api/v1/system/state"), api("GET", "/api/v1/portfolio"),
+      api("GET", "/api/v1/risk/status"), api("GET", "/api/v1/accounts"), api("GET", "/api/v1/reports/trial-balance"),
+      api("GET", "/api/v1/orders"), api("GET", "/api/v1/audit/verify"), api("GET", "/api/v1/audit?limit=12"),
+    ]);
+    badge(el("bMode"), "mode: " + state.mode, state.mode === "live" ? "danger" : "ok");
+    badge(el("bLive"), "live: " + (state.live_enabled ? "ENABLED" : "disabled"), state.live_enabled ? "warn" : "ok");
+    badge(el("bStop"), "emergency stop: " + (state.emergency_stop ? "ACTIVE" : "off"), state.emergency_stop ? "danger" : "ok");
+
+    el("portfolio").innerHTML = `
+      <div class="row"><span>Equity</span><b>${money(portfolio.equity_minor)} ${portfolio.base_currency}</b></div>
+      <div class="row"><span>Cash</span><span>${money(portfolio.cash_minor)}</span></div>
+      <div class="row"><span>Positions value</span><span>${money(portfolio.positions_value_minor)}</span></div>
+      <div class="row"><span>Unrealised P&amp;L (simulated)</span><span>${money(portfolio.unrealised_pnl_minor)}</span></div>
+      <div class="row"><span>Realised P&amp;L</span><span>${money(portfolio.realised_pnl_minor)}</span></div>
+      ${portfolio.positions.length ? "<table><tr><th>Symbol</th><th>Qty</th><th>Avg cost</th><th>Value</th><th>Unreal.</th></tr>" +
+        portfolio.positions.map(p => `<tr><td>${p.symbol}</td><td>${p.qty}</td><td>${money(p.avg_cost_minor)}</td><td>${money(p.value_minor)}</td><td>${money(p.unrealised_pnl_minor)}</td></tr>`).join("") + "</table>" : "<p class='small'>No open positions.</p>"}
+      <p class="small">Valuation uses the simulated price provider — not live market data.</p>`;
+
+    el("risk").innerHTML = `
+      <div class="row"><span>Equity</span><span>${money(risk.equity_minor)}</span></div>
+      <div class="row"><span>Realised P&amp;L today</span><span>${money(risk.realised_pnl_today_minor)}</span></div>
+      <div class="row"><span>Open orders</span><span>${risk.open_orders}</span></div>
+      ${Object.entries(risk.limits).map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join("")}`;
+
+    el("accounts").innerHTML = "<table><tr><th>Code</th><th>Name</th><th>Type</th><th>Bal (minor)</th></tr>" +
+      accounts.accounts.map(a => `<tr><td>${a.code}</td><td>${a.name}</td><td>${a.type}</td><td>${a.currency === "GBP" ? money(a.balance_minor) : a.balance_minor}</td></tr>`).join("") + "</table>";
+
+    el("trial").innerHTML = "<table><tr><th>Currency</th><th>Debits</th><th>Credits</th><th>OK</th></tr>" +
+      trial.currencies.map(c => `<tr><td>${c.currency}</td><td>${c.debits}</td><td>${c.credits}</td><td>${c.balanced ? "✔" : "✘"}</td></tr>`).join("") +
+      `</table><p class="small">Balanced: ${trial.balanced} · generated ${trial.generated_at}</p>`;
+
+    el("orders").innerHTML = orders.orders.length ? "<table><tr><th>#</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Mode</th><th>Status</th><th>Reason</th></tr>" +
+      orders.orders.map(o => `<tr><td>${o.id}</td><td>${o.symbol}</td><td>${o.side}</td><td>${o.qty}</td><td>${o.mode}</td><td>${o.status}</td><td>${(o.reason || "").slice(0, 60)}</td></tr>`).join("") + "</table>" : "<p class='small'>No orders yet.</p>";
+
+    el("auditVerify").innerHTML = `<div class="row"><span>Audit chain</span><b style="color:${auditV.valid ? "#86efac" : "#fecaca"}">${auditV.valid ? "valid" : "TAMPERED"} (${auditV.records_checked} records)</b></div>`;
+    el("audit").innerHTML = "<table><tr><th>#</th><th>Time</th><th>Actor</th><th>Action</th></tr>" +
+      audit.audit.map(a => `<tr><td>${a.id}</td><td>${a.ts}</td><td>${a.actor}</td><td>${a.action}</td></tr>`).join("") + "</table>";
+  } catch (e) {
+    if (e.status === 401) { S.token = ""; sessionStorage.removeItem("fs_token"); el("appView").classList.add("hide"); el("loginView").classList.remove("hide"); }
+    else console.error(e);
+  }
+}
+
+el("postEntryBtn").onclick = async () => {
+  try {
+    let lines; try { lines = JSON.parse(el("jlines").value); } catch (e) { throw new Error("Lines must be valid JSON"); }
+    const entry = await api("POST", "/api/v1/journal-entries", { ref: el("jref").value || "ui-" + Date.now(), description: el("jdesc").value || "Manual journal entry", lines });
+    show("entryResult", entry); await refreshAll();
+  } catch (e) { show("entryResult", "Error: " + e.message); }
+};
+el("placeOrderBtn").onclick = async () => {
+  try {
+    const body = {
+      client_order_id: el("oid").value || "ui-" + Date.now(), symbol: el("osym").value, side: el("oside").value,
+      qty: parseFloat(el("oqty").value), order_type: el("otype").value, mode: el("omode").value, proposed_by: el("oby").value,
+    };
+    if (body.order_type === "limit") body.limit_price_minor = parseInt(el("olimit").value, 10);
+    const order = await api("POST", "/api/v1/orders", body);
+    show("orderResult", order); await refreshAll();
+  } catch (e) { show("orderResult", "Error: " + e.message); }
+};
+el("stopOnBtn").onclick = async () => { try { await api("POST", "/api/v1/system/emergency-stop", { active: true, reason: el("stopReason").value }); el("govResult").textContent = "Emergency stop activated."; await refreshAll(); } catch (e) { el("govResult").textContent = e.message; } };
+el("stopOffBtn").onclick = async () => { try { await api("POST", "/api/v1/system/emergency-stop", { active: false, reason: "resolved" }); el("govResult").textContent = "Emergency stop released."; await refreshAll(); } catch (e) { el("govResult").textContent = e.message; } };
+el("liveOnBtn").onclick = async () => { try { await api("POST", "/api/v1/system/live-mode", { enable: true, confirm: el("liveConfirm").value }); el("govResult").textContent = "Live mode enabled (no live adapter is connected)."; await refreshAll(); } catch (e) { el("govResult").textContent = e.message; } };
+el("liveOffBtn").onclick = async () => { try { await api("POST", "/api/v1/system/live-mode", { enable: false }); el("govResult").textContent = "Live mode disabled."; await refreshAll(); } catch (e) { el("govResult").textContent = e.message; } };
+el("yieldBtn").onclick = async () => {
+  try {
+    const data = await api("POST", "/api/v1/yield/projection", { principal_minor: parseInt(el("yp").value, 10), annual_rate_pct: parseFloat(el("yr").value), years: parseFloat(el("yy").value), monthly_contribution_minor: parseInt(el("yc").value, 10), compounding: "monthly" });
+    show("yieldResult", data);
+  } catch (e) { show("yieldResult", "Error: " + e.message); }
+};
+if (S.token) enterApp().catch(() => { S.token = ""; el("loginView").classList.remove("hide"); });
+</script>
+</body>
+</html>

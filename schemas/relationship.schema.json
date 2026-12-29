@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://github.com/jayprophit/engineering-knowledge-engine/schemas/relationship.schema.json",
+ "$id": "https://github.com/jayprophit/financial-system-build/schemas/relationship.schema.json",
  "title": "EKEA Relationship Edge",
  "type": "object",
  "required": [

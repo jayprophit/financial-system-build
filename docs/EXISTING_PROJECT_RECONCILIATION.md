@@ -1,54 +1,42 @@
-# Reconciling with existing repositories (`jayprophit` ecosystem)
+# Reconciliation with the existing Genesis programme
 
-The protocol says: *inspect what already exists before creating anything new; preserve existing
-permanent identifiers; do not overwrite functioning implementations.*
+The source material for this repository comes from the owner's own Genesis project:
 
-This note records what was inspected before building this repository and how EKEA relates to it.
-
-## Inspected before building (2026-12-29)
-
-| Repository | Observed structure | Relevance |
+| Source | Location | Use here |
 | --- | --- | --- |
-| `jayprophit/Genesis` | `registry/requirements/shard-0001.json` (`GEN-REQ-0045-01`…), `registry/CAPABILITY_REGISTRY.json`, `registry/SCOPE_REGISTER.json`, `registry/POL-SCOPE-0001.json`, `docs/AETHERIUS_ENGINEERING_DIRECTIVE_AND_DOCUMENT_TO_ARCHITECTURE_PROTOCOL_2026-12-23.md`, `genesis_model/capability_registry.py` | Existing requirement programme and registries; source of the legacy-ID convention |
-| `jayprophit/Aetherius-OS`, `Aetherius_One`, `Agent-Bridge`, `agent-bridge-comm`, `hive-mind-rea-template`, `Materials-Atlas-Table-Codex---MAT` | Present as public repositories | Proposed consumers of a shared knowledge engine (protocol "Recommended application" table) |
+| `docs/GENESIS_FINANCIAL_INTELLIGENCE_HANDOFF.md` (Genesis repo) | copied to `sources/financial-intelligence-handoff.md` | Derived working-state handoff for the "Financial AI System Build" conversation |
+| `docs/GENESIS_FINANCIAL_INTELLIGENCE_CONVERSATION_2026-04-25.md` (Genesis repo) | copied to `sources/financial-ai-system-build-conversation.md` | Absorbed conversation, including the compiled 50-section handoff |
+| `FIN-0001 … FIN-0005` requirement identifiers | `registries/legacy-financial-requirements.json` | Legacy identifiers preserved verbatim during reconciliation |
 
 ## Decisions
 
-1. **New repository rather than modifying Genesis.** The protocol is a cross-project engine; adding
-   it to Genesis would couple unrelated repos. No existing repository was modified.
-2. **Legacy IDs are preserved verbatim.** `reconcile.py` reads `{req_id, name, description,
-   ladder_state, acceptance, dependencies}` records and stores `req_id` in `legacy_ids` on both the
-   `BLK` and `REQ` records. `INF-…`, `GEN-REQ-…` or any other prefix are never renumbered.
-3. **Existing states are not promoted.** A legacy `ladder_state` is stored as `legacy_status`; the
-   canonical lifecycle becomes `MAPPED` (or `PROPOSED` for speculative content), because a registry
-   row is a documented requirement, not implementation evidence.
-4. **Dependencies are re-linked.** Legacy dependency IDs (e.g. `INF-0001`) become `DEPENDS_ON` edges
-   between the new canonical records when both sides are present; unresolved ones are reported in
-   the reconciliation stats as `unresolved_legacy_dependencies`.
-5. **Duplicates merge, not overwrite.** If a legacy requirement matches an already extracted block,
-   the legacy ID and source reference are appended to the canonical record and a `DUPLICATES` edge is
-   recorded.
-6. **Proposed project responsibilities** from the protocol's "Recommended application" table
-   (Genesis = ingestion/coordination, Genesis Model = extraction/semantic analysis, Agent Bridge =
-   communication, etc.) remain **proposals**. EKEA does not claim any of those repositories
-   currently implement them. The deterministic extractor/classifier in this package is a working
-   baseline that an embedding/LLM stage could later extend.
+1. **The financial system description is the requirement authority for this repository.** The master
+   engineering protocol (Universal Document-to-Architecture Protocol v1.0) is used as the method that
+   turns that description into registered requirements, specifications and work packages.
+2. **Legacy identifiers are never renumbered.** `reconcile.py` keeps `FIN-…` in `legacy_ids` on both
+   `BLK` and `REQ` records, preserves the legacy `ladder_state` as `legacy_status`, and re-links legacy
+   `dependencies` as `DEPENDS_ON` edges (`FIN-0002 → FIN-0001`, `FIN-0003 → FIN-0002`,
+   `FIN-0004 → FIN-0003`, `FIN-0005 → FIN-0002`).
+3. **A legacy registry row is a documented requirement, not implementation evidence.** Canonical
+   lifecycle starts at `MAPPED` (never `VERIFIED`). It advances to `IMPLEMENTED` only where an
+   `implementation_refs` symbol is found in ingested code, which then creates an `IMPLEMENTS` edge
+   from the real code block (`EXISTING_IMPLEMENTATION`).
+4. **Duplicates merge, nothing is overwritten.** If a specification sentence and a legacy requirement
+   describe the same thing, the legacy id is appended to the canonical record and a `DUPLICATES` edge
+   is recorded.
+5. **The Genesis repository itself was not modified.** Genesis remains the wider ecosystem; this
+   repository is the standalone financial-system build requested by the owner, with its own working
+   slice and knowledge base.
+6. **Revalidate time-sensitive facts.** Fees, APYs, platform availability and regulations in the
+   conversation are treated as historical notes (see `sources/financial-system-specification.md` §3),
+   not facts.
 
-## Importing the Genesis requirement shard
-
-The committed example (`examples/external-registry/legacy-inf-registry.json`) demonstrates the exact
-format. To reconcile a real shard:
+## Importing another registry
 
 ```bash
-python3 -m ekae --root my-knowledge reconcile /path/to/shard-0001.json
+python3 -m ekae --root knowledge-store reconcile path/to/registry.json
 ```
 
-Any JSON containing a `requirements` array (or a bare list of records) with `req_id`/`id` and
-`description`/`statement`/`name` fields works.
-
-## Items intentionally not performed here
-
-- No automated scanning of the other 600+ repositories (mostly forks) — out of scope and unnecessary
-  for a document-to-architecture engine.
-- No modification, push or release to any other repository.
-- No claims about the implementation status of any project named in the protocol.
+Any JSON containing a `requirements` array (or a bare list) with `req_id`/`id` and
+`description`/`statement`/`name` fields works; optional `implementation_refs`, `dependencies`,
+`ladder_state` and `acceptance` are understood.

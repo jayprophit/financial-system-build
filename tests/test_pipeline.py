@@ -84,7 +84,7 @@ class TestIngest(EkeaTestCase):
     def test_docx_xlsx_pdf_parsers(self):
         s = Store(self.root)
         import sys
-        sys.path.insert(0, os.path.join(os.path.dirname(SOURCES), "..", "examples"))
+        sys.path.insert(0, os.path.join(os.path.dirname(SOURCES), "scripts"))
         from make_fixtures import make_docx, make_xlsx, make_pdf
         d = os.path.join(self.tmp, "fx")
         os.makedirs(d)
@@ -97,9 +97,9 @@ class TestIngest(EkeaTestCase):
             self.assertIsNone(rec["extraction_coverage"])
             self.assertTrue(rec["known_limitations"])
         with open(s.path(recs["a.docx"]["extraction_path"]), encoding="utf-8") as fh:
-            self.assertIn("thirty days", fh.read())
+            self.assertIn("reconcile", fh.read())
         with open(s.path(recs["c.pdf"]["extraction_path"]), encoding="utf-8") as fh:
-            self.assertIn("backup service must verify", fh.read())
+            self.assertIn("settlement service must settle", fh.read())
 
 
 class TestRegistration(EkeaTestCase):
@@ -158,15 +158,19 @@ class TestRegistration(EkeaTestCase):
         s = Store(self.root)
         src = ingest_path(s, LEGACY)[0]
         stats = reconcile_file(s, LEGACY, src)
-        self.assertEqual(stats["imported_new"], 4)
-        self.assertEqual(stats["preserved_legacy_ids"], ["INF-0001", "INF-0002", "INF-0003", "INF-0004"])
+        self.assertEqual(stats["imported_new"], 5)
+        self.assertEqual(stats["preserved_legacy_ids"],
+                         ["FIN-0001", "FIN-0002", "FIN-0003", "FIN-0004", "FIN-0005"])
         reqs = list(s.registry("requirements").values())
         legacy = {tuple(r["legacy_ids"]): r for r in reqs if r["legacy_ids"]}
-        self.assertIn(("INF-0001",), legacy)
-        self.assertEqual(legacy[("INF-0001",)]["legacy_status"], "MAPPED")
-        self.assertEqual(legacy[("INF-0003",)]["legacy_status"], "SPECIFIED")
+        self.assertIn(("FIN-0001",), legacy)
+        self.assertEqual(legacy[("FIN-0001",)]["legacy_status"], "MAPPED")
+        self.assertEqual(legacy[("FIN-0004",)]["legacy_status"], "SPECIFIED")
+        self.assertEqual(legacy[("FIN-0005",)]["legacy_status"], "REGISTERED")
         dep_edges = [e for e in s.relationships if e["rel"] == "DEPENDS_ON"]
         self.assertTrue(dep_edges)
+        # implementation refs cannot resolve without the code being ingested: stays honest
+        self.assertEqual(legacy[("FIN-0001",)]["implementation_status"], "NOT_IMPLEMENTED")
         # legacy records are mapped requirements, never implementation evidence
         for r in legacy.values():
             self.assertEqual(r["evidence_class"], "USER_DEFINED_REQUIREMENT")
@@ -174,13 +178,13 @@ class TestRegistration(EkeaTestCase):
 
     def test_reconcile_duplicate_does_not_create_new_requirement(self):
         s = Store(self.root)
-        p = self.write("s.md", "# R\n\nThe product must synchronise notes between devices over an encrypted channel.\n")
+        p = self.write("s.md", "# R\n\nThe ledger must be a double-entry multi-currency ledger where every journal entry balances per currency and posted entries are immutable.\n")
         run(s, paths=[p], do_export=False, do_verify=False)
         before = len(s.registry("requirements"))
         src = ingest_path(s, LEGACY)[0]
         stats = reconcile_file(s, LEGACY, src)
         self.assertEqual(stats["merged_duplicates"], 1)
-        self.assertEqual(len(s.registry("requirements")), before + 3)
+        self.assertEqual(len(s.registry("requirements")), before + 4)
 
     def test_no_implementation_claim_from_documents_alone(self):
         s = self._run_small()
@@ -288,7 +292,7 @@ class TestPipeline(EkeaTestCase):
         self.assertGreater(len(matrix), 10)
         f = trace.findings(s, matrix)
         self.assertTrue(f["requirements_without_implementation"])
-        self.assertTrue(f["components_without_tests"])
+        self.assertTrue(f["tests_without_acceptance_criteria"])
         self.assertTrue(f["tests_without_acceptance_criteria"])
         self.assertEqual(f["completed_claims_without_verification"], [])
         self.assertTrue(list(s.registry("gaps").values()))

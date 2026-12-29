@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "https://github.com/jayprophit/engineering-knowledge-engine/schemas/work-package.schema.json",
+ "$id": "https://github.com/jayprophit/financial-system-build/schemas/work-package.schema.json",
  "title": "EKEA Work Package (WPK)",
  "type": "object",
  "required": [

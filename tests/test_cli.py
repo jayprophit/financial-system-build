@@ -29,7 +29,7 @@ class TestCli(EkeaTestCase):
         self.assertEqual(code, 0)
         rec = json.loads(out)
         self.assertEqual(rec["id"], "REQ-000001")
-        code, out = self.run_cli("search", "synchronisation", "--limit", "3")
+        code, out = self.run_cli("search", "settlement", "--limit", "3")
         self.assertEqual(code, 0)
         self.assertTrue(out.strip())
 
@@ -37,7 +37,7 @@ class TestCli(EkeaTestCase):
         code, out = self.run_cli("run", SOURCES, "--registry", LEGACY, "--json", "--no-export")
         self.assertEqual(code, 0)
         summary = json.loads(out)
-        self.assertEqual(summary["steps"]["reconcile"][0]["preserved_legacy_ids"][0], "INF-0001")
+        self.assertEqual(summary["steps"]["reconcile"][0]["preserved_legacy_ids"][0], "FIN-0001")
 
     def test_spec_and_work_package_commands(self):
         self.run_cli("run", SOURCES, "--max-specs", "0", "--no-export")
@@ -69,7 +69,7 @@ class TestCli(EkeaTestCase):
         code, out = self.run_cli("reconcile", LEGACY)
         self.assertEqual(code, 0)
         stats = json.loads(out)
-        self.assertEqual(stats["imported_new"], 4)
+        self.assertEqual(stats["imported_new"], 5)
 
     def test_query_missing_returns_nonzero(self):
         self.run_cli("init")

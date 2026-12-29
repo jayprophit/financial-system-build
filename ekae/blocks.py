@@ -147,15 +147,15 @@ class BlockBuilder:
         if len(toks) < 3:
             return None
         best, best_j = None, 0.0
-        for blk_id, entry in self.dedupe.items():
+        for key, entry in self.dedupe.items():
             if entry.get("block_type") != block_type:
                 continue
             other = set(entry.get("tokens", []))
             if not other:
                 continue
             j = len(toks & other) / len(toks | other)
-            if j > best_j:
-                best, best_j = blk_id, j
+            if j > best_j and entry.get("block_id"):
+                best, best_j = entry["block_id"], j
         if best and best_j >= 0.88:
             return best
         return None

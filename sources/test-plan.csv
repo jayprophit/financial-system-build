@@ -1,0 +1,9 @@
+test_id,requirement,suite,result,executed
+FT-001,balanced double-entry posting,ledger,NOT_RUN,false
+FT-002,idempotent journal replay,ledger,NOT_RUN,false
+FT-003,risk engine rejects oversized order,risk,NOT_RUN,false
+FT-004,policy engine rejects AI live proposal without approval,policy,NOT_RUN,false
+FT-005,live mode disabled by default,governance,NOT_RUN,false
+FT-006,emergency stop halts new orders,risk,NOT_RUN,false
+FT-007,audit hash chain detects tampering,audit,NOT_RUN,false
+FT-008,trial balance debits equal credits,reporting,NOT_RUN,false

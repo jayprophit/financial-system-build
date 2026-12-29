@@ -1,0 +1,101 @@
+"""CLI: python3 -m financial_system serve|init-admin|seed-demo"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from . import __version__
+from .api import App, create_admin, make_server
+from .auth import create_user, login
+from .db import connect, init_db
+from .ledger import LedgerService
+from .store_audit import ApiError
+
+
+def cmd_serve(args) -> int:
+    App(args.db)
+    server = make_server(args.db, host=args.host, port=args.port)
+    print(f"Financial System Build {__version__} listening on http://{args.host}:{server.server_address[1]}")
+    print("LIVE trading disabled by default; simulated market data; not a guarantee of returns.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nshutting down")
+    finally:
+        server.server_close()
+    return 0
+
+
+def cmd_init_admin(args) -> int:
+    try:
+        user = create_admin(args.db, args.email, args.password)
+    except ApiError as exc:
+        print(f"error: {exc.code}: {exc.message}", file=sys.stderr)
+        return 2
+    print(json.dumps(user))
+    return 0
+
+
+def cmd_seed_demo(args) -> int:
+    conn = init_db(args.db)
+    try:
+        create_user(conn, "admin@example.test", "admin-pass-123", "admin")
+        create_user(conn, "trader@example.test", "trader-pass-123", "trader")
+        create_user(conn, "viewer@example.test", "viewer-pass-123", "viewer")
+    except ApiError:
+        pass  # already seeded
+    session = login(conn, "admin@example.test", "admin-pass-123")
+    ledger = LedgerService(conn)
+    try:
+        ledger.post_entry(
+            "seed-opening-capital",
+            "Opening client deposit: GBP 1,000 and BTC 0.01",
+            [
+                {"account_code": "1000", "direction": "debit", "amount_minor": 100000},
+                {"account_code": "2000", "direction": "credit", "amount_minor": 100000},
+                {"account_code": "1200", "direction": "debit", "amount_minor": 1000000},
+                {"account_code": "3100", "direction": "credit", "amount_minor": 1000000},
+            ],
+            "admin@example.test",
+        )
+    except ApiError as exc:
+        if exc.code != "reference_conflict":
+            raise
+    print(json.dumps({"seeded": True, "db": args.db, "accounts": ["admin@example.test", "trader@example.test", "viewer@example.test"]}))
+    _ = session
+    conn.close()
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="financial_system", description="Financial System Build (Genesis Financial Intelligence System slice)")
+    p.add_argument("--version", action="version", version=__version__)
+    sub = p.add_subparsers(dest="command", required=True)
+
+    sp = sub.add_parser("serve", help="run the API and dashboard server")
+    sp.add_argument("--db", default="data/financial.db")
+    sp.add_argument("--host", default="127.0.0.1")
+    sp.add_argument("--port", type=int, default=8080)
+    sp.set_defaults(func=cmd_serve)
+
+    sp = sub.add_parser("init-admin", help="create the first administrator account")
+    sp.add_argument("--db", default="data/financial.db")
+    sp.add_argument("--email", required=True)
+    sp.add_argument("--password", required=True)
+    sp.set_defaults(func=cmd_init_admin)
+
+    sp = sub.add_parser("seed-demo", help="seed demo users and an opening balance (simulated data)")
+    sp.add_argument("--db", default="data/financial.db")
+    sp.set_defaults(func=cmd_seed_demo)
+    return p
+
+
+def main(argv=None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

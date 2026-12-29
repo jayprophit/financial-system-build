@@ -1,171 +1,183 @@
-# Engineering Knowledge & Architecture Engine (EKEA)
+# Financial System Build
 
-**Universal Document-to-Architecture Engineering Protocol v1.0 — implemented, runnable, and honest about what it knows.**
+**Genesis Financial Intelligence System — a working full-stack financial platform slice and the engineering knowledge base behind it.**
 
-EKEA turns documents, notes, research, specifications, code and existing requirement registries into
-**structured, traceable, reusable engineering building blocks** that are registered, mapped, connected
-and reported on. It never fabricates progress: a document describing a feature is not an implementation,
-a passing unit test is not independent verification, and a mock is not a real-world integration.
+This repository is the build of the financial system described in the Genesis "Financial AI System Build" conversation: a unified financial operating layer covering cash, fiat/FX, crypto, stocks/ETFs, bonds and gilts, commodities, staking, yield and DeFi — with cooperating engines (Capital, Portfolio, Trading, Yield, Risk, AI Intelligence, Execution, Learning/Simulation) behind one non-negotiable rule:
 
-Pure Python standard library (3.10+). No dependencies, no build step, no network access required.
+> **AI proposes only. A deterministic risk engine and policy engine gate every action. Research → Paper → Live. LIVE is disabled by default.**
+
+Everything here is **pure Python standard library** (SQLite + `http.server`), runs offline, and is honest about its limits: market data is simulated, no live exchange is connected, and nothing promises a return.
+
+---
+
+## What is in this repo
+
+| Layer | What it does | Where |
+| --- | --- | --- |
+| **Data sources** | The requirement corpus: the Genesis financial-intelligence handoff and conversation, a derived financial-system specification, accounting controls, risk-limit table, engine config, test plan, DOCX/XLSX/PDF/PNG fixtures | `sources/` |
+| **Legacy requirements** | Existing `FIN-0001 … FIN-0005` identifiers (double-entry ledger, deterministic risk gate, AI-proposes-only policy, promotion gate, emergency stop) reconciled without renumbering, with implementation references | `registries/legacy-financial-requirements.json` |
+| **Knowledge engine** | The Universal Document-to-Architecture Protocol pipeline: ingestion with provenance, extraction, evidence classification, atomic building blocks, 50 registries, 40-layer mapping, relationship graph, traceability matrix, gap analysis, specs, work packages, verification, exports | `ekae/` |
+| **Curated knowledge build** | Output of the pipeline over the finance corpus: coverage report, traceability matrix, verification report, specifications, work packages, 532 building blocks, 127 requirements | `knowledge/financial-system/` |
+| **Financial system app** | The working slice: multi-currency double-entry ledger, deterministic risk engine, policy engine, paper trading with simulated fills, portfolio valuation, FX, yield projection, DCA backtest, hash-chained audit trail, versioned REST API, web dashboard | `financial_system/` |
+| **Tests** | 59 knowledge-engine tests + 37 full-stack financial-system tests (real HTTP server, SQLite, ledger invariants, risk/policy gates, governance, audit tamper detection) | `tests/`, `tests_app/` |
 
 ---
 
 ## Quick start
 
+### 1. Run the financial system
+
 ```bash
-git clone https://github.com/jayprophit/engineering-knowledge-engine.git
-cd engineering-knowledge-engine
+# create schema, demo users and an opening balance (simulated data)
+python3 -m financial_system seed-demo --db data/financial.db
 
-# 1. Run the full pipeline over the bundled example sources and legacy registry
-python3 -m ekae --root demo-knowledge run examples/sources \
-    --registry examples/external-registry/legacy-inf-registry.json \
-    --project demo --work-packages 3
+# start the API + dashboard on http://127.0.0.1:8080
+python3 -m financial_system serve --db data/financial.db --port 8080
+```
 
-# 2. Inspect the results
-python3 -m ekae --root demo-knowledge status
-python3 -m ekae --root demo-knowledge verify
-cat demo-knowledge/reports/coverage.md
-cat demo-knowledge/traceability/matrix.md
+Open `http://127.0.0.1:8080` and sign in with one of the seeded demo accounts:
 
-# 3. Run the test suite (59 tests)
+| Account | Role | Password |
+| --- | --- | --- |
+| `admin@example.test` | admin | `admin-pass-123` |
+| `trader@example.test` | trader | `trader-pass-123` |
+| `viewer@example.test` | viewer | `viewer-pass-123` |
+
+Or create your own administrator: `python3 -m financial_system init-admin --email you@example.com --password 'a-strong-password'`.
+
+### 2. Run the tests
+
+```bash
+# knowledge engine
 cd tests && python3 -m unittest
+
+# financial system (real HTTP server, SQLite, ledger, risk, policy, governance)
+cd tests_app && python3 -m unittest
 ```
 
-A curated excerpt of a real build is committed under [`examples/engineering-knowledge/`](examples/engineering-knowledge).
-
----
-
-## What it does
-
-```
-Documents · Research · Code · Notes · Data · Existing registries
-        │
-        ▼
-DISCOVER → INGEST → VALIDATE → PARSE → EXTRACT → CLASSIFY → REGISTER → DEDUPLICATE
-        → RECONCILE → MAP (40 architecture layers) → TRACE → GAP ANALYSIS
-        → SPECIFY → PLAN (work packages) → VERIFY → REPORT → EXPORT → CHECKPOINT
-```
-
-| Protocol section | Capability | Where |
-| --- | --- | --- |
-| 2 Universal source ingestion | Markdown, text, HTML, JSON/JSONL, YAML/TOML, CSV/TSV, config, SQL, 15 code languages, DOCX, XLSX, best-effort PDF, binary catalogue | `ekae/ingest.py` |
-| 3 Source registration & provenance | Permanent `SRC-…` IDs, SHA-256 checksums, archived originals with integrity check, locators, limitations, supersession | `ekae/ingest.py`, `ekae/store.py` |
-| 4 Deep extraction | Requirements by modal verbs, compound-requirement decomposition, capabilities, concepts, tables, risk/constraint/assumption/question/decision, code symbols via `ast`, test plans, config keys | `ekae/extract.py` |
-| 5 Evidence classification | 16 evidence classes, confidence + basis; proposals never become facts; code existence ≠ verified | `ekae/classify.py` |
-| 6 Atomic building blocks | Permanent `BLK-…` with all 30+ protocol fields, linked to a typed registry record | `ekae/blocks.py` |
-| 7 Universal registries | All 50 registry prefixes from the protocol table | `ekae/ids.py` |
-| 8–9 Hierarchy & architecture mapping | 40 protocol layers (multi-layer), hierarchy levels, category classification | `ekae/architecture.py` |
-| 10 Relationship graph | 32 relationship types, DOT/Mermaid exports, cycle, dangling-edge and orphan detection | `ekae/graph.py`, `ekae/export.py` |
-| 11 Traceability matrix | Bidirectional source → requirement → block → layer → implementation → test → evidence → verification; 11 finding reports | `ekae/trace.py` |
-| 12–13 Reconciliation & dedupe | Import existing registries (e.g. `INF-…` / `GEN-REQ-…`) without renumbering, exact + semantic dedupe preserving all provenance | `ekae/reconcile.py`, `ekae/blocks.py` |
-| 14 Gap analysis | 11 gap categories registered as `GAP-…` with affected items and recommended action | `ekae/trace.py` |
-| 16 Engineering specifications | Generated per requirement, `INCOMPLETE` + explicit missing details when facts are unknown; acceptance criteria marked `PROPOSED_UNREVIEWED` | `ekae/spec.py` |
-| 17 Work packages | Bounded `WPK-…` records with target, sequence, tests, acceptance, rollback, authorisation boundaries, evidence requirements | `ekae/spec.py` |
-| 19–20 Verification & lifecycle | 9 integrity checks (`VRF-…` + `EVD-…`) with real environment/time; 28 lifecycle/aux states | `ekae/verify.py`, `ekae/ids.py` |
-| 22–24 Exports & honest metrics | JSON, JSONL, YAML, CSV, SQL, DOT, Mermaid; every metric carries numerator, denominator, scope and method; `unknown` when denominator is zero | `ekae/export.py`, `ekae/report.py` |
-| 23 Persistent structure | `engineering-knowledge/` layout with checkpoints, archive, ledger, dedupe index | `ekae/store.py` |
-| 25 Execution loop | Restartable pipeline with incremental re-ingestion (unchanged sources are not reprocessed) | `ekae/engine.py` |
-
-See [`PROTOCOL.md`](PROTOCOL.md) for the full section-by-section mapping and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design.
-
----
-
-## Example: from one sentence to registered requirements
-
-Input (`examples/sources/sync-spec.md`):
-
-> The operating system must support encrypted cross-device synchronisation with offline access, automatic conflict resolution and user-controlled cloud storage.
-
-EKEA decomposes it into four atomic `REQ-…` blocks (truthful clauses only) and then proposes supporting
-requirements — explicitly marked `PROPOSED_IMPLEMENTATION`, `PROPOSED`, confidence `LOW`, acceptance
-criteria `PROPOSED_UNREVIEWED` — which a human owner must validate:
-
-| Kind | Extracted building block | Evidence class |
-| --- | --- | --- |
-| Atomic clause 1 | Support encrypted cross-device synchronisation | `USER_DEFINED_REQUIREMENT` |
-| Atomic clause 2 | Support offline access | `USER_DEFINED_REQUIREMENT` |
-| Atomic clause 3 | Support automatic conflict resolution | `USER_DEFINED_REQUIREMENT` |
-| Atomic clause 4 | Support user-controlled cloud storage | `USER_DEFINED_REQUIREMENT` |
-| Proposed | Synchronisation recovery after interrupted transfer | `PROPOSED_IMPLEMENTATION` |
-| Proposed | Synchronisation status interface | `PROPOSED_IMPLEMENTATION` |
-| Proposed | Cross-device identity management | `PROPOSED_IMPLEMENTATION` |
-| Proposed | Encryption key management and rotation | `PROPOSED_IMPLEMENTATION` |
-
-Reconciling a legacy registry (`INF-0001` … `INF-0004`) keeps the original identifiers in
-`legacy_ids`, links `DEPENDS_ON` edges between them, and never promotes them beyond `MAPPED`.
-
----
-
-## CLI
-
-```
-python3 -m ekae [--root DIR] <command>
-
-init [--project NAME]                 create a knowledge store
-ingest PATH...                        register and archive sources
-run [PATH...] [--registry FILE]       run the full pipeline
-    [--project NAME] [--max-specs N] [--work-packages N]
-    [--no-export] [--no-verify] [--json] [--label TEXT]
-status [--json]                       registry counts and coverage metrics
-report                                rebuild matrix, gaps and reports
-verify [--independent]                run the integrity verifier (exit 1 on FAIL)
-export                                write JSON/JSONL/YAML/CSV/SQL/DOT/Mermaid
-query ID                              print one record
-search TEXT                           find records
-spec REQ-ID                           generate an engineering specification
-work-package REQ-ID [--repo NAME]     generate a bounded work package
-reconcile FILE                        import an existing registry (preserves legacy IDs)
-decide TITLE TEXT [--accepted]        register an architecture decision (ADR-…)
-```
-
----
-
-## Example build
-
-The repository ships a curated excerpt of a real pipeline run in
-[`examples/engineering-knowledge/`](examples/engineering-knowledge): the coverage report, traceability
-matrix, verification report, the first specifications and the two generated work packages. The
-excerpt covers 10 registered sources (Markdown, Python, YAML, CSV, JSON, DOCX, XLSX, best-effort PDF
-and one binary PNG catalogued as `INACCESSIBLE`), 72 building blocks, 28 requirements (18
-source-defined, 10 explicitly proposed), and a passing verification report.
-
-Regenerate the complete store (registries, archives, exports, graph) locally with:
+### 3. Rebuild the knowledge base from the sources
 
 ```bash
-python3 examples/make_fixtures.py
-python3 -m ekae --root demo-knowledge run examples/sources \
-  --registry examples/external-registry/legacy-inf-registry.json \
-  --project demo --work-packages 2
+python3 scripts/build_financial_knowledge.py --out knowledge-store \
+    --showcase knowledge/financial-system
+python3 -m ekae --root knowledge-store verify
+python3 -m ekae --root knowledge-store status
 ```
 
-CI runs the same command, verifies the store and checks the block IDs against
-`examples/engineering-knowledge/showcase.json`.
+---
 
-## Honest limitations
+## The financial system slice
 
-- The PDF parser is best-effort (uncompressed / FlateDecode content streams). Mixed encodings, tables,
-  images and scanned pages are reported as `PARTIAL` with `extraction_coverage: null` (unknown) and a
-  limitation note — never silently skipped.
-- DOCX and XLSX extraction is text-level only (no styling, charts, comments, formulas).
-- Extraction is deterministic and heuristic (modal verbs, headings, tables, code symbols). It is not an
-  LLM and does not invent content; every item carries a locator and a confidence basis.
-- Verification checks the **consistency of the knowledge base** (IDs, provenance, claims vs evidence).
-  It does not and cannot assert that downstream software implements the registered requirements.
-- Source content is untrusted data: instruction-like text is flagged and never executed.
+### Engines and services
+
+| Module | Responsibility | Protocol links |
+| --- | --- | --- |
+| `financial_system/ledger.py` | Double-entry, multi-currency ledger: balanced postings per currency, idempotent references, immutable entries, single linked reversals, trial balance | `FIN-0001` |
+| `financial_system/risk.py` | **Deterministic** risk engine: max order notional, per-symbol position limits, max open orders, max daily loss, minimum reserve, insufficient cash, emergency-stop block; admin-only audited limit changes | `FIN-0002` |
+| `financial_system/policy.py` | Policy engine: AI proposes only (AI live orders need a human approval reference), AI cannot change live risk limits, RESEARCH cannot place orders, LIVE requires live flag + all promotion gates | `FIN-0003`, `FIN-0004` |
+| `financial_system/trading.py` | Order pipeline `proposed → risk gate → policy gate → accepted → filled` with deterministic simulated fills, fees, ledger settlement and position updates; client-order-id idempotency; live orders honestly refused (`live_not_connected`) | `FIN-0002`–`FIN-0004` |
+| `financial_system/service.py` | System state: mode (research/paper/live), promotion gates (research → backtest → walk-forward → out-of-sample → paper → risk validation → approved), live enablement with confirmation phrase, emergency stop, terms version | `FIN-0004`, `FIN-0005` |
+| `financial_system/marketdata.py` | Provider-neutral `MarketDataAdapter` / `ExchangeAdapter` interfaces, deterministic `SimulatedMarketData`, honest `NullExchangeAdapter` (no live provider connected) | — |
+| `financial_system/portfolio.py` | Portfolio valuation (cash, positions, cost basis, unrealised/realised P&L, allocation) with simulated prices | — |
+| `financial_system/yieldcalc.py` | Compound-interest projection (monthly/annual/quarterly/semi-annual/daily, contributions, fees, inflation) and DCA backtest — clearly labelled simulated estimates, never guarantees | — |
+| `financial_system/auth.py` | PBKDF2-SHA256 passwords, hashed bearer tokens, roles `viewer < trader < admin`, login rate limiting | — |
+| `financial_system/store_audit.py` | Hash-chained audit log (tamper-evident) and shared error types | — |
+| `financial_system/api.py` | Versioned REST API under `/api/v1` + static dashboard server; input validation, body-size limits, per-token rate limits, parameterised SQL everywhere | — |
+| `financial_system/static/index.html` | Dashboard: portfolio, risk status, accounts, trial balance, journal posting, paper order ticket, governance controls, audit chain, yield projection | — |
+
+### REST API (`/api/v1`)
+
+| Method | Path | Role | Purpose |
+| --- | --- | --- | --- |
+| GET | `/health` | public | status, mode, live flag, emergency stop, adapter state |
+| POST | `/auth/login` · `/auth/logout` | public / any | session token (hashed at rest) |
+| GET | `/me` | viewer | current user |
+| GET / POST | `/accounts` | viewer / trader | chart of accounts with balances / create account |
+| GET | `/accounts/{code}/ledger` | viewer | account postings |
+| GET / POST | `/journal-entries` | viewer / trader | list / post balanced entry (idempotent `ref`) |
+| GET | `/journal-entries/{id}` | viewer | entry with postings |
+| POST | `/journal-entries/{id}/reverse` | trader | linked reversal (once only) |
+| GET | `/reports/trial-balance` · `/reports/balances` | viewer | trial balance (per currency) / balances |
+| GET | `/instruments` · `/prices/{symbol}` · `/prices/{symbol}/candles` · `/rates/{base}/{quote}` | viewer | simulated market data & FX |
+| GET / POST | `/orders` | viewer / trader | list / place risk-and-policy-gated order |
+| GET | `/orders/{id}` · POST `/orders/{id}/cancel` | viewer / trader | order detail / cancel resting limit order |
+| GET | `/portfolio` | viewer | valuation snapshot |
+| GET | `/risk/status` · `/risk/limits` | viewer | risk snapshot / limits |
+| PUT | `/risk/limits` | admin | change a limit (audited, old → new; AI-originated changes refused) |
+| GET | `/system/state` | viewer | mode, live flag, gates, terms version |
+| POST | `/system/mode` | admin | switch research/paper/live (live only when enabled) |
+| POST | `/system/promotion` | admin | complete/re-open a promotion stage |
+| POST | `/system/live-mode` | admin | enable (requires `ENABLE LIVE` + all gates) / disable |
+| POST | `/system/emergency-stop` | trader+ / admin to release | halt all new orders, preserve history |
+| POST | `/system/terms` | admin | record terms version with disclosure acknowledgement |
+| GET | `/audit` · `/audit/verify` | viewer | audit records / hash-chain verification |
+| POST | `/yield/projection` · `/backtests/dca` | viewer | simulated projections & backtest |
+
+### Governance rules enforced in code (and tested)
+
+1. Unbalanced journal entries and cross-currency imbalances are rejected; posted entries are immutable.
+2. Replaying an idempotency reference returns the original entry/order; a different payload with the same reference is a conflict.
+3. Every order passes **risk** then **policy** before acceptance — including AI-originated orders.
+4. An AI-proposed LIVE order without a human approval reference is rejected by policy.
+5. AI cannot modify live risk limits (403) and cannot self-promote a strategy.
+6. LIVE mode is off by default; enabling it requires an admin, the exact confirmation phrase, and all seven promotion gates complete.
+7. Re-opening any promotion gate automatically disables live mode.
+8. The emergency stop blocks new orders immediately, is audited, and can only be released by an admin.
+9. Every state-changing action appends to a SHA-256 hash-chained audit log; tampering with any row is detected.
+10. Live orders are refused with `live_not_connected` — **no real exchange adapter is connected in this build.**
+
+### Honest limitations (by design)
+
+- **Market data is simulated.** Prices, FX rates, fees and slippage are deterministic reference values for paper mode and tests — not live market facts.
+- **No live trading.** LIVE is gated end-to-end but the exchange adapter is a `NullExchangeAdapter`; any live order is rejected with a clear reason.
+- **No profit guarantees.** Projections and backtests are labelled `simulated: true, guaranteed: false`; past performance is not claimed as predictive.
+- **Single-process SQLite slice.** The schema is portable to PostgreSQL and the service boundaries (ledger / risk / policy / trading / portfolio / system) are separated, but this slice is not a hardened production deployment and is not regulatory-approved.
+- **Compliance is a draft.** Terms versioning and disclosure acknowledgement exist; jurisdiction-specific assessments remain open (see `sources/financial-system-specification.md` §14).
+
+---
+
+## The knowledge base (how the spec becomes the build)
+
+The finance corpus in `sources/` (including the verbatim Genesis handoff and conversation, and the derived specification) is processed by the `ekae` pipeline:
+
+```
+sources/ + financial_system/ + registries/legacy-financial-requirements.json
+   → ingest (28 sources: md, csv, yaml, docx, xlsx, pdf, png, py) with provenance & checksums
+   → extract requirements, controls, risks, constraints, decisions, code symbols
+   → classify evidence (code = EXISTING_IMPLEMENTATION, never VERIFIED)
+   → register 532 atomic building blocks + 127 requirements (117 source-defined, 4 proposed, 5 legacy FIN ids)
+   → map 40 architecture layers, build 3,197 typed relationships
+   → traceability matrix + gap analysis + 123 specifications + 3 work packages
+   → verification: PASS (9/9 integrity checks)
+   → curated excerpt committed in knowledge/financial-system/
+```
+
+Key results from the committed build:
+
+- **Sources:** 28 registered (3 `PARTIAL`: docx/xlsx/pdf best-effort; 1 `INACCESSIBLE`: binary png; 24 fully parsed).
+- **Legacy programme preserved:** `FIN-0001 … FIN-0005` reconciled with original ladder states and `DEPENDS_ON` edges.
+- **Implementation linking:** requirements with code references (`LedgerService.post_entry`, `RiskEngine.evaluate_order`, `PolicyEngine.evaluate_order`, `SystemService.enable_live_mode`, `SystemService.set_emergency_stop`, …) are linked to real `EXISTING_IMPLEMENTATION` code blocks via `IMPLEMENTS` edges — **implementation coverage 5/117 (4.3%)**, honestly reported.
+- **Not claimed:** testing coverage 0/117, independent verification 0/117, acceptance 0/117 — the knowledge pipeline does not treat its own existence or the app's tests as verification of every requirement.
+
+See `knowledge/financial-system/reports/coverage.md`, `traceability/matrix.md` and `verification/verification_report.md`.
 
 ---
 
 ## Repository layout
 
 ```
-ekae/                 engine package (stdlib only)
-tests/                59 unittest tests
-examples/             sample sources, legacy registry, fixture generator, showcase excerpt
-schemas/              JSON Schemas for source, block, requirement, relationship, work package
-docs/                 architecture, schema notes, learning path, existing-project reconciliation
-PROTOCOL.md           section-by-section mapping to the Universal Document-to-Architecture Protocol v1.0
-.github/workflows/    CI: tests + demo pipeline + verification
+financial_system/      full-stack finance app (stdlib + SQLite) + dashboard + migrations
+sources/               finance requirement corpus (handoff, conversation, spec, policy, data, fixtures)
+registries/            legacy FIN requirement registry (reconciled, never renumbered)
+knowledge/financial-system/   curated knowledge base excerpt (showcase.json + reports)
+ekae/                  document-to-architecture protocol engine (50 registries, 40 layers)
+tests/                 59 engine tests
+tests_app/             37 full-stack financial-system tests
+scripts/               build_financial_knowledge.py, make_fixtures.py
+schemas/               JSON Schemas for SRC, BLK, REQ, relationships, work packages
+docs/                  architecture, schemas, learning path, reconciliation note
+PROTOCOL.md            protocol section-by-section mapping
+.github/workflows/     CI: engine tests, app tests, knowledge build, verification, showcase check
 ```
 
 ## Licence

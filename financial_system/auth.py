@@ -1,0 +1,111 @@
+"""Authentication: password hashing (PBKDF2-SHA256), hashed bearer tokens, roles."""
+
+from __future__ import annotations
+
+import datetime as _dt
+import hashlib
+import hmac
+import secrets
+import threading
+import time
+from typing import Optional
+
+from .store_audit import ApiError, audit, iso_now
+
+ROLES = ("viewer", "trader", "admin")
+ROLE_RANK = {"viewer": 1, "trader": 2, "admin": 3}
+TOKEN_TTL_HOURS = 12
+PBKDF2_ROUNDS = 120_000
+
+_login_attempts = {}
+_login_lock = threading.Lock()
+LOGIN_WINDOW_S = 300
+LOGIN_MAX = 10
+
+
+def hash_password(password: str, salt: Optional[str] = None):
+    salt = salt or secrets.token_hex(16)
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt), PBKDF2_ROUNDS)
+    return digest.hex(), salt
+
+
+def create_user(conn, email: str, password: str, role: str = "viewer", actor: str = "system") -> dict:
+    email = (email or "").strip().lower()
+    if "@" not in email or len(email) > 200:
+        raise ApiError(422, "invalid_email", "a valid email address is required")
+    if len(password or "") < 8:
+        raise ApiError(422, "weak_password", "password must be at least 8 characters")
+    if role not in ROLES:
+        raise ApiError(422, "invalid_role", "role must be viewer, trader or admin")
+    pw_hash, salt = hash_password(password)
+    try:
+        cur = conn.execute(
+            "INSERT INTO users(email, password_hash, salt, role, created_at) VALUES (?,?,?,?,?)",
+            (email, pw_hash, salt, role, iso_now()),
+        )
+    except Exception as exc:  # sqlite IntegrityError -> duplicate
+        raise ApiError(409, "email_exists", "a user with that email already exists") from exc
+    uid = int(cur.lastrowid)
+    audit(conn, actor, "auth.user_created", {"user_id": uid, "email": email, "role": role})
+    return {"id": uid, "email": email, "role": role}
+
+
+def _check_rate(ip: str) -> None:
+    now = time.time()
+    with _login_lock:
+        window = [t for t in _login_attempts.get(ip, []) if now - t < LOGIN_WINDOW_S]
+        if len(window) >= LOGIN_MAX:
+            raise ApiError(429, "rate_limited", "too many login attempts; try again later")
+        window.append(now)
+        _login_attempts[ip] = window
+
+
+def login(conn, email: str, password: str, ip: str = "unknown") -> dict:
+    _check_rate(ip)
+    email = (email or "").strip().lower()
+    row = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+    if not row:
+        audit(conn, email or "unknown", "auth.login_failed", {"reason": "unknown_user", "ip": ip})
+        raise ApiError(401, "invalid_credentials", "invalid email or password")
+    pw_hash, _ = hash_password(password or "", row["salt"])
+    if not hmac.compare_digest(pw_hash, row["password_hash"]):
+        audit(conn, email, "auth.login_failed", {"reason": "bad_password", "ip": ip})
+        raise ApiError(401, "invalid_credentials", "invalid email or password")
+    token = secrets.token_urlsafe(32)
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    now = _dt.datetime.now(_dt.timezone.utc)
+    expires = (now + _dt.timedelta(hours=TOKEN_TTL_HOURS)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    conn.execute(
+        "INSERT INTO sessions(token_hash, user_id, created_at, expires_at, revoked) VALUES (?,?,?,?,0)",
+        (token_hash, row["id"], iso_now(), expires),
+    )
+    audit(conn, email, "auth.login", {"user_id": row["id"], "ip": ip})
+    return {"token": token, "expires_at": expires, "user": {"id": row["id"], "email": row["email"], "role": row["role"]}}
+
+
+def authenticate(conn, token: Optional[str]) -> Optional[dict]:
+    if not token:
+        return None
+    token_hash = hashlib.sha256(token.encode()).hexdigest()
+    row = conn.execute(
+        "SELECT s.*, u.email, u.role FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
+        (token_hash,),
+    ).fetchone()
+    if not row or row["revoked"]:
+        return None
+    if row["expires_at"] < iso_now():
+        return None
+    return {"id": row["user_id"], "email": row["email"], "role": row["role"], "token_hash": token_hash}
+
+
+def logout(conn, session: dict) -> None:
+    conn.execute("UPDATE sessions SET revoked = 1 WHERE token_hash = ?", (session["token_hash"],))
+    audit(conn, session["email"], "auth.logout", {})
+
+
+def require(session: Optional[dict], min_role: str) -> dict:
+    if not session:
+        raise ApiError(401, "unauthenticated", "login required")
+    if ROLE_RANK[session["role"]] < ROLE_RANK[min_role]:
+        raise ApiError(403, "forbidden", f"role '{session['role']}' cannot perform this action; '{min_role}' required")
+    return session

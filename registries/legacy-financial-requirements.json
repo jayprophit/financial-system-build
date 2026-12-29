@@ -1,0 +1,52 @@
+{
+ "schema": "financial-system.legacy-requirement-registry/v1",
+ "registry": "Genesis Financial Intelligence System requirement programme (FIN ids)",
+ "note": "Legacy requirement identifiers preserved verbatim during reconciliation; no renumbering. Implementation references point at the working slice in financial_system/ and are linked only when the referenced symbol exists.",
+ "requirements": [
+  {
+   "req_id": "FIN-0001",
+   "name": "Double-entry ledger",
+   "description": "The ledger must be a double-entry multi-currency ledger where every journal entry balances per currency and posted entries are immutable.",
+   "ladder_state": "MAPPED",
+   "acceptance": "An unbalanced entry is rejected, a balanced entry posts, and a posted entry can only be corrected by a linked reversal.",
+   "dependencies": [],
+   "implementation_refs": ["LedgerService.post_entry", "LedgerService.reverse_entry"]
+  },
+  {
+   "req_id": "FIN-0002",
+   "name": "Deterministic risk engine gates every order",
+   "description": "A deterministic risk engine must gate every order before execution and enforce order notional, position and daily-loss limits.",
+   "ladder_state": "MAPPED",
+   "acceptance": "An order above max order notional or above the symbol position limit is rejected with the breached limit named.",
+   "dependencies": ["FIN-0001"],
+   "implementation_refs": ["RiskEngine.evaluate_order"]
+  },
+  {
+   "req_id": "FIN-0003",
+   "name": "AI proposes only and cannot bypass policy",
+   "description": "The AI must propose only; the policy engine must reject an AI-originated live order unless an explicit human approval reference is recorded and must reject any AI attempt to change live risk limits.",
+   "ladder_state": "MAPPED",
+   "acceptance": "An AI-proposed live order without an approval reference is rejected by the policy engine and audited.",
+   "dependencies": ["FIN-0002"],
+   "implementation_refs": ["PolicyEngine.evaluate_order", "PolicyEngine.evaluate_limit_change"]
+  },
+  {
+   "req_id": "FIN-0004",
+   "name": "Research to paper to live promotion gate",
+   "description": "The system must keep LIVE mode disabled by default and must allow enabling live mode only after every strategy promotion stage is complete and an administrator confirms explicitly.",
+   "ladder_state": "SPECIFIED",
+   "acceptance": "Enabling live mode fails while any promotion stage is incomplete and succeeds only with the administrator confirmation phrase.",
+   "dependencies": ["FIN-0003"],
+   "implementation_refs": ["SystemService.enable_live_mode", "SystemService.set_promotion_stage"]
+  },
+  {
+   "req_id": "FIN-0005",
+   "name": "Emergency stop preserves history",
+   "description": "The emergency stop must immediately block all new orders while preserving history, positions and audit records; releasing it must be an audited administrator action.",
+   "ladder_state": "REGISTERED",
+   "acceptance": "With the emergency stop active every new order is rejected; audit history remains readable and unchanged.",
+   "dependencies": ["FIN-0002"],
+   "implementation_refs": ["SystemService.set_emergency_stop"]
+  }
+ ]
+}

@@ -50,7 +50,7 @@ def metrics(store: Store) -> Dict[str, dict]:
         if out:
             return True
         for e in store.relationships:
-            if e["rel"] in rels and (e["src"] == req["id"] or e["src"] == req.get("building_block")):
+            if e["rel"] in rels and (e["src"] == req["id"] or e["src"] == req.get("building_block") or e["dst"] == req["id"]):
                 return True
         return False
 
@@ -111,7 +111,7 @@ def metrics(store: Store) -> Dict[str, dict]:
             "40 protocol architecture layers",
             "layers referenced by at least one block / 40 layers"),
         "specification_coverage": _metric(
-            len([r for r in reqs if r in specs]), len(approved_reqs),
+            len([r for r in approved_reqs if r["id"] in specs]), len(approved_reqs),
             "source-defined (non-proposed) requirements",
             "requirements with a generated specification / source-defined requirements"),
         "implementation_coverage": _metric(

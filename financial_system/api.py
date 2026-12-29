@@ -1,0 +1,383 @@
+"""HTTP JSON API (v1) and static dashboard server for the Financial System Build.
+
+Standard library only: http.server.ThreadingHTTPServer + sqlite3.
+Every route is authenticated except /api/v1/health, /api/v1/auth/login and the
+static dashboard shell. Roles: viewer < trader < admin.
+"""
+
+from __future__ import annotations
+
+import json
+import mimetypes
+import os
+import re
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Callable, Dict, List, Optional, Tuple
+from urllib.parse import parse_qs, urlsplit
+
+from . import __version__
+from .auth import authenticate, create_user, login, logout, require
+from .db import connect, init_db
+from .ledger import LedgerService
+from .marketdata import SimulatedMarketData
+from .policy import PolicyEngine
+from .portfolio import PortfolioService
+from .risk import RiskEngine
+from .service import SystemService
+from .store_audit import ApiError, audit, verify_audit_chain
+from .trading import TradingService
+from .yieldcalc import compound_projection, dca_backtest
+
+STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
+MAX_BODY_BYTES = 512 * 1024
+RATE_LIMIT_PER_MIN = 300
+
+_rate_lock = threading.Lock()
+_rate_buckets: Dict[str, List[float]] = {}
+
+
+class Ctx:
+    def __init__(self, conn, session, params, body, query, headers, remote):
+        self.conn = conn
+        self.session = session
+        self.params = params
+        self.body = body if isinstance(body, dict) else {}
+        self.query = query
+        self.headers = headers
+        self.remote = remote
+
+
+class App:
+    def __init__(self, db_path: str):
+        self.db_path = db_path
+        self.static_dir = STATIC_DIR
+        self._ensure_db()
+
+    def _ensure_db(self):
+        conn = init_db(self.db_path)
+        conn.close()
+
+    # ------------------------------------------------------------ utilities
+    def _rate_check(self, key: str):
+        now = time.time()
+        with _rate_lock:
+            bucket = [t for t in _rate_buckets.get(key, []) if now - t < 60]
+            if len(bucket) >= RATE_LIMIT_PER_MIN:
+                raise ApiError(429, "rate_limited", "too many requests; slow down")
+            bucket.append(now)
+            _rate_buckets[key] = bucket
+
+    def _int(self, value, name: str, minimum: int = 0) -> int:
+        if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+            raise ApiError(422, "invalid_" + name, f"{name} must be an integer >= {minimum}")
+        return value
+
+    # -------------------------------------------------------------- dispatch
+    def handle(self, method: str, raw_path: str, headers: Dict[str, str], raw_body: bytes,
+               remote: str = "127.0.0.1") -> Tuple[int, Dict[str, str], bytes]:
+        parsed = urlsplit(raw_path)
+        path = parsed.path.rstrip("/") or "/"
+        query = {k: v[0] for k, v in parse_qs(parsed.query).items()}
+        headers = {k.lower(): v for k, v in (headers or {}).items()}
+
+        # static dashboard
+        if method == "GET" and not path.startswith("/api/"):
+            return self._static(path)
+
+        conn = connect(self.db_path)
+        try:
+            if len(raw_body) > MAX_BODY_BYTES:
+                raise ApiError(413, "payload_too_large", "request body exceeds 512KB")
+            body = {}
+            if raw_body:
+                try:
+                    body = json.loads(raw_body.decode("utf-8"))
+                except Exception:
+                    raise ApiError(400, "invalid_json", "request body must be valid JSON")
+                if not isinstance(body, dict):
+                    raise ApiError(400, "invalid_json", "request body must be a JSON object")
+
+            token = None
+            auth_header = headers.get("authorization", "")
+            if auth_header.lower().startswith("bearer "):
+                token = auth_header[7:].strip()
+            session = authenticate(conn, token)
+
+            if method == "GET" and path == "/api/v1/health":
+                return self._json(200, self.health(conn))
+            if method == "POST" and path == "/api/v1/auth/login":
+                data = login(conn, str(body.get("email", "")), str(body.get("password", "")), ip=remote)
+                return self._json(200, data)
+            if path == "/api/v1/me" and method == "GET":
+                require(session, "viewer")
+                return self._json(200, {"id": session["id"], "email": session["email"], "role": session["role"]})
+            if path == "/api/v1/auth/logout" and method == "POST":
+                require(session, "viewer")
+                logout(conn, session)
+                return self._json(200, {"logged_out": True})
+
+            if session:
+                self._rate_check(session.get("token_hash") or remote)
+            else:
+                self._rate_check("anon:" + remote)
+
+            if not session:
+                raise ApiError(401, "unauthenticated", "login required (Authorization: Bearer <token>)")
+
+            data = self._route(conn, method, path, Ctx(conn, session, {}, body, query, headers, remote))
+            if data is None:
+                raise ApiError(404, "not_found", f"no route for {method} {path}")
+            return self._json(200, data)
+        except ApiError as exc:
+            return self._json(exc.status, {"error": {"code": exc.code, "message": exc.message}})
+        except Exception as exc:  # noqa: BLE001
+            return self._json(500, {"error": {"code": "internal_error", "message": str(exc)[:200]}})
+        finally:
+            conn.close()
+
+    def health(self, conn) -> dict:
+        try:
+            conn.execute("SELECT 1").fetchone()
+            db_ok = True
+        except Exception:  # noqa: BLE001
+            db_ok = False
+        state = SystemService(conn).state()
+        return {
+            "status": "ok" if db_ok else "degraded",
+            "version": __version__,
+            "database": db_ok,
+            "mode": state["mode"],
+            "live_enabled": state["live_enabled"],
+            "emergency_stop": state["emergency_stop"],
+            "live_adapter": state["live_adapter"],
+            "simulated_data": True,
+        }
+
+    def _static(self, path: str) -> Tuple[int, Dict[str, str], bytes]:
+        if path in ("/", "/index.html"):
+            rel = "index.html"
+        elif path.startswith("/static/"):
+            rel = path[len("/static/"):]
+        else:
+            return 404, {"Content-Type": "text/plain"}, b"not found"
+        full = os.path.normpath(os.path.join(self.static_dir, rel))
+        if not full.startswith(os.path.normpath(self.static_dir)) or not os.path.isfile(full):
+            return 404, {"Content-Type": "text/plain"}, b"not found"
+        with open(full, "rb") as fh:
+            data = fh.read()
+        ctype = mimetypes.guess_type(full)[0] or "application/octet-stream"
+        if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
+            ctype += "; charset=utf-8"
+        return 200, {"Content-Type": ctype, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+                     "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer"}, data
+
+    def _json(self, status: int, obj) -> Tuple[int, Dict[str, str], bytes]:
+        body = json.dumps(obj, ensure_ascii=False, default=str).encode("utf-8")
+        return status, {"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store",
+                        "X-Content-Type-Options": "nosniff"}, body
+
+    # ---------------------------------------------------------------- routes
+    def _route(self, conn, method: str, path: str, ctx: Ctx):
+        ledger = LedgerService(conn)
+        trading = TradingService(conn)
+        risk = RiskEngine(conn)
+        policy = PolicyEngine(conn)
+        system = SystemService(conn)
+        market = SimulatedMarketData(conn)
+        s = ctx.session
+        b = ctx.body
+
+        # ---- accounts
+        if path == "/api/v1/accounts" and method == "GET":
+            require(s, "viewer")
+            return {"accounts": ledger.balances()}
+        if path == "/api/v1/accounts" and method == "POST":
+            require(s, "trader")
+            return ledger.create_account(b.get("code"), b.get("name"), b.get("type"), b.get("currency", "GBP"), s["email"])
+        m = re.fullmatch(r"/api/v1/accounts/([^/]+)/ledger", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return {"account": ledger.account(m.group(1)), "postings": ledger.account_ledger(m.group(1))}
+
+        # ---- journal entries / ledger
+        if path == "/api/v1/journal-entries" and method == "GET":
+            require(s, "viewer")
+            return {"entries": ledger.list_entries()}
+        if path == "/api/v1/journal-entries" and method == "POST":
+            require(s, "trader")
+            return ledger.post_entry(b.get("ref"), b.get("description"), b.get("lines"), s["email"])
+        m = re.fullmatch(r"/api/v1/journal-entries/(\d+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return ledger.get_entry(int(m.group(1)))
+        m = re.fullmatch(r"/api/v1/journal-entries/(\d+)/reverse", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return ledger.reverse_entry(int(m.group(1)), b.get("ref"), b.get("reason", ""), s["email"])
+
+        # ---- reports
+        if path == "/api/v1/reports/trial-balance" and method == "GET":
+            require(s, "viewer")
+            return ledger.trial_balance()
+        if path == "/api/v1/reports/balances" and method == "GET":
+            require(s, "viewer")
+            return {"balances": ledger.balances()}
+
+        # ---- market data
+        if path == "/api/v1/instruments" and method == "GET":
+            require(s, "viewer")
+            return {"instruments": market.get_markets(), "source": "simulated"}
+        m = re.fullmatch(r"/api/v1/prices/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return market.get_ticker(m.group(1))
+        m = re.fullmatch(r"/api/v1/prices/([A-Za-z0-9._-]+)/candles", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            days = int(ctx.query.get("days", "30")) if str(ctx.query.get("days", "30")).isdigit() else 30
+            return {"symbol": m.group(1).upper(), "candles": market.get_candles(m.group(1), max(2, min(days, 365)))}
+        m = re.fullmatch(r"/api/v1/rates/([A-Za-z]{3,5})/([A-Za-z]{3,5})", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return {"base": m.group(1).upper(), "quote": m.group(2).upper(),
+                    "rate": market.fx_rate(m.group(1), m.group(2)), "source": "simulated"}
+
+        # ---- orders / trading
+        if path == "/api/v1/orders" and method == "GET":
+            require(s, "viewer")
+            return {"orders": trading.list_orders()}
+        if path == "/api/v1/orders" and method == "POST":
+            require(s, "trader")
+            return trading.place_order(s, b)
+        m = re.fullmatch(r"/api/v1/orders/(\d+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return trading.get_order(int(m.group(1)))
+        m = re.fullmatch(r"/api/v1/orders/(\d+)/cancel", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return trading.cancel_order(s, int(m.group(1)))
+
+        # ---- portfolio
+        if path == "/api/v1/portfolio" and method == "GET":
+            require(s, "viewer")
+            return PortfolioService(conn).snapshot()
+
+        # ---- risk
+        if path == "/api/v1/risk/status" and method == "GET":
+            require(s, "viewer")
+            return risk.risk_status()
+        if path == "/api/v1/risk/limits" and method == "GET":
+            require(s, "viewer")
+            return {"limits": risk.get_limits(conn)}
+        if path == "/api/v1/risk/limits" and method == "PUT":
+            policy.evaluate_limit_change(s, proposed_by=str(b.get("proposed_by", "human")))
+            return risk.set_limit(b.get("scope"), b.get("key"), b.get("value_minor"), s["email"])
+
+        # ---- system
+        if path == "/api/v1/system/state" and method == "GET":
+            require(s, "viewer")
+            return system.state()
+        if path == "/api/v1/system/mode" and method == "POST":
+            return system.set_mode(s, b.get("mode"))
+        if path == "/api/v1/system/promotion" and method == "POST":
+            return system.set_promotion_stage(s, b.get("stage"), bool(b.get("completed")))
+        if path == "/api/v1/system/live-mode" and method == "POST":
+            if b.get("enable") is True:
+                return system.enable_live_mode(s, str(b.get("confirm", "")))
+            return system.disable_live_mode(s)
+        if path == "/api/v1/system/emergency-stop" and method == "POST":
+            return system.set_emergency_stop(s, bool(b.get("active")), str(b.get("reason", "")))
+        if path == "/api/v1/system/terms" and method == "POST":
+            return system.set_terms(s, str(b.get("version", "")), bool(b.get("disclosures_acknowledged")))
+
+        # ---- audit
+        if path == "/api/v1/audit" and method == "GET":
+            require(s, "viewer")
+            limit = int(ctx.query.get("limit", "100")) if str(ctx.query.get("limit", "100")).isdigit() else 100
+            rows = [dict(r) for r in conn.execute("SELECT * FROM audit_log ORDER BY id DESC LIMIT ?", (min(max(limit, 1), 500),))]
+            return {"audit": rows}
+        if path == "/api/v1/audit/verify" and method == "GET":
+            require(s, "viewer")
+            valid, checked, bad = verify_audit_chain(conn)
+            return {"valid": valid, "records_checked": checked, "first_bad_id": bad}
+
+        # ---- yield & simulation
+        if path == "/api/v1/yield/projection" and method == "POST":
+            require(s, "viewer")
+            return compound_projection(
+                self._int(b.get("principal_minor", 0), "principal_minor", 0),
+                float(b.get("annual_rate_pct", 0)),
+                float(b.get("years", 1)),
+                str(b.get("compounding", "monthly")),
+                self._int(b.get("monthly_contribution_minor", 0), "monthly_contribution_minor", 0),
+                self._int(b.get("fee_bps", 0), "fee_bps", 0),
+                float(b.get("inflation_pct", 0.0)),
+            )
+        if path == "/api/v1/backtests/dca" and method == "POST":
+            require(s, "viewer")
+            return dca_backtest(conn, str(b.get("symbol", "BTC")).upper(),
+                                self._int(b.get("daily_minor", 100), "daily_minor", 1),
+                                self._int(b.get("days", 90), "days", 2),
+                                self._int(b.get("fee_bps", 10), "fee_bps", 0))
+
+        return None
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "FinancialSystem/" + __version__
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, fmt, *args):  # quiet default logging (no request data in stdout)
+        return
+
+    def _serve(self, method: str):
+        length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(length) if length > 0 else b""
+        try:
+            status, headers, body = self.server.app.handle(method, self.path, dict(self.headers.items()), raw,
+                                                           remote=self.client_address[0])
+        except Exception as exc:  # noqa: BLE001
+            status, headers, body = 500, {"Content-Type": "application/json"}, json.dumps(
+                {"error": {"code": "internal_error", "message": str(exc)[:200]}}).encode()
+        self.send_response(status)
+        for k, v in headers.items():
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        self._serve("GET")
+
+    def do_POST(self):
+        self._serve("POST")
+
+    def do_PUT(self):
+        self._serve("PUT")
+
+
+class Server(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
+
+    def __init__(self, addr, app: App):
+        self.app = app
+        super().__init__(addr, Handler)
+
+
+def make_server(db_path: str, host: str = "127.0.0.1", port: int = 8080) -> Server:
+    app = App(db_path)
+    return Server((host, port), app)
+
+
+def create_admin(db_path: str, email: str, password: str, actor: str = "cli") -> dict:
+    app = App(db_path)  # ensures schema
+    conn = connect(db_path)
+    try:
+        return create_user(conn, email, password, "admin", actor=actor)
+    finally:
+        conn.close()
+    _ = app

@@ -110,6 +110,8 @@ def reconcile_file(store: Store, path: str, source: dict, project: str = "") -> 
         rec["reconciled_from"] = {"source_id": source["id"], "legacy_id": legacy_id,
                                   "legacy_status": item["extra"]["legacy_status"],
                                   "legacy_evidence_class": item["extra"]["legacy_evidence_class"]}
+        if r.get("implementation_refs"):
+            rec["requested_implementation_refs"] = list(r.get("implementation_refs") or [])
         blk["reconciliation"] = rec["reconciled_from"]
         if legacy_id:
             blk["legacy_ids"] = sorted(set(blk["legacy_ids"]) | {legacy_id})
@@ -132,6 +134,37 @@ def reconcile_file(store: Store, path: str, source: dict, project: str = "") -> 
             else:
                 stats.setdefault("unresolved_legacy_dependencies", []).append({"from": legacy_id, "dep": dep})
 
+    # third pass: link requested implementation references to existing code
+    # blocks (EXISTING_IMPLEMENTATION evidence only; never sets TESTED/VERIFIED)
+    linked_refs = []
+    code_index = {}
+    for blk in store.registry("building_blocks").values():
+        if blk.get("evidence_class") != "EXISTING_IMPLEMENTATION":
+            continue
+        typed = store.get(blk.get("registry_record", "")) or {}
+        for key in (typed.get("qualname"), typed.get("symbol"), blk.get("name")):
+            if key:
+                code_index[str(key)] = blk
+    for legacy_id, rec_id in legacy_to_new.items():
+        rec = store.get(rec_id)
+        if not rec:
+            continue
+        for ref in rec.pop("requested_implementation_refs", []) or []:
+            symbol = str(ref).split("::")[-1]
+            target = code_index.get(symbol)
+            if target is None:
+                stats.setdefault("unresolved_implementation_refs", []).append({"from": legacy_id, "ref": ref})
+                continue
+            rec.setdefault("implementation_refs", []).append(
+                {"building_block": target["id"], "registry_record": target.get("registry_record"),
+                 "symbol": symbol, "source_id": (target.get("source_refs") or [{}])[0].get("source_id")})
+            rec["implementation_status"] = "PARTIAL_IMPLEMENTATION_LINKED"
+            if rec.get("lifecycle_status") in ("MAPPED", "REGISTERED", "SPECIFIED", "EXTRACTED"):
+                rec["lifecycle_status"] = "IMPLEMENTED"
+            store.add_relationship(target.get("registry_record") or target["id"], "IMPLEMENTS", rec_id,
+                                   evidence=f"legacy implementation reference {ref}")
+            linked_refs.append({"requirement": rec_id, "symbol": symbol, "block": target["id"]})
+    stats["implementation_refs_linked"] = linked_refs
     stats["duplicates_resolved_by_builder"] = builder.duplicates_resolved
     stats["source_id"] = source["id"]
     return stats

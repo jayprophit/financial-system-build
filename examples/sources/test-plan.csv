@@ -1,4 +1,0 @@
-test_id,requirement,suite,result,executed
-T-001,encryption in transit,security,NOT_RUN,false
-T-002,offline change queue,storage,NOT_RUN,false
-T-003,conflict resolution,data,NOT_RUN,false

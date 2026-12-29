@@ -8,9 +8,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-EXAMPLES = os.path.join(ROOT, "examples")
-SOURCES = os.path.join(EXAMPLES, "sources")
-LEGACY = os.path.join(EXAMPLES, "external-registry", "legacy-inf-registry.json")
+SOURCES = os.path.join(ROOT, "sources")
+LEGACY = os.path.join(ROOT, "registries", "legacy-financial-requirements.json")
 
 
 class EkeaTestCase(unittest.TestCase):

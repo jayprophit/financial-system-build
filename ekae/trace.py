@@ -35,6 +35,10 @@ def build_matrix(store: Store) -> List[dict]:
         for e in out_from.get(blk_id or "", []):
             if e["rel"] in ("IMPLEMENTS", "SATISFIES") and e["dst"] not in impl:
                 impl.append(e["dst"])
+        for e in out_to.get(req_id, []):
+            if e["rel"] in ("IMPLEMENTS", "SATISFIES") and e["src"] not in impl and store.get(e["src"]) is not None:
+                src_rec = store.get(e["src"]) or {}
+                impl.append(src_rec.get("qualname") or e["src"])
         rows.append({
             "requirement_id": req_id,
             "legacy_ids": rec.get("legacy_ids", []),

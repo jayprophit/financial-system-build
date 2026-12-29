@@ -1,0 +1,24 @@
+system:
+  name: genesis-financial-intelligence
+  version: 1.0.0
+  base_currency: GBP
+  database: data/financial.db
+  port: 8080
+modes:
+  default_mode: paper
+  live_enabled_default: false
+  promotion_stages: [research, backtest, walk_forward, out_of_sample, paper, risk_validation, approved]
+risk:
+  pct_of_equity_per_position: 10.0
+  leverage_default: false
+  min_reserve_minor: 900
+  max_drawdown_pct: 15.0
+  spread_bps: 5
+  slippage_bps: 3
+  fee_bps: 10
+secrets:
+  exchange_keys_withdrawal_permission: false
+  rotate_keys_days: 30
+audit:
+  hash_chain: sha256
+  retention_days: 2557
