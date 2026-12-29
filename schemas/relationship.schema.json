@@ -1,0 +1,79 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/jayprophit/engineering-knowledge-engine/schemas/relationship.schema.json",
+ "title": "EKEA Relationship Edge",
+ "type": "object",
+ "required": [
+  "id",
+  "src",
+  "rel",
+  "dst",
+  "version",
+  "verification_status"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^REL-[0-9]{6}$"
+  },
+  "src": {
+   "type": "string"
+  },
+  "dst": {
+   "type": "string"
+  },
+  "rel": {
+   "enum": [
+    "PART_OF",
+    "CONTAINS",
+    "IMPLEMENTS",
+    "SATISFIES",
+    "REQUIRES",
+    "DEPENDS_ON",
+    "PROVIDES",
+    "CONSUMES",
+    "CONNECTS_TO",
+    "COMMUNICATES_WITH",
+    "CONFIGURES",
+    "CONTROLS",
+    "EXTENDS",
+    "INHERITS_FROM",
+    "REPLACES",
+    "SUPERSEDES",
+    "CONFLICTS_WITH",
+    "DUPLICATES",
+    "DERIVED_FROM",
+    "DOCUMENTED_BY",
+    "TESTED_BY",
+    "VERIFIED_BY",
+    "SECURED_BY",
+    "DEPLOYED_ON",
+    "COMPATIBLE_WITH",
+    "INCOMPATIBLE_WITH",
+    "BLOCKED_BY",
+    "LEARNED_FROM",
+    "PROPOSED_FROM",
+    "ADDRESSES_GAP",
+    "EVIDENCED_BY",
+    "DESCRIBED_BY"
+   ]
+  },
+  "evidence": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "verification_status": {
+   "enum": [
+    "UNVERIFIED",
+    "VERIFIED",
+    "FAILED",
+    "CONTRADICTED"
+   ]
+  },
+  "created_at": {
+   "type": "string"
+  }
+ }
+}

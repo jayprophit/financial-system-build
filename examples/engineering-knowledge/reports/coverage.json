@@ -1,0 +1,202 @@
+{
+ "generated_at": "2026-12-29T11:22:59Z",
+ "metrics": {
+  "source_ingestion_coverage": {
+   "numerator": 9,
+   "denominator": 9,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "all non-binary sources discovered in this build",
+   "method": "sources with an archived copy and successfully parsed text / non-binary sources discovered"
+  },
+  "extraction_coverage": {
+   "numerator": 8,
+   "denominator": 9,
+   "unit": "items",
+   "percent": 88.9,
+   "scope": "parsed text sources",
+   "method": "parsed sources that produced at least one registered building block / parsed sources"
+  },
+  "registration_coverage": {
+   "numerator": 72,
+   "denominator": 72,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "extracted candidate items registered as canonical building blocks",
+   "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
+  },
+  "architecture_mapping_coverage": {
+   "numerator": 72,
+   "denominator": 72,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "all building blocks",
+   "method": "blocks mapped to at least one of the 40 protocol architecture layers / all blocks"
+  },
+  "architecture_layer_breadth": {
+   "numerator": 18,
+   "denominator": 40,
+   "unit": "items",
+   "percent": 45.0,
+   "scope": "40 protocol architecture layers",
+   "method": "layers referenced by at least one block / 40 layers"
+  },
+  "specification_coverage": {
+   "numerator": 18,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "source-defined (non-proposed) requirements",
+   "method": "requirements with a generated specification / source-defined requirements"
+  },
+  "implementation_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements with a linked implementation reference or IMPLEMENTS/SATISFIES edge / source-defined requirements"
+  },
+  "integration_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements whose lifecycle is INTEGRATED or later / source-defined requirements"
+  },
+  "testing_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements linked to an executed test result / source-defined requirements"
+  },
+  "independent_verification_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements linked via VERIFIED_BY to a PASSING independent verification record / source-defined requirements"
+  },
+  "acceptance_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements with acceptance_status ACCEPTED / source-defined requirements"
+  },
+  "_counts": {
+   "sources_discovered": 10,
+   "sources_accessible": 9,
+   "sources_processed": 9,
+   "sources_partial": 3,
+   "sources_inaccessible": 1,
+   "sources_without_blocks": [
+    {
+     "id": "SRC-000004",
+     "registry": "sources",
+     "permanent_id": "SRC-000004",
+     "name": "requirement-map.xlsx",
+     "original_filename": "requirement-map.xlsx",
+     "source_type": "xlsx",
+     "original_location": "/private/var/mobile/Containers/Data/Application/2F2F31F8-D142-4247-B7DD-478EC1A13B25/Documents/sessions/76921/eke/examples/sources/requirement-map.xlsx",
+     "origin": "requirement-map.xlsx",
+     "repository": "demo",
+     "branch": "",
+     "commit_hash": "",
+     "file_path": "requirement-map.xlsx",
+     "author": "",
+     "creation_date": "",
+     "modification_date": "2026-12-29T11:22:05Z",
+     "version": "1",
+     "content_checksum": "sha256:00f1c3a64726c90a23e44879d1fd334211507eb7daceb79d209c16c019f90e26",
+     "checksum": "00f1c3a64726c90a23e44879d1fd334211507eb7daceb79d209c16c019f90e26",
+     "size_bytes": 654,
+     "licence": "UNKNOWN",
+     "ownership": "UNKNOWN",
+     "access_permissions": "read",
+     "classification": "INTERNAL",
+     "trust_level": "UNTRUSTED_CONTENT",
+     "processing_status": "PARTIAL",
+     "lifecycle_status": "PARTIAL",
+     "related_sources": [],
+     "extraction_coverage": null,
+     "extracted_characters": 121,
+     "known_limitations": "Formulas, formatting, charts and merged-cell styling are not extracted.",
+     "parser": "stdlib-zip-xml",
+     "parse_error": "",
+     "untrusted_instruction_flags": [],
+     "supersession_history": [],
+     "archived_path": "sources/raw/SRC-000004__requirement-map.xlsx",
+     "extraction_path": "extracted/SRC-000004.txt",
+     "ingested_at": "2026-12-29T11:22:59Z",
+     "runs": [
+      "2026-12-29T11:22:59Z"
+     ],
+     "content_ref": {
+      "section": "whole file",
+      "lines": "1-",
+      "revision": "1"
+     }
+    }
+   ],
+   "building_blocks": 72,
+   "requirements": 28,
+   "source_defined_requirements": 18,
+   "proposed_requirements": 10,
+   "tests_registered": 3,
+   "tests_executed": 0,
+   "verification_records": 0,
+   "registry_type_counts": {
+    "REQ": 28,
+    "CAP": 6,
+    "FTR": 0,
+    "MEC": 0,
+    "FNC": 4,
+    "CMP": 1,
+    "MOD": 0,
+    "SVC": 0,
+    "INT": 0,
+    "API": 0,
+    "PRT": 0,
+    "ALG": 0,
+    "DAT": 4,
+    "SCH": 0,
+    "CFG": 10,
+    "SEC": 0,
+    "UIX": 0,
+    "TST": 3,
+    "DPL": 0,
+    "RSK": 1,
+    "ADR": 1,
+    "GAP": 5,
+    "KNW": 9
+   },
+   "layers_used": [
+    "Storage and file systems",
+    "Networking",
+    "Security and cryptography",
+    "Identity and access management",
+    "Middleware",
+    "Data management",
+    "API and integration layers",
+    "Distributed computing",
+    "Cloud infrastructure",
+    "Edge computing",
+    "Automation",
+    "User interfaces",
+    "Applications",
+    "Administration",
+    "Monitoring and observability",
+    "Testing and verification",
+    "Deployment and distribution",
+    "Updates and maintenance"
+   ],
+   "gaps": 5
+  }
+ }
+}

@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -t tests -v
+      - name: Build demo knowledge base from example sources
+        run: |
+          python3 -m ekae --root demo-knowledge run examples/sources \
+            --registry examples/external-registry/legacy-inf-registry.json \
+            --project demo --work-packages 2 --label "CI build"
+      - name: Verify knowledge-base integrity
+        run: python3 -m ekae --root demo-knowledge verify
+      - name: Check committed showcase matches a fresh build
+        run: |
+          python3 - <<'PY'
+          import json
+          fresh = json.load(open("demo-knowledge/registries/building_blocks.json"))
+          show = json.load(open("examples/engineering-knowledge/showcase.json"))
+          assert sorted(fresh) == show["block_ids"], "block ids differ from examples/engineering-knowledge/showcase.json"
+          assert show["verification"]["result"] == "PASS"
+          print("showcase block ids match:", len(fresh))
+          PY
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-and-verification
+          path: |
+            demo-knowledge/reports/coverage.md
+            demo-knowledge/traceability/matrix.md
+            demo-knowledge/verification/verification_report.md

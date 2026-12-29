@@ -1,0 +1,224 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/jayprophit/engineering-knowledge-engine/schemas/building-block.schema.json",
+ "title": "EKEA Building Block (BLK)",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "description",
+  "category",
+  "type",
+  "hierarchy_level",
+  "source_refs",
+  "evidence_class",
+  "architecture_layers",
+  "registry_record",
+  "current_status",
+  "lifecycle_status",
+  "verification_status",
+  "acceptance_status",
+  "priority",
+  "version"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^BLK-[0-9]{6}$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "category": {
+   "type": "string"
+  },
+  "subcategory": {
+   "type": "string"
+  },
+  "type": {
+   "type": "string"
+  },
+  "hierarchy_level": {
+   "type": "string"
+  },
+  "hierarchy_rank": {
+   "type": "integer"
+  },
+  "purpose": {
+   "type": "string"
+  },
+  "source_refs": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "source_id",
+     "locator"
+    ],
+    "properties": {
+     "source_id": {
+      "type": "string"
+     },
+     "section": {
+      "type": "string"
+     },
+     "line_start": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "line_end": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "revision": {
+      "type": "string"
+     },
+     "checksum": {
+      "type": "string"
+     },
+     "locator": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "evidence_class": {
+   "enum": [
+    "DOCUMENTED_FACT",
+    "VERIFIED_OBSERVATION",
+    "USER_DEFINED_REQUIREMENT",
+    "EXISTING_IMPLEMENTATION",
+    "INDEPENDENTLY_VERIFIED_IMPLEMENTATION",
+    "PROPOSED_IMPLEMENTATION",
+    "DESIGN_DECISION",
+    "RESEARCH_FINDING",
+    "EXTERNAL_REFERENCE",
+    "ASSUMPTION",
+    "HYPOTHESIS",
+    "EXPERIMENTAL_CONCEPT",
+    "SPECULATION",
+    "CONTRADICTORY",
+    "DEPRECATED",
+    "UNKNOWN"
+   ]
+  },
+  "evidence_confidence": {
+   "enum": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "confidence_basis": {
+   "type": "string"
+  },
+  "architecture_layers": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string"
+   }
+  },
+  "dependencies": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "interfaces": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "acceptance_criteria": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "text",
+     "status"
+    ],
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "implementation_location": {
+   "type": "string"
+  },
+  "current_status": {
+   "type": "string"
+  },
+  "lifecycle_status": {
+   "type": "string"
+  },
+  "verification_status": {
+   "type": "string"
+  },
+  "acceptance_status": {
+   "type": "string"
+  },
+  "priority": {
+   "enum": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "risk_level": {
+   "enum": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  },
+  "owner": {
+   "type": "string"
+  },
+  "flags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "legacy_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "duplicate_refs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "registry_record": {
+   "type": "string",
+   "pattern": "^[A-Z]{2,5}-[0-9]{6}$"
+  },
+  "version": {
+   "type": "string"
+  },
+  "version_history": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  }
+ }
+}

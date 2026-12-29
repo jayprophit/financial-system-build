@@ -1,0 +1,302 @@
+{
+ "generated_from": "examples/sources + examples/external-registry/legacy-inf-registry.json",
+ "registry_counts": {
+  "SRC": 10,
+  "DOC": 0,
+  "RES": 0,
+  "KNW": 9,
+  "BLK": 72,
+  "REQ": 28,
+  "CAP": 6,
+  "FTR": 0,
+  "FNC": 4,
+  "MEC": 0,
+  "ARC": 18,
+  "SYS": 0,
+  "MOD": 0,
+  "CMP": 1,
+  "APP": 0,
+  "SVC": 0,
+  "API": 0,
+  "INT": 0,
+  "PRT": 0,
+  "ALG": 0,
+  "DAT": 4,
+  "SCH": 0,
+  "CFG": 10,
+  "DEP": 0,
+  "ING": 0,
+  "HDW": 0,
+  "PLT": 0,
+  "DEV": 0,
+  "AIM": 0,
+  "AGT": 0,
+  "TOL": 0,
+  "SEC": 0,
+  "PER": 0,
+  "WFL": 0,
+  "UIX": 0,
+  "TST": 3,
+  "SIM": 0,
+  "BEN": 0,
+  "EVD": 1,
+  "RSK": 1,
+  "ISS": 0,
+  "GAP": 5,
+  "ADR": 1,
+  "EXP": 0,
+  "FLR": 0,
+  "LIC": 0,
+  "DPL": 0,
+  "WPK": 2,
+  "VRF": 1,
+  "LRN": 0,
+  "REL": 436
+ },
+ "block_ids": [
+  "BLK-000001",
+  "BLK-000002",
+  "BLK-000003",
+  "BLK-000004",
+  "BLK-000005",
+  "BLK-000006",
+  "BLK-000007",
+  "BLK-000008",
+  "BLK-000009",
+  "BLK-000010",
+  "BLK-000011",
+  "BLK-000012",
+  "BLK-000013",
+  "BLK-000014",
+  "BLK-000015",
+  "BLK-000016",
+  "BLK-000017",
+  "BLK-000018",
+  "BLK-000019",
+  "BLK-000020",
+  "BLK-000021",
+  "BLK-000022",
+  "BLK-000023",
+  "BLK-000024",
+  "BLK-000025",
+  "BLK-000026",
+  "BLK-000027",
+  "BLK-000028",
+  "BLK-000029",
+  "BLK-000030",
+  "BLK-000031",
+  "BLK-000032",
+  "BLK-000033",
+  "BLK-000034",
+  "BLK-000035",
+  "BLK-000036",
+  "BLK-000037",
+  "BLK-000038",
+  "BLK-000039",
+  "BLK-000040",
+  "BLK-000041",
+  "BLK-000042",
+  "BLK-000043",
+  "BLK-000044",
+  "BLK-000045",
+  "BLK-000046",
+  "BLK-000047",
+  "BLK-000048",
+  "BLK-000049",
+  "BLK-000050",
+  "BLK-000051",
+  "BLK-000052",
+  "BLK-000053",
+  "BLK-000054",
+  "BLK-000055",
+  "BLK-000056",
+  "BLK-000057",
+  "BLK-000058",
+  "BLK-000059",
+  "BLK-000060",
+  "BLK-000061",
+  "BLK-000062",
+  "BLK-000063",
+  "BLK-000064",
+  "BLK-000065",
+  "BLK-000066",
+  "BLK-000067",
+  "BLK-000068",
+  "BLK-000069",
+  "BLK-000070",
+  "BLK-000071",
+  "BLK-000072"
+ ],
+ "requirement_ids": [
+  "REQ-000001",
+  "REQ-000002",
+  "REQ-000003",
+  "REQ-000004",
+  "REQ-000005",
+  "REQ-000006",
+  "REQ-000007",
+  "REQ-000008",
+  "REQ-000009",
+  "REQ-000010",
+  "REQ-000011",
+  "REQ-000012",
+  "REQ-000013",
+  "REQ-000014",
+  "REQ-000015",
+  "REQ-000016",
+  "REQ-000017",
+  "REQ-000018",
+  "REQ-000019",
+  "REQ-000020",
+  "REQ-000021",
+  "REQ-000022",
+  "REQ-000023",
+  "REQ-000024",
+  "REQ-000025",
+  "REQ-000026",
+  "REQ-000027",
+  "REQ-000028"
+ ],
+ "legacy_ids_preserved": [
+  "INF-0001",
+  "INF-0002",
+  "INF-0003",
+  "INF-0004"
+ ],
+ "sources": {
+  "SRC-000001": {
+   "name": "backup-requirements.pdf",
+   "status": "PARTIAL"
+  },
+  "SRC-000002": {
+   "name": "device-diagram.png",
+   "status": "INACCESSIBLE"
+  },
+  "SRC-000003": {
+   "name": "release-notes.md",
+   "status": "INGESTED"
+  },
+  "SRC-000004": {
+   "name": "requirement-map.xlsx",
+   "status": "PARTIAL"
+  },
+  "SRC-000005": {
+   "name": "retention-spec.docx",
+   "status": "PARTIAL"
+  },
+  "SRC-000006": {
+   "name": "sample-code.py",
+   "status": "INGESTED"
+  },
+  "SRC-000007": {
+   "name": "settings.yaml",
+   "status": "INGESTED"
+  },
+  "SRC-000008": {
+   "name": "sync-spec.md",
+   "status": "INGESTED"
+  },
+  "SRC-000009": {
+   "name": "test-plan.csv",
+   "status": "INGESTED"
+  },
+  "SRC-000010": {
+   "name": "legacy-inf-registry.json",
+   "status": "INGESTED"
+  }
+ },
+ "verification": {
+  "verification_id": "VRF-000001",
+  "result": "PASS"
+ },
+ "coverage": {
+  "source_ingestion_coverage": {
+   "numerator": 9,
+   "denominator": 9,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "all non-binary sources discovered in this build",
+   "method": "sources with an archived copy and successfully parsed text / non-binary sources discovered"
+  },
+  "extraction_coverage": {
+   "numerator": 8,
+   "denominator": 9,
+   "unit": "items",
+   "percent": 88.9,
+   "scope": "parsed text sources",
+   "method": "parsed sources that produced at least one registered building block / parsed sources"
+  },
+  "registration_coverage": {
+   "numerator": 72,
+   "denominator": 72,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "extracted candidate items registered as canonical building blocks",
+   "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
+  },
+  "architecture_mapping_coverage": {
+   "numerator": 72,
+   "denominator": 72,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "all building blocks",
+   "method": "blocks mapped to at least one of the 40 protocol architecture layers / all blocks"
+  },
+  "architecture_layer_breadth": {
+   "numerator": 18,
+   "denominator": 40,
+   "unit": "items",
+   "percent": 45.0,
+   "scope": "40 protocol architecture layers",
+   "method": "layers referenced by at least one block / 40 layers"
+  },
+  "specification_coverage": {
+   "numerator": 18,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 100.0,
+   "scope": "source-defined (non-proposed) requirements",
+   "method": "requirements with a generated specification / source-defined requirements"
+  },
+  "implementation_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements with a linked implementation reference or IMPLEMENTS/SATISFIES edge / source-defined requirements"
+  },
+  "integration_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements whose lifecycle is INTEGRATED or later / source-defined requirements"
+  },
+  "testing_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements linked to an executed test result / source-defined requirements"
+  },
+  "independent_verification_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements linked via VERIFIED_BY to a PASSING independent verification record / source-defined requirements"
+  },
+  "acceptance_coverage": {
+   "numerator": 0,
+   "denominator": 18,
+   "unit": "items",
+   "percent": 0.0,
+   "scope": "source-defined requirements",
+   "method": "requirements with acceptance_status ACCEPTED / source-defined requirements"
+  }
+ }
+}

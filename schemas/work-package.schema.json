@@ -1,0 +1,128 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/jayprophit/engineering-knowledge-engine/schemas/work-package.schema.json",
+ "title": "EKEA Work Package (WPK)",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "requirements",
+  "building_blocks",
+  "target_branch",
+  "required_changes",
+  "implementation_sequence",
+  "testing_requirements",
+  "acceptance_criteria",
+  "rollback_strategy",
+  "evidence_requirements",
+  "authorisation_boundaries",
+  "completion_conditions"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^WPK-[0-9]{6}$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "requirements": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "building_blocks": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "specification": {
+   "type": "string"
+  },
+  "target_repository": {
+   "type": "string"
+  },
+  "target_branch": {
+   "type": "string"
+  },
+  "target_files": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "required_changes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "dependencies": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "prerequisites": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "implementation_sequence": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "testing_requirements": {
+   "type": "array"
+  },
+  "security_requirements": {
+   "type": "array"
+  },
+  "resource_requirements": {
+   "type": "object"
+  },
+  "acceptance_criteria": {
+   "type": "array"
+  },
+  "rollback_strategy": {
+   "type": "string"
+  },
+  "evidence_requirements": {
+   "type": "array"
+  },
+  "authorisation_boundaries": {
+   "type": "object",
+   "required": [
+    "may_modify",
+    "may_not"
+   ]
+  },
+  "completion_conditions": {
+   "type": "array"
+  },
+  "status": {
+   "enum": [
+    "READY",
+    "BLOCKED",
+    "IN_PROGRESS",
+    "DONE",
+    "REJECTED"
+   ]
+  },
+  "lifecycle_status": {
+   "type": "string"
+  },
+  "priority": {
+   "enum": [
+    "HIGH",
+    "MEDIUM",
+    "LOW"
+   ]
+  }
+ }
+}

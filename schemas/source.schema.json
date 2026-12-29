@@ -1,0 +1,109 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/jayprophit/engineering-knowledge-engine/schemas/source.schema.json",
+ "title": "EKEA Source Record (SRC)",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "source_type",
+  "content_checksum",
+  "processing_status",
+  "archived_path",
+  "trust_level"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^SRC-[0-9]{6}$"
+  },
+  "name": {
+   "type": "string"
+  },
+  "original_filename": {
+   "type": "string"
+  },
+  "source_type": {
+   "type": "string"
+  },
+  "original_location": {
+   "type": "string"
+  },
+  "origin": {
+   "type": "string"
+  },
+  "repository": {
+   "type": "string"
+  },
+  "content_checksum": {
+   "type": "string",
+   "pattern": "^sha256:[0-9a-f]{64}$"
+  },
+  "size_bytes": {
+   "type": "integer"
+  },
+  "licence": {
+   "type": "string"
+  },
+  "classification": {
+   "type": "string"
+  },
+  "trust_level": {
+   "const": "UNTRUSTED_CONTENT"
+  },
+  "processing_status": {
+   "enum": [
+    "INGESTED",
+    "PARTIAL",
+    "INACCESSIBLE"
+   ]
+  },
+  "extraction_coverage": {
+   "type": [
+    "number",
+    "null"
+   ],
+   "minimum": 0,
+   "maximum": 1
+  },
+  "extracted_characters": {
+   "type": "integer"
+  },
+  "known_limitations": {
+   "type": "string"
+  },
+  "parser": {
+   "type": "string"
+  },
+  "parse_error": {
+   "type": "string"
+  },
+  "untrusted_instruction_flags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "archived_path": {
+   "type": "string"
+  },
+  "extraction_path": {
+   "type": "string"
+  },
+  "duplicate_of": {
+   "type": "string"
+  },
+  "related_sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "runs": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

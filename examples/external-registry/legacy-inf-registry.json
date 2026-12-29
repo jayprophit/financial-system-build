@@ -1,0 +1,11 @@
+{
+ "schema": "example.legacy-requirement-registry/v1",
+ "registry": "INF programme (illustrative sample)",
+ "note": "Sample legacy registry entries in INF-xxxx format, reconciled without renumbering.",
+ "requirements": [
+  {"req_id": "INF-0001", "name": "Encrypted cross-device synchronisation", "description": "The product must synchronise notes between devices over an encrypted channel.", "ladder_state": "MAPPED", "acceptance": "A note created on device A appears on device B over TLS.", "dependencies": ["INF-0002"]},
+  {"req_id": "INF-0002", "name": "Conflict resolution", "description": "Automatic conflict resolution must pick a deterministic winner for concurrent edits.", "ladder_state": "MAPPED", "dependencies": []},
+  {"req_id": "INF-0003", "name": "Offline access", "description": "The application must provide offline access to all notes.", "ladder_state": "SPECIFIED", "dependencies": []},
+  {"req_id": "INF-0004", "name": "Sync recovery", "description": "Synchronisation recovery must resume an interrupted transfer without duplicating data.", "ladder_state": "REGISTERED", "dependencies": ["INF-0001"]}
+ ]
+}
