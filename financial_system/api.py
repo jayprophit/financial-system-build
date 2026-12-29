@@ -25,7 +25,7 @@ from .auth import (authenticate, create_user, list_users, login, logout, mfa_act
                    mfa_disable, mfa_enroll, mfa_status, require, set_user_disabled, set_user_role)
 from .db import connect, init_db
 from .reconcile import ReconciliationService
-from .reports import balance_sheet
+from .reports import balance_sheet, performance_from_snapshots
 from .strategy import StrategyService
 from .ledger import LedgerService
 from .marketdata import SimulatedMarketData
@@ -507,6 +507,18 @@ class App:
         if path == "/api/v1/portfolio" and method == "GET":
             require(s, "viewer")
             return PortfolioService(conn).snapshot()
+        if path == "/api/v1/portfolio/snapshot" and method == "POST":
+            require(s, "trader")
+            snap = PortfolioService(conn).take_snapshot("manual", s["email"])
+            audit(conn, s["email"], "portfolio.snapshot_taken", {"snapshot_id": snap["id"], "equity_minor": snap["equity_minor"]})
+            return snap
+        if path == "/api/v1/portfolio/snapshots" and method == "GET":
+            require(s, "viewer")
+            limit = int(ctx.query.get("limit", "200")) if str(ctx.query.get("limit", "200")).isdigit() else 200
+            return {"snapshots": PortfolioService(conn).list_snapshots(limit)}
+        if path == "/api/v1/reports/performance" and method == "GET":
+            require(s, "viewer")
+            return performance_from_snapshots(conn)
 
         # ---- risk
         if path == "/api/v1/risk/status" and method == "GET":

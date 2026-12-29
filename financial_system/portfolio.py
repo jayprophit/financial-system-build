@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from .store_audit import iso_now
 from .marketdata import SimulatedMarketData
 
 
@@ -64,3 +65,20 @@ class PortfolioService:
             acct_credit_minus_debit = row["amount_minor"] if row["direction"] == "credit" else -row["amount_minor"]
             total += acct_credit_minus_debit
         return total
+
+
+    def take_snapshot(self, source: str = "manual", actor: str = "system") -> dict:
+        snap = self.snapshot()
+        ts = iso_now()
+        cur = self.conn.execute(
+            "INSERT INTO equity_snapshots(ts, equity_minor, cash_minor, positions_value_minor, source, created_by) VALUES (?,?,?,?,?,?)",
+            (ts, int(snap["equity_minor"]), int(snap["cash_minor"]), int(snap["positions_value_minor"]), str(source)[:20], str(actor)[:120]))
+        return {"id": int(cur.lastrowid), "ts": ts, "equity_minor": int(snap["equity_minor"]),
+                "cash_minor": int(snap["cash_minor"]), "positions_value_minor": int(snap["positions_value_minor"]),
+                "source": source}
+
+    def list_snapshots(self, limit: int = 200) -> list:
+        rows = self.conn.execute(
+            "SELECT id, ts, equity_minor, cash_minor, positions_value_minor, source, created_by FROM equity_snapshots ORDER BY id ASC LIMIT ?",
+            (max(1, min(int(limit), 1000)),))
+        return [dict(r) for r in rows]
