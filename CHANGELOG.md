@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.1.0 — 2026-12-29
+
+Full-stack completion of the Financial System Build.
+
+### Added
+- Versioned migrations (`schema_migrations`, `002_fullstack.sql`) with idempotent runner.
+- Admin user management API (list/create/role/disable) with self-protection and session revocation.
+- Broker-statement reconciliation service + persisted runs (`/api/v1/reconciliation`).
+- Strategy registry (dca/rebalance/grid/manual) with per-strategy promotion stages and simulated backtest runs (`/api/v1/strategies`, `/api/v1/backtests`).
+- Risk/policy/emergency alerts with acknowledgement workflow (`/api/v1/alerts`).
+- Balance-sheet report (`/api/v1/reports/balance-sheet`) checking assets = liabilities + equity + retained earnings per currency.
+- Observability: `/api/v1/metrics`, `/api/v1/ready`, `/api/v1/meta`, structured request logs.
+- OpenAPI 3.1 document (`financial_system/openapi.json`, served at `/api/v1/openapi.json`).
+- Tabbed web dashboard split into `index.html`, `styles.css`, `app.js` covering Dashboard, Ledger + reconciliation, Trading, Risk & Alerts, Strategies, Governance, Simulator, Audit and Admin, served with a strict Content-Security-Policy.
+- Dockerfile (non-root, healthcheck), docker-compose.yml, .env.example, `scripts/run_dev.sh`, `docs/DEPLOYMENT.md` with a hardening checklist.
+- 19 new full-stack tests (56 total for the financial system; 115 with the engine suite).
+
 ## 2.0.0 — 2026-12-29
 
 Re-scoped and rebuilt the repository as the **Financial System Build** (Genesis Financial

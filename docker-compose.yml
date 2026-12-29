@@ -1,0 +1,21 @@
+# Local full-stack run: API + dashboard + SQLite volume.
+# Create the first admin account once:
+#   docker compose run --rm financial-system python3 -m financial_system init-admin --db /data/financial.db --email you@example.com --password 'change-me-please'
+services:
+  financial-system:
+    build: .
+    image: financial-system-build:1.0.0
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - financial-data:/data
+    environment:
+      FIN_DB: /data/financial.db
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  financial-data:

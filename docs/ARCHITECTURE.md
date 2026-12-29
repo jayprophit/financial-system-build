@@ -120,7 +120,8 @@ The engine is unchanged in design from the Universal Document-to-Architecture Pr
 | Item | Status in this build |
 | --- | --- |
 | Financial domain specification extracted and registered | Done — 127 requirements, 532 building blocks, traceability matrix |
-| Ledger, risk, policy, trading, portfolio, system services implemented | Done, with 37 full-stack tests |
+| Ledger, risk, policy, trading, portfolio, system, reconciliation, strategy, alerts, reports services implemented | Done, with 56 full-stack tests |
+| Ops surface | Migrations runner, readiness/metrics endpoints, OpenAPI 3.1, Dockerfile/compose, security headers, structured request logs |
 | REST API + dashboard | Done, tested over real HTTP |
 | Legacy `FIN` identifiers preserved and linked to code | Done (5/5 linked; implementation coverage honestly 4.3%) |
 | Live exchange integration | **Not done by design** — gated and refused (`live_not_connected`) |

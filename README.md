@@ -17,9 +17,9 @@ Everything here is **pure Python standard library** (SQLite + `http.server`), ru
 | **Data sources** | The requirement corpus: the Genesis financial-intelligence handoff and conversation, a derived financial-system specification, accounting controls, risk-limit table, engine config, test plan, DOCX/XLSX/PDF/PNG fixtures | `sources/` |
 | **Legacy requirements** | Existing `FIN-0001 … FIN-0005` identifiers (double-entry ledger, deterministic risk gate, AI-proposes-only policy, promotion gate, emergency stop) reconciled without renumbering, with implementation references | `registries/legacy-financial-requirements.json` |
 | **Knowledge engine** | The Universal Document-to-Architecture Protocol pipeline: ingestion with provenance, extraction, evidence classification, atomic building blocks, 50 registries, 40-layer mapping, relationship graph, traceability matrix, gap analysis, specs, work packages, verification, exports | `ekae/` |
-| **Curated knowledge build** | Output of the pipeline over the finance corpus: coverage report, traceability matrix, verification report, specifications, work packages, 532 building blocks, 127 requirements | `knowledge/financial-system/` |
+| **Curated knowledge build** | Output of the pipeline over the finance corpus and code: coverage report, traceability matrix, verification report, specifications, work packages, 584 building blocks, 127 requirements | `knowledge/financial-system/` |
 | **Financial system app** | The working slice: multi-currency double-entry ledger, deterministic risk engine, policy engine, paper trading with simulated fills, portfolio valuation, FX, yield projection, DCA backtest, hash-chained audit trail, versioned REST API, web dashboard | `financial_system/` |
-| **Tests** | 59 knowledge-engine tests + 37 full-stack financial-system tests (real HTTP server, SQLite, ledger invariants, risk/policy gates, governance, audit tamper detection) | `tests/`, `tests_app/` |
+| **Tests** | 59 knowledge-engine tests + 56 full-stack financial-system tests (real HTTP server, SQLite, migrations, ledger invariants, risk/policy gates, governance, reconciliation, strategies/backtests, admin/RBAC, alerts, audit tamper detection, dashboard assets) | `tests/`, `tests_app/` |
 
 ---
 
@@ -34,6 +34,8 @@ python3 -m financial_system seed-demo --db data/financial.db
 # start the API + dashboard on http://127.0.0.1:8080
 python3 -m financial_system serve --db data/financial.db --port 8080
 ```
+
+Docker: `docker compose up --build` (see `Dockerfile`, `docker-compose.yml`, `docs/DEPLOYMENT.md`).
 
 Open `http://127.0.0.1:8080` and sign in with one of the seeded demo accounts:
 
@@ -82,8 +84,14 @@ python3 -m ekae --root knowledge-store status
 | `financial_system/yieldcalc.py` | Compound-interest projection (monthly/annual/quarterly/semi-annual/daily, contributions, fees, inflation) and DCA backtest — clearly labelled simulated estimates, never guarantees | — |
 | `financial_system/auth.py` | PBKDF2-SHA256 passwords, hashed bearer tokens, roles `viewer < trader < admin`, login rate limiting | — |
 | `financial_system/store_audit.py` | Hash-chained audit log (tamper-evident) and shared error types | — |
-| `financial_system/api.py` | Versioned REST API under `/api/v1` + static dashboard server; input validation, body-size limits, per-token rate limits, parameterised SQL everywhere | — |
-| `financial_system/static/index.html` | Dashboard: portfolio, risk status, accounts, trial balance, journal posting, paper order ticket, governance controls, audit chain, yield projection | — |
+| `financial_system/api.py` | Versioned REST API under `/api/v1` + static dashboard server; input validation, body-size limits, per-token rate limits, CSP/security headers, request metrics, OpenAPI 3.1 document, parameterised SQL everywhere | — |
+| `financial_system/reconcile.py` | Daily broker-statement reconciliation against ledger cash movements: matched, mismatched, missing internal/external, persisted runs | accounting policy |
+| `financial_system/strategy.py` | Strategy registry (dca/rebalance/grid/manual), per-strategy promotion stages, simulated backtest runs | `FIN-0004` |
+| `financial_system/alerts.py` | Risk/policy/emergency alerts with acknowledgement workflow | — |
+| `financial_system/reports.py` | Balance sheet: assets = liabilities + equity + retained earnings, per currency | — |
+| `financial_system/migrations.py` + `migrations/*.sql` | Versioned schema migrations tracked in `schema_migrations` | — |
+| `financial_system/static/index.html` · `styles.css` · `app.js` | Tabbed dashboard: Dashboard, Ledger (+ reconciliation), Trading, Risk & Alerts, Strategies, Governance, Simulator, Audit, Admin (users + metrics) | — |
+| `financial_system/openapi.json` | OpenAPI 3.1 description served at `/api/v1/openapi.json` | — |
 
 ### REST API (`/api/v1`)
 
@@ -111,6 +119,13 @@ python3 -m ekae --root knowledge-store status
 | POST | `/system/emergency-stop` | trader+ / admin to release | halt all new orders, preserve history |
 | POST | `/system/terms` | admin | record terms version with disclosure acknowledgement |
 | GET | `/audit` · `/audit/verify` | viewer | audit records / hash-chain verification |
+| GET / POST | `/reconciliation` | viewer / trader | reconciliation runs / reconcile ledger vs broker statement |
+| GET / POST | `/strategies` · GET `/strategies/{id}` · PUT `/strategies/{id}/params` · POST `/strategies/{id}/stages` · POST `/strategies/{id}/backtest` | viewer / trader / admin | strategy registry, promotion stages, simulated backtests |
+| GET | `/backtests` | viewer | backtest runs |
+| GET / POST | `/alerts` · POST `/alerts/{id}/acknowledge` | viewer / trader+ | risk & governance alerts |
+| GET / POST | `/users` · PUT `/users/{id}/role` · PUT `/users/{id}/disabled` | admin | user administration |
+| GET | `/reports/balance-sheet` | viewer | accounting equation per currency |
+| GET | `/meta` · `/metrics` · `/ready` · `/openapi.json` | viewer / public | build metadata, counters, readiness, OpenAPI 3.1 |
 | POST | `/yield/projection` · `/backtests/dca` | viewer | simulated projections & backtest |
 
 ### Governance rules enforced in code (and tested)
@@ -142,11 +157,11 @@ The finance corpus in `sources/` (including the verbatim Genesis handoff and con
 
 ```
 sources/ + financial_system/ + registries/legacy-financial-requirements.json
-   → ingest (28 sources: md, csv, yaml, docx, xlsx, pdf, png, py) with provenance & checksums
+   → ingest (36 sources: md, csv, yaml, docx, xlsx, pdf, png, py) with provenance & checksums
    → extract requirements, controls, risks, constraints, decisions, code symbols
    → classify evidence (code = EXISTING_IMPLEMENTATION, never VERIFIED)
-   → register 532 atomic building blocks + 127 requirements (117 source-defined, 4 proposed, 5 legacy FIN ids)
-   → map 40 architecture layers, build 3,197 typed relationships
+   → register 584 atomic building blocks + 127 requirements (117 source-defined, 4 proposed, 5 legacy FIN ids)
+   → map 40 architecture layers, build 3,510 typed relationships
    → traceability matrix + gap analysis + 123 specifications + 3 work packages
    → verification: PASS (9/9 integrity checks)
    → curated excerpt committed in knowledge/financial-system/
@@ -154,7 +169,7 @@ sources/ + financial_system/ + registries/legacy-financial-requirements.json
 
 Key results from the committed build:
 
-- **Sources:** 28 registered (3 `PARTIAL`: docx/xlsx/pdf best-effort; 1 `INACCESSIBLE`: binary png; 24 fully parsed).
+- **Sources:** 36 registered (3 `PARTIAL`: docx/xlsx/pdf best-effort; 1 `INACCESSIBLE`: binary png; 32 fully parsed), including every `financial_system/*.py` module as `EXISTING_IMPLEMENTATION`.
 - **Legacy programme preserved:** `FIN-0001 … FIN-0005` reconciled with original ladder states and `DEPENDS_ON` edges.
 - **Implementation linking:** requirements with code references (`LedgerService.post_entry`, `RiskEngine.evaluate_order`, `PolicyEngine.evaluate_order`, `SystemService.enable_live_mode`, `SystemService.set_emergency_stop`, …) are linked to real `EXISTING_IMPLEMENTATION` code blocks via `IMPLEMENTS` edges — **implementation coverage 5/117 (4.3%)**, honestly reported.
 - **Not claimed:** testing coverage 0/117, independent verification 0/117, acceptance 0/117 — the knowledge pipeline does not treat its own existence or the app's tests as verification of every requirement.
@@ -166,13 +181,14 @@ See `knowledge/financial-system/reports/coverage.md`, `traceability/matrix.md` a
 ## Repository layout
 
 ```
-financial_system/      full-stack finance app (stdlib + SQLite) + dashboard + migrations
+financial_system/      full-stack finance app (stdlib + SQLite): services, API, dashboard (static split), migrations, openapi.json
+Dockerfile · docker-compose.yml · .env.example   container + local full-stack run
 sources/               finance requirement corpus (handoff, conversation, spec, policy, data, fixtures)
 registries/            legacy FIN requirement registry (reconciled, never renumbered)
 knowledge/financial-system/   curated knowledge base excerpt (showcase.json + reports)
 ekae/                  document-to-architecture protocol engine (50 registries, 40 layers)
 tests/                 59 engine tests
-tests_app/             37 full-stack financial-system tests
+tests_app/             56 full-stack financial-system tests
 scripts/               build_financial_knowledge.py, make_fixtures.py
 schemas/               JSON Schemas for SRC, BLK, REQ, relationships, work packages
 docs/                  architecture, schemas, learning path, reconciliation note

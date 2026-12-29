@@ -18,8 +18,13 @@ from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlsplit
 
 from . import __version__
-from .auth import authenticate, create_user, login, logout, require
+from .alerts import acknowledge_alert, list_alerts
+from .auth import (authenticate, create_user, list_users, login, logout, require,
+                   set_user_disabled, set_user_role)
 from .db import connect, init_db
+from .reconcile import ReconciliationService
+from .reports import balance_sheet
+from .strategy import StrategyService
 from .ledger import LedgerService
 from .marketdata import SimulatedMarketData
 from .policy import PolicyEngine
@@ -53,7 +58,22 @@ class App:
     def __init__(self, db_path: str):
         self.db_path = db_path
         self.static_dir = STATIC_DIR
+        self.started_at = time.time()
+        self._metrics_lock = threading.Lock()
+        self.counters = {"requests_total": 0, "responses_2xx": 0, "responses_4xx": 0, "responses_5xx": 0,
+                         "orders_placed": 0, "orders_filled": 0, "orders_rejected": 0, "login_success": 0, "login_failed": 0}
         self._ensure_db()
+
+    def _count(self, key: str, delta: int = 1):
+        with self._metrics_lock:
+            self.counters[key] = self.counters.get(key, 0) + delta
+
+    def metrics_snapshot(self) -> dict:
+        with self._metrics_lock:
+            c = dict(self.counters)
+        c["uptime_seconds"] = int(time.time() - self.started_at)
+        c["version"] = __version__
+        return c
 
     def _ensure_db(self):
         conn = init_db(self.db_path)
@@ -86,6 +106,7 @@ class App:
         if method == "GET" and not path.startswith("/api/"):
             return self._static(path)
 
+        self._count("requests_total")
         conn = connect(self.db_path)
         try:
             if len(raw_body) > MAX_BODY_BYTES:
@@ -107,8 +128,13 @@ class App:
 
             if method == "GET" and path == "/api/v1/health":
                 return self._json(200, self.health(conn))
+            if method == "GET" and path == "/api/v1/ready":
+                return self._json(200, self.ready(conn))
+            if method == "GET" and path == "/api/v1/openapi.json":
+                return self._openapi()
             if method == "POST" and path == "/api/v1/auth/login":
                 data = login(conn, str(body.get("email", "")), str(body.get("password", "")), ip=remote)
+                self._count("login_success")
                 return self._json(200, data)
             if path == "/api/v1/me" and method == "GET":
                 require(session, "viewer")
@@ -129,10 +155,17 @@ class App:
             data = self._route(conn, method, path, Ctx(conn, session, {}, body, query, headers, remote))
             if data is None:
                 raise ApiError(404, "not_found", f"no route for {method} {path}")
+            if isinstance(data, dict) and data.get("_order_event"):
+                self._count(data.pop("_order_event"))
+            self._count("responses_2xx")
             return self._json(200, data)
         except ApiError as exc:
+            self._count("responses_5xx" if exc.status >= 500 else "responses_4xx")
+            if exc.code == "invalid_credentials":
+                self._count("login_failed")
             return self._json(exc.status, {"error": {"code": exc.code, "message": exc.message}})
         except Exception as exc:  # noqa: BLE001
+            self._count("responses_5xx")
             return self._json(500, {"error": {"code": "internal_error", "message": str(exc)[:200]}})
         finally:
             conn.close()
@@ -155,6 +188,24 @@ class App:
             "simulated_data": True,
         }
 
+    def ready(self, conn) -> dict:
+        ok = True
+        try:
+            conn.execute("SELECT 1").fetchone()
+            migrations = [r["version"] for r in conn.execute("SELECT version FROM schema_migrations ORDER BY version")]
+        except Exception:  # noqa: BLE001
+            ok = False
+            migrations = []
+        return {"ready": ok, "database": ok, "migrations": migrations}
+
+    def _openapi(self) -> Tuple[int, Dict[str, str], bytes]:
+        path = os.path.join(os.path.dirname(STATIC_DIR), "openapi.json")
+        if not os.path.isfile(path):
+            raise ApiError(404, "openapi_not_found", "openapi specification is not available")
+        with open(path, "rb") as fh:
+            data = fh.read()
+        return 200, {"Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store"}, data
+
     def _static(self, path: str) -> Tuple[int, Dict[str, str], bytes]:
         if path in ("/", "/index.html"):
             rel = "index.html"
@@ -171,7 +222,8 @@ class App:
         if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
             ctype += "; charset=utf-8"
         return 200, {"Content-Type": ctype, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-                     "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer"}, data
+                     "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
+                     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"}, data
 
     def _json(self, status: int, obj) -> Tuple[int, Dict[str, str], bytes]:
         body = json.dumps(obj, ensure_ascii=False, default=str).encode("utf-8")
@@ -188,6 +240,73 @@ class App:
         market = SimulatedMarketData(conn)
         s = ctx.session
         b = ctx.body
+
+        # ---- observability / meta
+        if path == "/api/v1/metrics" and method == "GET":
+            require(s, "viewer")
+            return self.metrics_snapshot()
+        if path == "/api/v1/meta" and method == "GET":
+            require(s, "viewer")
+            return {"version": __version__, "live_adapter": "not-connected", "simulated_data": True,
+                    "promotion_stages": [{"stage": g["stage"], "completed": bool(g["completed"])} for g in SystemService(conn).state()["promotion_gates"]]}
+
+        # ---- users (admin)
+        if path == "/api/v1/users" and method == "GET":
+            require(s, "admin")
+            return {"users": list_users(conn)}
+        if path == "/api/v1/users" and method == "POST":
+            require(s, "admin")
+            return create_user(conn, b.get("email"), b.get("password"), b.get("role", "viewer"), actor=s["email"])
+        m = re.fullmatch(r"/api/v1/users/(\d+)/role", path)
+        if m and method == "PUT":
+            return set_user_role(conn, s, int(m.group(1)), b.get("role"))
+        m = re.fullmatch(r"/api/v1/users/(\d+)/disabled", path)
+        if m and method == "PUT":
+            return set_user_disabled(conn, s, int(m.group(1)), bool(b.get("disabled")))
+
+        # ---- alerts
+        if path == "/api/v1/alerts" and method == "GET":
+            require(s, "viewer")
+            unack = str(ctx.query.get("unacknowledged", "")).lower() in ("1", "true", "yes")
+            return {"alerts": list_alerts(conn, unacknowledged_only=unack)}
+        m = re.fullmatch(r"/api/v1/alerts/(\d+)/acknowledge", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return acknowledge_alert(conn, s, int(m.group(1)))
+
+        # ---- strategies
+        if path == "/api/v1/strategies" and method == "GET":
+            require(s, "viewer")
+            return {"strategies": StrategyService(conn).list()}
+        if path == "/api/v1/strategies" and method == "POST":
+            require(s, "trader")
+            return StrategyService(conn).create(s, b.get("name"), b.get("kind", "dca"), b.get("params"))
+        m = re.fullmatch(r"/api/v1/strategies/(\d+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return StrategyService(conn).get(int(m.group(1)))
+        m = re.fullmatch(r"/api/v1/strategies/(\d+)/params", path)
+        if m and method == "PUT":
+            return StrategyService(conn).update_params(s, int(m.group(1)), b.get("params"))
+        m = re.fullmatch(r"/api/v1/strategies/(\d+)/stages", path)
+        if m and method == "POST":
+            return StrategyService(conn).set_stage(s, int(m.group(1)), b.get("stage"), bool(b.get("completed")))
+        m = re.fullmatch(r"/api/v1/strategies/(\d+)/backtest", path)
+        if m and method == "POST":
+            require(s, "viewer")
+            return StrategyService(conn).backtest(s, int(m.group(1)), b.get("overrides"))
+        if path == "/api/v1/backtests" and method == "GET":
+            require(s, "viewer")
+            return {"backtests": StrategyService(conn).backtests()}
+
+        # ---- reconciliation
+        if path == "/api/v1/reconciliation" and method == "GET":
+            require(s, "viewer")
+            return {"runs": ReconciliationService(conn).runs()}
+        if path == "/api/v1/reconciliation" and method == "POST":
+            require(s, "trader")
+            return ReconciliationService(conn).reconcile(b.get("statement_ref"), b.get("lines"), s["email"],
+                                                         source=str(b.get("source", "manual")))
 
         # ---- accounts
         if path == "/api/v1/accounts" and method == "GET":
@@ -224,6 +343,9 @@ class App:
         if path == "/api/v1/reports/balances" and method == "GET":
             require(s, "viewer")
             return {"balances": ledger.balances()}
+        if path == "/api/v1/reports/balance-sheet" and method == "GET":
+            require(s, "viewer")
+            return balance_sheet(conn)
 
         # ---- market data
         if path == "/api/v1/instruments" and method == "GET":
@@ -250,7 +372,10 @@ class App:
             return {"orders": trading.list_orders()}
         if path == "/api/v1/orders" and method == "POST":
             require(s, "trader")
-            return trading.place_order(s, b)
+            order = trading.place_order(s, b)
+            order["_order_event"] = {"filled": "orders_filled", "risk_rejected": "orders_rejected",
+                                     "policy_rejected": "orders_rejected", "rejected": "orders_rejected"}.get(order.get("status"), "orders_placed")
+            return order
         m = re.fullmatch(r"/api/v1/orders/(\d+)", path)
         if m and method == "GET":
             require(s, "viewer")
@@ -330,8 +455,13 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "FinancialSystem/" + __version__
     protocol_version = "HTTP/1.1"
 
-    def log_message(self, fmt, *args):  # quiet default logging (no request data in stdout)
-        return
+    def log_message(self, fmt, *args):  # structured request log without query strings or tokens
+        try:
+            msg = fmt % args
+            sys_stderr = __import__("sys").stderr
+            sys_stderr.write(json.dumps({"component": "http", "event": "request", "detail": str(msg).split("?")[0][:200]}) + "\n")
+        except Exception:  # noqa: BLE001
+            return
 
     def _serve(self, method: str):
         length = int(self.headers.get("Content-Length") or 0)

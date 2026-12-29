@@ -62,12 +62,12 @@ def connect(db_path: str) -> sqlite3.Connection:
 
 
 def init_db(db_path: str) -> sqlite3.Connection:
-    """Create schema and seed reference data idempotently."""
+    """Apply pending migrations and seed reference data idempotently."""
+    from .migrations import apply_migrations
     from .store_audit import iso_now  # local import avoids cycle
 
     conn = connect(db_path)
-    with open(os.path.join(MIGRATIONS, "001_init.sql"), encoding="utf-8") as fh:
-        conn.executescript(fh.read())
+    apply_migrations(conn)
     now = iso_now()
     for code, name, atype, ccy in DEFAULT_ACCOUNTS:
         conn.execute(

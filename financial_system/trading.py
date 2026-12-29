@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 import threading
 
+from .alerts import add_alert
 from .ledger import LedgerService
 from .marketdata import NullExchangeAdapter, SimulatedMarketData
 from .policy import PolicyEngine
@@ -93,6 +94,7 @@ class TradingService:
                 self.conn.execute("UPDATE orders SET status='risk_rejected', reason=? WHERE id=?",
                                   ("risk:" + ";".join(risk_reasons), order_id))
                 audit(self.conn, session["email"], "order.risk_rejected", {"order_id": order_id, "reasons": risk_reasons})
+                add_alert(self.conn, "warning", "risk_rejection", f"order {order_id} rejected by risk: " + ";".join(risk_reasons))
                 return self.get_order(order_id)
 
             policy_ok, policy_reason, _ = self.policy.evaluate_order(
@@ -103,6 +105,7 @@ class TradingService:
                 self.conn.execute("UPDATE orders SET status='policy_rejected', reason=? WHERE id=?",
                                   ("policy:" + policy_reason, order_id))
                 audit(self.conn, session["email"], "order.policy_rejected", {"order_id": order_id, "reason": policy_reason})
+                add_alert(self.conn, "warning", "policy_rejection", f"order {order_id} rejected by policy: {policy_reason}")
                 return self.get_order(order_id)
 
             if mode == "live":

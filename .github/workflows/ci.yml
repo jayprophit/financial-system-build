@@ -51,8 +51,15 @@ jobs:
           status, headers, body = app.handle("GET", "/api/v1/health", {}, b"")
           data = json.loads(body)
           assert data["status"] == "ok" and data["live_enabled"] is False
+          status, headers, body = app.handle("GET", "/api/v1/ready", {}, b"")
+          assert json.loads(body)["ready"] is True
+          status, headers, body = app.handle("GET", "/api/v1/openapi.json", {}, b"")
+          assert status == 200 and json.loads(body)["openapi"] == "3.1.0"
           print("health:", data)
           PY
+
+      - name: Build container image
+        run: docker build -t financial-system-build:ci .
 
       - name: Upload reports
         uses: actions/upload-artifact@v4

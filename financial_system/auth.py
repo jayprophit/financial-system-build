@@ -67,6 +67,9 @@ def login(conn, email: str, password: str, ip: str = "unknown") -> dict:
     if not row:
         audit(conn, email or "unknown", "auth.login_failed", {"reason": "unknown_user", "ip": ip})
         raise ApiError(401, "invalid_credentials", "invalid email or password")
+    if row["disabled"]:
+        audit(conn, email, "auth.login_failed", {"reason": "account_disabled", "ip": ip})
+        raise ApiError(403, "account_disabled", "this account is disabled")
     pw_hash, _ = hash_password(password or "", row["salt"])
     if not hmac.compare_digest(pw_hash, row["password_hash"]):
         audit(conn, email, "auth.login_failed", {"reason": "bad_password", "ip": ip})
@@ -88,10 +91,10 @@ def authenticate(conn, token: Optional[str]) -> Optional[dict]:
         return None
     token_hash = hashlib.sha256(token.encode()).hexdigest()
     row = conn.execute(
-        "SELECT s.*, u.email, u.role FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
+        "SELECT s.*, u.email, u.role, u.disabled FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
         (token_hash,),
     ).fetchone()
-    if not row or row["revoked"]:
+    if not row or row["revoked"] or row["disabled"]:
         return None
     if row["expires_at"] < iso_now():
         return None
@@ -109,3 +112,41 @@ def require(session: Optional[dict], min_role: str) -> dict:
     if ROLE_RANK[session["role"]] < ROLE_RANK[min_role]:
         raise ApiError(403, "forbidden", f"role '{session['role']}' cannot perform this action; '{min_role}' required")
     return session
+
+
+# ------------------------------------------------------------------ user admin
+def list_users(conn) -> list:
+    return [{"id": r["id"], "email": r["email"], "role": r["role"], "disabled": bool(r["disabled"]),
+             "created_at": r["created_at"]}
+            for r in conn.execute("SELECT id, email, role, disabled, created_at FROM users ORDER BY id")]
+
+
+def set_user_role(conn, session: dict, user_id: int, role: str) -> dict:
+    if not session or session.get("role") != "admin":
+        raise ApiError(403, "admin_required", "only an administrator may change roles")
+    if role not in ROLES:
+        raise ApiError(422, "invalid_role", "role must be viewer, trader or admin")
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    if not row:
+        raise ApiError(404, "user_not_found", f"user {user_id} does not exist")
+    if row["id"] == session["id"] and role != "admin":
+        raise ApiError(409, "cannot_demote_self", "an administrator cannot demote their own account")
+    conn.execute("UPDATE users SET role = ? WHERE id = ?", (role, user_id))
+    audit(conn, session["email"], "auth.role_changed", {"user_id": user_id, "previous": row["role"], "role": role})
+    return {"id": user_id, "email": row["email"], "role": role, "disabled": bool(row["disabled"])}
+
+
+def set_user_disabled(conn, session: dict, user_id: int, disabled: bool) -> dict:
+    if not session or session.get("role") != "admin":
+        raise ApiError(403, "admin_required", "only an administrator may disable accounts")
+    row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    if not row:
+        raise ApiError(404, "user_not_found", f"user {user_id} does not exist")
+    if row["id"] == session["id"] and disabled:
+        raise ApiError(409, "cannot_disable_self", "an administrator cannot disable their own account")
+    conn.execute("UPDATE users SET disabled = ? WHERE id = ?", (1 if disabled else 0, user_id))
+    if disabled:
+        conn.execute("UPDATE sessions SET revoked = 1 WHERE user_id = ?", (user_id,))
+    audit(conn, session["email"], "auth.user_disabled" if disabled else "auth.user_enabled",
+          {"user_id": user_id, "email": row["email"]})
+    return {"id": user_id, "email": row["email"], "role": row["role"], "disabled": bool(disabled)}

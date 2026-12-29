@@ -5,6 +5,7 @@ from __future__ import annotations
 import threading
 from typing import List
 
+from .alerts import add_alert
 from .db import PROMOTION_STAGES
 from .store_audit import ApiError, audit, iso_now
 
@@ -119,6 +120,8 @@ class SystemService:
                 _set(self.conn, "mode", "paper")
             audit(self.conn, session["email"], "system.emergency_stop",
                   {"previous": previous, "active": bool(active), "reason": str(reason or "")[:240]})
+            if active:
+                add_alert(self.conn, "critical", "emergency_stop", f"emergency stop activated: {str(reason or 'no reason')[:160]}")
         return self.state()
 
     def set_terms(self, session: dict, version: str, disclosures_acknowledged: bool) -> dict:
