@@ -38,7 +38,9 @@ python3 -m financial_system backup --db data/financial.db --out backups/financia
 python3 -m financial_system restore --db data/financial-restored.db --input backups/financial-YYYYMMDDHHMM.db
 ```
 
-Both commands run `PRAGMA integrity_check`; restore refuses a corrupt or non-SQLite file. Verify a restore by starting a second instance against the restored file and checking `/api/v1/health`, `/api/v1/ready` and `/api/v1/audit/verify`.
+Both commands use SQLite's online snapshot API, verify the copied image for integrity, financial schema corresponding to the recorded supported migration prefix, foreign keys and audit hash-chain continuity, and return its SHA-256 digest. Both require a **new destination path**: existing files, links or SQLite sidecars are refused, never overwritten. A verified private staged image is published atomically without clobbering. The destination filesystem must support hard links; failures are reported without falling back to unsafe replacement. Backups may contain sensitive credentials/session data: store them privately, restrict access, and do not assume an internally valid audit chain proves authenticity.
+
+Restore only into a new offline database path; do not point at a database in use. After restore, verify the resulting file before switching any service: start a separate local instance, check `/api/v1/health`, `/api/v1/ready`, `/api/v1/audit/verify` and inspect the recorded mode and live-disabled state. Restoring does not itself activate or connect a trading adapter; no trading execution is part of recovery qualification.
 
 ## Rolling back the live flag
 
