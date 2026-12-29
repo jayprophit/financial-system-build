@@ -14,6 +14,7 @@ import json
 import threading
 from typing import Dict, List
 
+from .db import atomic_write
 from .store_audit import ApiError, audit, iso_now
 
 _LOCK = threading.RLock()
@@ -116,7 +117,10 @@ class LedgerService:
                                f"entry is unbalanced for {ccy}: debits {t['debit']} != credits {t['credit']}")
 
         signature = _payload_signature(description, lines)
-        with _LOCK:
+        # SQLite's write lock serializes the reference lookup and insert across
+        # connections. When called by a paper order, the savepoint leaves the
+        # enclosing order/position/audit transaction uncommitted.
+        with atomic_write(self.conn):
             existing = self.conn.execute("SELECT * FROM journal_entries WHERE ref = ?", (ref,)).fetchone()
             if existing:
                 cur = self.get_entry(existing["id"])
@@ -125,24 +129,18 @@ class LedgerService:
                     raise ApiError(409, "reference_conflict", "reference already used with a different payload")
                 return cur
 
-            self.conn.execute("BEGIN IMMEDIATE")
-            try:
-                cur = self.conn.execute(
-                    "INSERT INTO journal_entries(ref, description, created_by, created_at, status) VALUES (?,?,?,?,'posted')",
-                    (ref, description, actor, iso_now()),
+            cur = self.conn.execute(
+                "INSERT INTO journal_entries(ref, description, created_by, created_at, status) VALUES (?,?,?,?,'posted')",
+                (ref, description, actor, iso_now()),
+            )
+            entry_id = int(cur.lastrowid)
+            for acct, direction, amount in resolved:
+                self.conn.execute(
+                    "INSERT INTO postings(entry_id, account_id, direction, amount_minor, currency) VALUES (?,?,?,?,?)",
+                    (entry_id, acct["id"], direction, amount, acct["currency"]),
                 )
-                entry_id = int(cur.lastrowid)
-                for acct, direction, amount in resolved:
-                    self.conn.execute(
-                        "INSERT INTO postings(entry_id, account_id, direction, amount_minor, currency) VALUES (?,?,?,?,?)",
-                        (entry_id, acct["id"], direction, amount, acct["currency"]),
-                    )
-                audit(self.conn, actor, "ledger.entry_posted",
-                      {"entry_id": entry_id, "ref": ref, "postings": len(resolved)})
-                self.conn.execute("COMMIT")
-            except Exception:
-                self.conn.execute("ROLLBACK")
-                raise
+            audit(self.conn, actor, "ledger.entry_posted",
+                  {"entry_id": entry_id, "ref": ref, "postings": len(resolved)})
         return self.get_entry(entry_id)
 
     def reverse_entry(self, entry_id: int, ref: str, reason: str, actor: str) -> dict:

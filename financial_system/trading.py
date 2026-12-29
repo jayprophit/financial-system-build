@@ -7,6 +7,7 @@ from __future__ import annotations
 import math
 import sqlite3
 import threading
+from contextlib import nullcontext
 
 from .alerts import add_alert
 from .ledger import LedgerService
@@ -15,9 +16,8 @@ from .marketdata import SimulatedMarketData
 from .policy import PolicyEngine
 from .risk import RiskEngine
 from .store_audit import ApiError, audit, iso_now
-
-FEE_BPS = 10
-SLIPPAGE_BPS = 3
+from .db import atomic_write
+from .paper_settlement import calculate_paper_settlement, PaperSettlement, FEE_BPS, SLIPPAGE_BPS  # noqa: F401
 
 _LOCK = threading.RLock()
 
@@ -91,7 +91,10 @@ class TradingService:
                                "client_order_id belongs to a different order intent")
             return dict(existing)
 
-        with _LOCK:
+        # For PAPER only, serialize evaluation against settlement across DB
+        # connections and roll back the order, position, ledger and audit as a
+        # unit on unexpected failure. This transaction never spans live I/O.
+        with _LOCK, (atomic_write(self.conn) if mode == "paper" else nullcontext()):
             prior = replay()
             if prior is not None:
                 return prior
@@ -102,6 +105,8 @@ class TradingService:
                 raise ApiError(422, "instrument_disabled", f"instrument '{symbol}' is disabled")
             ticker = self.market.get_ticker(symbol)
             price = ticker["price_minor"]
+            paper_settlement = (calculate_paper_settlement(side, qty, price, order_type, limit_price)
+                                if mode == "paper" else None)
             now = iso_now()
             try:
                 cur = self.conn.execute(
@@ -120,7 +125,9 @@ class TradingService:
             order_id = int(cur.lastrowid)
 
             risk_ok, risk_reasons, metrics = self.risk.evaluate_order(
-                {"symbol": symbol, "side": side, "qty": qty}, price, actor=session.get("email", ""))
+                {"symbol": symbol, "side": side, "qty": qty}, price, actor=session.get("email", ""),
+                paper_settlement=paper_settlement,
+                current_paper_order_id=order_id if mode == "paper" else None)
             audit(self.conn, session["email"], "risk.evaluation",
                   {"order_id": order_id, "approved": risk_ok, "reasons": risk_reasons, "metrics": metrics})
             if not risk_ok:
@@ -163,22 +170,19 @@ class TradingService:
             self.conn.execute("UPDATE orders SET status='accepted', reason='' WHERE id=?", (order_id,))
             audit(self.conn, session["email"], "order.accepted", {"order_id": order_id, "mode": mode})
 
-            fill_price = None
-            if order_type == "market":
-                fill_price = price + (int(round(price * SLIPPAGE_BPS / 10000)) if side == "buy" else -int(round(price * SLIPPAGE_BPS / 10000)))
-            else:
-                marketable = (side == "buy" and limit_price >= price) or (side == "sell" and limit_price <= price)
-                if marketable:
-                    fill_price = limit_price
-            if fill_price is not None:
-                self._fill(order_id, fill_price)
+            if paper_settlement is not None and paper_settlement.immediate_fill:
+                self._fill(order_id, paper_settlement)
             return self.get_order(order_id)
 
-    def _fill(self, order_id: int, fill_price: int) -> None:
+    def _fill(self, order_id: int, settlement: PaperSettlement) -> None:
         order = dict(self.conn.execute("SELECT * FROM orders WHERE id = ?", (order_id,)).fetchone())
+        if (order["mode"] != "paper" or order["status"] != "accepted"
+                or not settlement.immediate_fill or not self.conn.in_transaction):
+            raise ApiError(409, "paper_settlement_required", "fill requires an accepted atomic paper order")
         symbol, side, qty = order["symbol"], order["side"], float(order["qty"])
-        notional = int(round(qty * fill_price))
-        fee = max(1, int(round(notional * FEE_BPS / 10000)))
+        fill_price = settlement.price_minor
+        notional = settlement.notional_minor
+        fee = settlement.fee_minor
         actor = self.conn.execute("SELECT email FROM users WHERE id = ?", (order["user_id"],)).fetchone()["email"]
         pos = self.conn.execute("SELECT * FROM positions WHERE symbol = ?", (symbol,)).fetchone()
 
@@ -204,7 +208,7 @@ class TradingService:
                 self.conn.execute("INSERT INTO positions(symbol, qty, avg_cost_minor, updated_at) VALUES (?,?,?,?)",
                                   (symbol, new_qty, new_avg, iso_now()))
         else:
-            if not pos or qty > pos["qty"] + 1e-9:
+            if not pos or qty > pos["qty"]:
                 raise ApiError(409, "insufficient_position", "sell quantity exceeds held position")
             gross = notional
             net = gross - fee
@@ -214,16 +218,19 @@ class TradingService:
             lines = [
                 {"account_code": "1000", "direction": "debit", "amount_minor": net},
                 {"account_code": "5000", "direction": "debit", "amount_minor": fee},
-                {"account_code": "1100", "direction": "credit", "amount_minor": cost_basis},
             ]
-            if pnl >= 0:
+            # Ledger postings cannot have zero amounts. Zero gain/loss or a
+            # sub-minor allocated basis does not require a zero posting.
+            if cost_basis != 0:
+                lines.append({"account_code": "1100", "direction": "credit", "amount_minor": cost_basis})
+            if pnl > 0:
                 lines.append({"account_code": "4000", "direction": "credit", "amount_minor": pnl})
-            else:
+            elif pnl < 0:
                 lines.append({"account_code": "5100", "direction": "debit", "amount_minor": -pnl})
             self.ledger.post_entry(f"order-{order_id}-fill",
                                    f"Paper trade fill: sell {qty} {symbol} @ {fill_price}", lines, actor)
             remaining = pos["qty"] - qty
-            if remaining <= 1e-9:
+            if remaining <= 0:
                 self.conn.execute("DELETE FROM positions WHERE symbol = ?", (symbol,))
             else:
                 self.conn.execute("UPDATE positions SET qty=?, updated_at=? WHERE symbol=?",

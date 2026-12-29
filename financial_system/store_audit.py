@@ -5,10 +5,9 @@ from __future__ import annotations
 import datetime as _dt
 import hashlib
 import json
-import threading
 from typing import Tuple
 
-_LOCK = threading.RLock()
+from .db import atomic_write
 
 
 def iso_now() -> str:
@@ -32,8 +31,8 @@ def _hash(prev_hash: str, ts: str, actor: str, action: str, detail: str) -> str:
 
 
 def audit(conn, actor: str, action: str, detail) -> int:
-    """Append an audit record inside the caller's locked connection."""
-    with _LOCK:
+    """Atomically append a chain link, joining an enclosing write if present."""
+    with atomic_write(conn):
         detail_text = canonical(detail)
         last = conn.execute("SELECT hash FROM audit_log ORDER BY id DESC LIMIT 1").fetchone()
         prev_hash = last["hash"] if last else "GENESIS"
