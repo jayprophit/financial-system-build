@@ -8,6 +8,14 @@
 
 The header always shows the current mode, whether LIVE is enabled, emergency-stop state and unacknowledged alert count.
 
+## Interface (2026/2027 themes)
+
+- **Theme**: the ◐ button cycles dark → light → auto (auto follows the device). The accent select next to it switches between Aurora, Cyan, Emerald, Amber and Magenta. Both choices are remembered on the device.
+- **Command palette**: press ⌘K / Ctrl+K (or the ⌘K button in the top bar) to jump to any view or run quick actions such as Refresh, Emergency stop, Toggle theme or Ask the analysed documents.
+- **Layout**: the sidebar becomes a slide-in drawer on narrow screens (☰ button). Cards use a responsive bento grid; tables scroll horizontally on phones.
+- **Detail drawer & toasts**: every action pops a toast (success/warn/error) and JSON results can be inspected in a slide-over drawer (Esc closes it).
+- **Charts**: the Dashboard shows a simulated 90-day market chart for the selected instrument and an allocation donut of portfolio value.
+
 ## Tabs
 
 - **Dashboard** — portfolio valuation (simulated prices), equity, P&L, service health and readiness, quick refresh and quick emergency stop.

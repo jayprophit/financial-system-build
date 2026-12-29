@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T19:20:11Z",
+ "generated_at": "2026-12-29T19:39:53Z",
  "metrics": {
   "source_ingestion_coverage": {
    "numerator": 50,
@@ -18,32 +18,32 @@
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 745,
-   "denominator": 745,
+   "numerator": 773,
+   "denominator": 773,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 745,
-   "denominator": 745,
+   "numerator": 773,
+   "denominator": 773,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",
    "method": "blocks mapped to at least one of the 40 protocol architecture layers / all blocks"
   },
   "architecture_layer_breadth": {
-   "numerator": 29,
+   "numerator": 30,
    "denominator": 40,
    "unit": "items",
-   "percent": 72.5,
+   "percent": 75.0,
    "scope": "40 protocol architecture layers",
    "method": "layers referenced by at least one block / 40 layers"
   },
   "specification_coverage": {
-   "numerator": 152,
-   "denominator": 152,
+   "numerator": 153,
+   "denominator": 153,
    "unit": "items",
    "percent": 100.0,
    "scope": "source-defined (non-proposed) requirements",
@@ -51,7 +51,7 @@
   },
   "implementation_coverage": {
    "numerator": 5,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 3.3,
    "scope": "source-defined requirements",
@@ -59,7 +59,7 @@
   },
   "integration_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -67,7 +67,7 @@
   },
   "testing_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -75,7 +75,7 @@
   },
   "independent_verification_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -83,7 +83,7 @@
   },
   "acceptance_coverage": {
    "numerator": 0,
-   "denominator": 152,
+   "denominator": 153,
    "unit": "items",
    "percent": 0.0,
    "scope": "source-defined requirements",
@@ -133,9 +133,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000009__instrument-map.xlsx",
      "extraction_path": "extracted/SRC-000009.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -180,9 +180,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000013____init__.py",
      "extraction_path": "extracted/SRC-000013.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -227,9 +227,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000035____init__.py",
      "extraction_path": "extracted/SRC-000035.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -274,9 +274,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000044__001_init.sql",
      "extraction_path": "extracted/SRC-000044.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -321,9 +321,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000045__002_fullstack.sql",
      "extraction_path": "extracted/SRC-000045.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -368,9 +368,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000046__003_risk_mfa.sql",
      "extraction_path": "extracted/SRC-000046.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -415,9 +415,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000047__004_ai.sql",
      "extraction_path": "extracted/SRC-000047.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -440,11 +440,11 @@
      "file_path": "static/styles.css",
      "author": "",
      "creation_date": "",
-     "modification_date": "2026-12-29T13:33:50Z",
+     "modification_date": "2026-12-29T19:37:54Z",
      "version": "1",
-     "content_checksum": "sha256:116437143b497d16ce845d9666d2376c96e823e8db27539ddaa145673ae5e814",
-     "checksum": "116437143b497d16ce845d9666d2376c96e823e8db27539ddaa145673ae5e814",
-     "size_bytes": 2716,
+     "content_checksum": "sha256:e6a488ca26a2fcbd49796fcbd85e0994bebce940aa76fe7861fe74fc4ee60a0f",
+     "checksum": "e6a488ca26a2fcbd49796fcbd85e0994bebce940aa76fe7861fe74fc4ee60a0f",
+     "size_bytes": 23627,
      "licence": "UNKNOWN",
      "ownership": "UNKNOWN",
      "access_permissions": "read",
@@ -454,7 +454,7 @@
      "lifecycle_status": "INGESTED",
      "related_sources": [],
      "extraction_coverage": 1.0,
-     "extracted_characters": 2716,
+     "extracted_characters": 23599,
      "known_limitations": "",
      "parser": "text",
      "parse_error": "",
@@ -462,9 +462,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000050__styles.css",
      "extraction_path": "extracted/SRC-000050.txt",
-     "ingested_at": "2026-12-29T19:20:09Z",
+     "ingested_at": "2026-12-29T19:39:52Z",
      "runs": [
-      "2026-12-29T19:20:09Z"
+      "2026-12-29T19:39:52Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -473,19 +473,19 @@
      }
     }
    ],
-   "building_blocks": 745,
-   "requirements": 164,
-   "source_defined_requirements": 152,
+   "building_blocks": 773,
+   "requirements": 165,
+   "source_defined_requirements": 153,
    "proposed_requirements": 6,
    "tests_registered": 8,
    "tests_executed": 0,
    "verification_records": 0,
    "registry_type_counts": {
-    "REQ": 164,
+    "REQ": 165,
     "CAP": 102,
     "FTR": 0,
     "MEC": 0,
-    "FNC": 226,
+    "FNC": 252,
     "CMP": 21,
     "MOD": 0,
     "SVC": 0,
@@ -503,7 +503,7 @@
     "RSK": 5,
     "ADR": 2,
     "GAP": 12,
-    "KNW": 146
+    "KNW": 147
    },
    "layers_used": [
     "Physical hardware",
@@ -522,6 +522,7 @@
     "AI and machine learning",
     "Agent orchestration",
     "Automation",
+    "Graphics and rendering",
     "Audio and video",
     "Application frameworks",
     "User interfaces",

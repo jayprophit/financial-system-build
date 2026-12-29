@@ -1,5 +1,17 @@
 # Changelog
 
+## 4.0.0 — 2026-12-29
+
+Rich 2026/2027 interface system for the financial AI platform.
+
+### Added
+- Redesigned dependency-free dashboard (`static/index.html`, `styles.css`, `app.js`) with glass surfaces, animated aurora ambience, bento layout, sticky glass top bar and sidebar shell (mobile slide-in drawer under 900 px).
+- Themes: dark / light / auto (follows `prefers-color-scheme`) plus five accent palettes (Aurora, Cyan, Emerald, Amber, Magenta), persisted; `prefers-color-scheme` CSS fallback.
+- Canvas charts: simulated market line chart (90 daily candles, HiDPI, redrawn on resize/theme) and allocation donut with centre total and legend.
+- UX: ⌘K/Ctrl+K command palette, toast notifications, slide-over detail drawer for JSON, drawdown meter, skeleton/shimmer styles, focus-visible rings, `prefers-reduced-motion`, accessible labels.
+- Dashboard quick actions and `data-goto` cross-view jumps; "ℹ" proposal drawer; AI analysis summary chips.
+- 6 new UI tests (95 financial-system tests; 154 total) and knowledge base rebuilt with the UI files ingested (773 blocks, 4,574 edges, PASS).
+
 ## 3.0.0 — 2026-12-29
 
 Financial AI system built from the documents derived from the analysed AI chat feeds.
