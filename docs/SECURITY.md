@@ -40,7 +40,7 @@ The Financial System Build handles money movements and trading controls, so secu
 
 - No secrets in the repository or image; `.env.example` contains only non-secret settings. Exchange keys are out of scope until a real adapter exists; the design requires no-withdrawal keys, IP allow-listing and rotation.
 - Docker image runs as non-root (uid 10001), read-only root filesystem in compose, `no-new-privileges`, healthcheck.
-- Backups use SQLite's online backup API with `PRAGMA integrity_check` and SHA-256; restore refuses corrupt files (`financial_system/backup.py`).
+- Backups and restores verify the copied SQLite image, financial schema for the recorded supported migration prefix, foreign keys and internal audit-chain continuity; SHA-256 describes the published image. Existing paths and SQLite sidecars are refused; a private staged image is installed via an atomic non-clobbering hard link. Audit-chain integrity is not external authenticity. Restore to a fresh offline path only (`financial_system/backup.py`).
 
 ## Known gaps (not claimed)
 
