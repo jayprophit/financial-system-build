@@ -18,6 +18,12 @@ class TestDashboardBackend(ApiTestCase):
     def _snapshots(self):
         return self.call("GET", "/api/v1/portfolio/snapshots?limit=500", tok=self.viewer)[1]["snapshots"]
 
+    def test_viewer_can_read_risk_limits_for_dashboard(self):
+        status, data = self.call("GET", "/api/v1/risk/limits", tok=self.viewer)
+        self.assertEqual(status, 200, data)
+        self.assertTrue(any(r["key"] == "max_open_orders" for r in data["limits"]))
+        self.assertTrue(all(isinstance(r["value_minor"], int) for r in data["limits"]))
+
     def test_fill_records_equity_snapshot(self):
         before = self._snapshots()
         status, order = self.order(client_order_id="dash-fill-1")

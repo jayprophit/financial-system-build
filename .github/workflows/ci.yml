@@ -20,6 +20,23 @@ jobs:
       - name: Financial system full-stack tests (API, ledger, risk, policy, dashboard)
         run: python3 -m unittest discover -s tests_app -t tests_app -v
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Execute dashboard startup regressions
+        run: node --test tests_js/dashboard_startup.test.cjs
+
+      - name: Install browser test driver
+        run: python3 -m pip install playwright==1.62.0
+
+      - name: Execute real Chromium PAPER dashboard qualification
+        run: |
+          set -euo pipefail
+          CHROME="$(command -v google-chrome || command -v chromium)"
+          "$CHROME" --version
+          python3 -m tests_browser.dashboard_chromium --chromium "$CHROME" | tee dashboard-browser.log
+
       - name: Build the financial system knowledge base
         run: python3 scripts/build_financial_knowledge.py --out demo-knowledge --showcase demo-showcase
 
@@ -82,6 +99,7 @@ jobs:
         with:
           name: financial-system-build-reports
           path: |
+            dashboard-browser.log
             demo-knowledge/reports/coverage.md
             demo-knowledge/traceability/matrix.md
             demo-knowledge/verification/verification_report.md
