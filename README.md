@@ -301,7 +301,8 @@ tests/                 59 engine tests
 tests_app/             144 full-stack financial-system tests
 scripts/               build_financial_knowledge.py, make_fixtures.py
 schemas/               JSON Schemas for SRC, BLK, REQ, relationships, work packages
-docs/                  architecture, AI_SYSTEM.md, schemas, learning path, reconciliation note, SECURITY.md, RUNBOOK.md, USER_GUIDE.md, DEPLOYMENT.md
+docs/                  architecture, AI_SYSTEM.md, STATUS.md, ECOSYSTEM_INTEGRATION.md, AGENT_BRIDGE_HANDOFF.md, schemas, learning path, reconciliation note, SECURITY.md, RUNBOOK.md, USER_GUIDE.md, DEPLOYMENT.md
+ecosystem/             financial-system-build.package.json (portable ecosystem.knowledge-package/v1 for sibling repos)
 benchmarks/            competitive benchmark report, feature matrix, backlog, fetched evidence (research/)
 deploy/                Kubernetes manifests + PostgreSQL schema/docs
 PROTOCOL.md            protocol section-by-section mapping

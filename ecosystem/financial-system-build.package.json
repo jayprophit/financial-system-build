@@ -1,0 +1,145 @@
+{
+ "schema": "ecosystem.knowledge-package/v1",
+ "project": "financial-system-build",
+ "repo": "https://github.com/jayprophit/financial-system-build",
+ "generated_at": "2026-12-30",
+ "versions": {
+  "application": "1.0.0",
+  "knowledge_engine": "1.0.0",
+  "protocol": "1.0",
+  "knowledge_schema": "1.0.0"
+ },
+ "summary": "Full-stack financial AI system: double-entry ledger, deterministic risk/policy gates, paper + gated trading, AI Intelligence (proposes only), analytics, dashboard, verified knowledge base.",
+ "capabilities": [
+  "double-entry multi-currency ledger (idempotent, immutable, pending two-phase, chains, text export/import, rules, statement import)",
+  "deterministic risk engine (limits, concentration, drawdown circuit breaker, protections, trailing stops)",
+  "policy engine (AI proposes only, live gates, approval refs, human approval required)",
+  "trading (market/limit/stop/stop-limit/trailing-stop, TIF gtc/day/ioc/fok, cancel/replace, paper fills, live refused without certified adapter)",
+  "AI Intelligence (features, regime, reproducible champion/challenger models, backtests, walk-forward, proposals, retrieval with citations)",
+  "analytics (bonds, options + greeks + IV, option chain + American binomial, yield curve, VaR/CVaR, Kelly/ruin, stress, FIRE + Monte Carlo, optimisers, screener, sentiment, anomaly)",
+  "reports (trial balance, balance sheet, TWR performance, UK-style CGT, PDF tear sheet, CSV export, Prometheus /metrics, WebSocket /ws)",
+  "governance & security (RBAC, TOTP MFA, hash-chained audit, webhooks HMAC, key vault, backup/restore)",
+  "knowledge engine (ekae: 50 registries, 40 architecture layers, 1,016 building blocks, 217 requirements, 5,899 edges)"
+ ],
+ "legacy_ids_preserved": [
+  "FIN-0001",
+  "FIN-0002",
+  "FIN-0003",
+  "FIN-0004",
+  "FIN-0005"
+ ],
+ "legacy_registry_entries": [
+  "FIN-0001",
+  "FIN-0002",
+  "FIN-0003",
+  "FIN-0004",
+  "FIN-0005"
+ ],
+ "knowledge": {
+  "registry_counts": {
+   "SRC": 67,
+   "DOC": 0,
+   "RES": 0,
+   "KNW": 177,
+   "BLK": 1016,
+   "REQ": 217,
+   "CAP": 102,
+   "FTR": 0,
+   "FNC": 397,
+   "MEC": 0,
+   "ARC": 30,
+   "SYS": 0,
+   "MOD": 0,
+   "CMP": 24,
+   "APP": 0,
+   "SVC": 0,
+   "API": 0,
+   "INT": 0,
+   "PRT": 0,
+   "ALG": 0,
+   "DAT": 25,
+   "SCH": 0,
+   "CFG": 24,
+   "DEP": 0,
+   "ING": 0,
+   "HDW": 0,
+   "PLT": 0,
+   "DEV": 0,
+   "AIM": 0,
+   "AGT": 0,
+   "TOL": 0,
+   "SEC": 0,
+   "PER": 0,
+   "WFL": 0,
+   "UIX": 0,
+   "TST": 8,
+   "SIM": 0,
+   "BEN": 0,
+   "EVD": 1,
+   "RSK": 8,
+   "ISS": 0,
+   "GAP": 13,
+   "ADR": 3,
+   "EXP": 0,
+   "FLR": 0,
+   "LIC": 0,
+   "DPL": 0,
+   "WPK": 3,
+   "VRF": 1,
+   "LRN": 0,
+   "REL": 5901
+  },
+  "block_count": 1016,
+  "requirement_count": 217,
+  "verification": {
+   "verification_id": "VRF-000001",
+   "result": "PASS"
+  },
+  "verification_report": "knowledge/financial-system/verification/verification_report.md",
+  "verification_pass": true,
+  "coverage_report": "knowledge/financial-system/reports/coverage.md"
+ },
+ "api": {
+  "openapi": "financial_system/openapi.json",
+  "version": "5.2.0",
+  "path_count": 136,
+  "base": "/api/v1",
+  "auth": "Authorization: Bearer <token>; roles viewer < trader < admin"
+ },
+ "events": {
+  "realtime": "GET /ws (WebSocket): hello, order.filled, alert.created",
+  "webhook_outbox": [
+   "order.filled",
+   "alert.created"
+  ],
+  "poll": [
+   "GET /api/v1/audit",
+   "GET /api/v1/orders",
+   "GET /api/v1/portfolio/snapshots"
+  ],
+  "webhook_signature": "X-Financial-Signature: sha256=HMAC-SHA256(secret, body)"
+ },
+ "integration_rules": [
+  "AI proposes only; human approval required before execution",
+  "Every order passes deterministic risk then policy gates",
+  "LIVE disabled by default; refused while no certified venue adapter is connected",
+  "No guaranteed returns; simulated data labelled everywhere",
+  "Append-only permanent IDs (FIN-…, SRC-…, BLK-…, REQ-…); never re-issue"
+ ],
+ "blockers_environment": [
+  "PostgreSQL runtime driver (schema + exporter shipped in deploy/postgres)",
+  "OCR of scanned statements (CSV/OFX/QIF import works)",
+  "Real-venue live certification (signed Binance adapter stub-tested; needs live keys + owner approval)",
+  "In-process multi-tenant isolation / HSM-WORM (k8s namespace-per-tenant + stdlib vault shipped)"
+ ],
+ "docs": [
+  "docs/STATUS.md",
+  "docs/ECOSYSTEM_INTEGRATION.md",
+  "docs/AI_SYSTEM.md",
+  "docs/SECURITY.md",
+  "docs/RUNBOOK.md",
+  "docs/USER_GUIDE.md",
+  "docs/DEPLOYMENT.md",
+  "benchmarks/COMPETITIVE_BENCHMARK.md"
+ ]
+}

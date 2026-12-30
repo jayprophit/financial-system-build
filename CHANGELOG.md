@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.4.0 — 2026-12-30
+
+- Ecosystem integration: `docs/ECOSYSTEM_INTEGRATION.md` (mapping to Ergynth, passive-incomes, 3d-blockchain, Aetherius One/OS, Agent Bridge + agent-bridge-comm, MAT, AI supply chain, Hive Mind builds), `scripts/export_ecosystem_package.py` + `ecosystem/financial-system-build.package.json` (`ecosystem.knowledge-package/v1`), `docs/AGENT_BRIDGE_HANDOFF.md` draft message (not auto-posted).
+
 ## 5.3.4 — 2026-12-30
 
 - Added `tests_app/test_seed_demo.py` (seed-demo creates demo strategy/rule/notification/snapshot and is idempotent across re-runs).
