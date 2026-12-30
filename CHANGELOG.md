@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.3.4 — 2026-12-30
+
+- Added `tests_app/test_seed_demo.py` (seed-demo creates demo strategy/rule/notification/snapshot and is idempotent across re-runs).
+
 ## 5.3.3 — 2026-12-30
 
 - Added `docs/STATUS.md`: consolidated project status (capabilities by area, verified numbers, environment-blocked items, safety posture).
