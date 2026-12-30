@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Financial System Build API",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "Genesis Financial Intelligence System working slice. LIVE trading is disabled by default, no live exchange adapter is connected, and market data is simulated. Nothing here is a guarantee of returns."
  },
  "servers": [
@@ -630,6 +630,79 @@
   "/api/v1/reports/performance": {
    "get": {
     "summary": "Performance from equity snapshots (TWR, vol, Sharpe, max drawdown)"
+   }
+  },
+  "/api/v1/market/orderbook/{symbol}": {
+   "get": {
+    "summary": "Simulated order book (bids/asks/spread) from the sandbox adapter"
+   }
+  },
+  "/api/v1/analytics/bond": {
+   "post": {
+    "summary": "Bond price / YTM / accrued / duration / convexity / DV01"
+   }
+  },
+  "/api/v1/analytics/option": {
+   "post": {
+    "summary": "Black-Scholes price + greeks + implied volatility"
+   }
+  },
+  "/api/v1/analytics/risk": {
+   "get": {
+    "summary": "Correlation matrix, portfolio VaR/CVaR, Kelly fraction and risk of ruin"
+   }
+  },
+  "/api/v1/analytics/stress": {
+   "post": {
+    "summary": "Scenario stress test on current positions"
+   }
+  },
+  "/api/v1/analytics/scenarios": {
+   "get": {
+    "summary": "Default stress scenarios"
+   }
+  },
+  "/api/v1/analytics/fire": {
+   "post": {
+    "summary": "FIRE / financial-independence projection"
+   }
+  },
+  "/api/v1/analytics/screener": {
+   "get": {
+    "summary": "Feature screener across simulated instruments"
+   }
+  },
+  "/api/v1/orders/evaluate-triggers": {
+   "post": {
+    "summary": "Evaluate stop / stop_limit triggers and DAY-order expiry (trader+)"
+   }
+  },
+  "/api/v1/alert-rules": {
+   "get": {
+    "summary": "List alert rules"
+   },
+   "post": {
+    "summary": "Create alert rule (trader+)"
+   }
+  },
+  "/api/v1/alert-rules/{id}": {
+   "delete": {
+    "summary": "Delete alert rule (trader+)"
+   }
+  },
+  "/api/v1/alert-rules/evaluate": {
+   "post": {
+    "summary": "Evaluate alert rules and raise deduplicated alerts (trader+)"
+   }
+  },
+  "/api/v1/ledger/dividend": {
+   "post": {
+    "summary": "Post idempotent dividend income to the ledger (trader+)"
+   }
+  },
+  "/api/v1/reports/export": {
+   "get": {
+    "summary": "CSV export: orders, positions, trial-balance, snapshots, journal"
    }
   }
  }

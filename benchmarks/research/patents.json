@@ -1,0 +1,282 @@
+{
+ "fetched_at": "2026-12-30",
+ "method": "Google Patents public XHR query endpoint",
+ "queries": {
+  "automated trading risk management limit": {
+   "total": 136699,
+   "results": [
+    {
+     "publication_number": "US7890417B2",
+     "title": "Electronic block trading system and method of operation",
+     "priority_date": "2007-01-31",
+     "filing_date": "2008-01-31",
+     "assignee": "Bids Trading, L.P.",
+     "url": "https://patents.google.com/patent/US7890417B2/en"
+    },
+    {
+     "publication_number": "US8489496B2",
+     "title": "Financial data processing system",
+     "priority_date": "2003-10-14",
+     "filing_date": "2012-02-01",
+     "assignee": "Ften, Inc.",
+     "url": "https://patents.google.com/patent/US8489496B2/en"
+    },
+    {
+     "publication_number": "US8799161B2",
+     "title": "Automatically decisioning transaction requests",
+     "priority_date": "2010-05-20",
+     "filing_date": "2010-05-20",
+     "assignee": "Bank Of America Corporation",
+     "url": "https://patents.google.com/patent/US8799161B2/en"
+    },
+    {
+     "publication_number": "US8600867B2",
+     "title": "System and method for assigning responsibility for trade order execution",
+     "priority_date": "2006-04-12",
+     "filing_date": "2012-10-01",
+     "assignee": "Uat, Inc.",
+     "url": "https://patents.google.com/patent/US8600867B2/en"
+    },
+    {
+     "publication_number": "US8788396B2",
+     "title": "Intraday risk management data cloud computing system capable of controlling &hellip;",
+     "priority_date": "2003-10-14",
+     "filing_date": "2010-08-31",
+     "assignee": "Ften, Inc.",
+     "url": "https://patents.google.com/patent/US8788396B2/en"
+    },
+    {
+     "publication_number": "US8032444B2",
+     "title": "System and method for trading options",
+     "priority_date": "2000-08-24",
+     "filing_date": "2010-01-11",
+     "assignee": "Volbroker Limited",
+     "url": "https://patents.google.com/patent/US8032444B2/en"
+    },
+    {
+     "publication_number": "US20250356426A1",
+     "title": "Optimization processor for electronic data multiple transaction request &hellip;",
+     "priority_date": "2017-06-29",
+     "filing_date": "2025-07-28",
+     "assignee": "Chicago Mercantile Exchange Inc.",
+     "url": "https://patents.google.com/patent/US20250356426A1/en"
+    },
+    {
+     "publication_number": "US12586091B2",
+     "title": "Detection and mitigation of effects of high velocity value changes based upon &hellip;",
+     "priority_date": "2016-04-06",
+     "filing_date": "2024-10-31",
+     "assignee": "Chicago Mercantile Exchange Inc.",
+     "url": "https://patents.google.com/patent/US12586091B2/en"
+    }
+   ]
+  },
+  "portfolio optimization machine learning": {
+   "total": 47906,
+   "results": [
+    {
+     "publication_number": "US12039306B1",
+     "title": "Systems and methods for quantum algorithm based optimization",
+     "priority_date": "2020-05-11",
+     "filing_date": "2022-11-29",
+     "assignee": "Wells Fargo Bank, N.A.",
+     "url": "https://patents.google.com/patent/US12039306B1/en"
+    },
+    {
+     "publication_number": "US12743727B2",
+     "title": "Machine learning portfolio simulating and optimizing apparatuses, methods and &hellip;",
+     "priority_date": "2020-07-23",
+     "filing_date": "2021-07-22",
+     "assignee": "Fmr Llc",
+     "url": "https://patents.google.com/patent/US12743727B2/en"
+    },
+    {
+     "publication_number": "US20240212049A1",
+     "title": "Systems and methods for optimization and visualization using efficient &hellip;",
+     "priority_date": "2022-12-23",
+     "filing_date": "2023-08-25",
+     "assignee": "The Toronto-Dominion Bank",
+     "url": "https://patents.google.com/patent/US20240212049A1/en"
+    },
+    {
+     "publication_number": "US12536428B2",
+     "title": "Knowledge graphs in machine learning decision optimization",
+     "priority_date": "2021-02-24",
+     "filing_date": "2021-02-24",
+     "assignee": "International Business Machines Corporation",
+     "url": "https://patents.google.com/patent/US12536428B2/en"
+    },
+    {
+     "publication_number": "US11386496B2",
+     "title": "Generative network based probabilistic portfolio management",
+     "priority_date": "2019-07-26",
+     "filing_date": "2019-07-26",
+     "assignee": "International Business Machines Corporation",
+     "url": "https://patents.google.com/patent/US11386496B2/en"
+    },
+    {
+     "publication_number": "US20220237700A1",
+     "title": "Artificial intelligence investment platform",
+     "priority_date": "2021-01-25",
+     "filing_date": "2022-01-18",
+     "assignee": "Quantel AI, Inc.",
+     "url": "https://patents.google.com/patent/US20220237700A1/en"
+    },
+    {
+     "publication_number": "CN111565557B",
+     "title": "Hybrid seed selection and seed portfolio optimization from the field",
+     "priority_date": "2017-11-09",
+     "filing_date": "2018-11-08",
+     "assignee": "\u514b\u83b1\u7c73\u7279\u6709\u9650\u8d23\u4efb\u516c\u53f8",
+     "url": "https://patents.google.com/patent/CN111565557B/en"
+    },
+    {
+     "publication_number": "US11809964B1",
+     "title": "Hierarchical portfolio optimization using clustering and near-term quantum &hellip;",
+     "priority_date": "2019-10-31",
+     "filing_date": "2022-12-09",
+     "assignee": "International Business Machines Corporation",
+     "url": "https://patents.google.com/patent/US11809964B1/en"
+    }
+   ]
+  },
+  "ledger transaction idempotency double entry": {
+   "total": 591,
+   "results": [
+    {
+     "publication_number": "US11971862B1",
+     "title": "Processing transactions with idempotency in real-time ledgers",
+     "priority_date": "2022-09-20",
+     "filing_date": "2022-09-20",
+     "assignee": "Lithic, Inc.",
+     "url": "https://patents.google.com/patent/US11971862B1/en"
+    },
+    {
+     "publication_number": "US12817872B2",
+     "title": "Analysis of data streams consumed by high-throughput data ingestion and &hellip;",
+     "priority_date": "2017-10-05",
+     "filing_date": "2021-03-15",
+     "assignee": "Baton Systems, Inc.",
+     "url": "https://patents.google.com/patent/US12817872B2/en"
+    },
+    {
+     "publication_number": "US20230262118A1",
+     "title": "Reconciliation of data stored on permissioned database storage across &hellip;",
+     "priority_date": "2016-09-12",
+     "filing_date": "2023-02-08",
+     "assignee": "Baton Systems, Inc.",
+     "url": "https://patents.google.com/patent/US20230262118A1/en"
+    },
+    {
+     "publication_number": "US20250232054A1",
+     "title": "Partitioning data across shared permissioned database storage for multiparty &hellip;",
+     "priority_date": "2018-01-22",
+     "filing_date": "2024-12-30",
+     "assignee": "Baton Systems, Inc.",
+     "url": "https://patents.google.com/patent/US20250232054A1/en"
+    },
+    {
+     "publication_number": "KR102327574B1",
+     "title": "Blockchain-based transaction processing method and device",
+     "priority_date": "2018-05-29",
+     "filing_date": "2019-05-29",
+     "assignee": "\uc5b4\ub4dc\ubc34\uc2a4\ub4dc \ub274 \ud14c\ud06c\ub180\ub85c\uc9c0\uc2a4 \uc528\uc624., \uc5d8\ud2f0\ub514.",
+     "url": "https://patents.google.com/patent/KR102327574B1/en"
+    },
+    {
+     "publication_number": "EP3701470B1",
+     "title": "Blockchain-based transaction processing method and apparatus, and electronic &hellip;",
+     "priority_date": "2018-05-29",
+     "filing_date": "2019-05-29",
+     "assignee": "Advanced New Technologies Co., Ltd.",
+     "url": "https://patents.google.com/patent/EP3701470B1/en"
+    },
+    {
+     "publication_number": "US11544252B2",
+     "title": "High performance distributed system of record with extended transaction &hellip;",
+     "priority_date": "2019-12-17",
+     "filing_date": "2020-05-12",
+     "assignee": "Akamai Technologies, Inc.",
+     "url": "https://patents.google.com/patent/US11544252B2/en"
+    },
+    {
+     "publication_number": "US10885741B2",
+     "title": "Unified digital wallet",
+     "priority_date": "2015-09-25",
+     "filing_date": "2020-02-20",
+     "assignee": "Sg Gaming, Inc.",
+     "url": "https://patents.google.com/patent/US10885741B2/en"
+    }
+   ]
+  },
+  "fraud detection real time payments anomaly": {
+   "total": 56948,
+   "results": [
+    {
+     "publication_number": "US12711511B2",
+     "title": "Network security systems and methods for detecting fraud",
+     "priority_date": "2019-04-19",
+     "filing_date": "2024-07-31",
+     "assignee": "Mastercard International Incorporated",
+     "url": "https://patents.google.com/patent/US12711511B2/en"
+    },
+    {
+     "publication_number": "US11715106B2",
+     "title": "Systems and methods for real-time institution analysis based on message traffic",
+     "priority_date": "2020-04-01",
+     "filing_date": "2020-04-01",
+     "assignee": "Mastercard International Incorporated",
+     "url": "https://patents.google.com/patent/US11715106B2/en"
+    },
+    {
+     "publication_number": "US11410178B2",
+     "title": "Systems and methods for message tracking using real-time normalized scoring",
+     "priority_date": "2020-04-01",
+     "filing_date": "2020-04-01",
+     "assignee": "Mastercard International Incorporated",
+     "url": "https://patents.google.com/patent/US11410178B2/en"
+    },
+    {
+     "publication_number": "TR2025008840A2",
+     "title": "A SYSTEM AGAINST FRAUD FOR MEMBERSHIPS",
+     "priority_date": "2025-07-01",
+     "filing_date": "2025-07-01",
+     "assignee": "Tuerkiye Garanti Bankasi Anonim Sirketi",
+     "url": "https://patents.google.com/patent/TR2025008840A2/en"
+    },
+    {
+     "publication_number": "US12293368B2",
+     "title": "Systems and methods for authenticating online users and providing graphic &hellip;",
+     "priority_date": "2018-06-22",
+     "filing_date": "2021-12-31",
+     "assignee": "Mastercard International Incorporated",
+     "url": "https://patents.google.com/patent/US12293368B2/en"
+    },
+    {
+     "publication_number": "WO2025264335A1",
+     "title": "Artificial intelligence based systems and methods for early detection of &hellip;",
+     "priority_date": "2024-06-21",
+     "filing_date": "2025-05-14",
+     "assignee": "Mastercard International Incorporated",
+     "url": "https://patents.google.com/patent/WO2025264335A1/en"
+    },
+    {
+     "publication_number": "CN118194113A",
+     "title": "A bank fraud detection method based on temporal convolutional network and &hellip;",
+     "priority_date": "2024-03-07",
+     "filing_date": "2024-03-07",
+     "assignee": "\u6c5f\u82cf\u82cf\u5b81\u94f6\u884c\u80a1\u4efd\u6709\u9650\u516c\u53f8",
+     "url": "https://patents.google.com/patent/CN118194113A/en"
+    },
+    {
+     "publication_number": "MX2025003984A",
+     "title": "Artificial intelligence-based fraud and risk management methods and systems for &hellip;",
+     "priority_date": "2022-10-07",
+     "filing_date": "2023-10-06",
+     "assignee": "Mastercard International Inc",
+     "url": "https://patents.google.com/patent/MX2025003984A/en"
+    }
+   ]
+  }
+ }
+}

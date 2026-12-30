@@ -66,7 +66,7 @@ class TestRichUI(ApiTestCase):
 
     def test_all_views_present_and_wired(self):
         _, _, html = self._get("/")
-        for tab in ["dashboard", "ledger", "trading", "risk", "ai", "strategies", "governance",
+        for tab in ["dashboard", "ledger", "trading", "risk", "ai", "analytics", "strategies", "governance",
                     "simulator", "audit", "admin"]:
             self.assertIn(f'data-tab="{tab}"', html)
             self.assertRegex(html, rf'class="view[^"]*" data-tab="{tab}"')

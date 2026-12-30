@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.0.0 — 2026-12-30
+
+Competitive benchmark pass and benchmark-driven enhancements.
+
+### Added
+- `benchmarks/`: `README.md` (method + evidence limits), `COMPETITIVE_BENCHMARK.md` (OSS, closed products, standards, patents, fiction/theory/games → mechanisms), `feature-matrix.md` (14 README keyword scan vs this build), `backlog.json` (30 honest backlog items), `research/` (fetched GitHub metadata, 14 READMEs, 35 Wikipedia extracts, Google Patents results).
+- `sources/benchmark-synthesis.md` ingested into the knowledge base (872 blocks, 191 requirements).
+- Migration `006_benchmark` (orders rebuild with stop/stop_limit + TIF/expiry/trigger columns; `alert_rules`).
+- `financial_system/analytics.py` + endpoints: order book, bond analytics, Black-Scholes options + IV, risk analytics (correlation, portfolio VaR/CVaR, Kelly, ruin), stress tests + scenarios, FIRE projection, screener, alert rules CRUD + evaluation, dividend ledger posting, CSV export (`/api/v1/reports/export`).
+- Advanced orders: `stop`, `stop_limit`, `time_in_force` gtc/day/ioc/fok, `stop_price_minor`, DAY expiry, `POST /api/v1/orders/evaluate-triggers`; risk preview at stop price.
+- Dashboard: new **Analytics** tab (order book, bond, option, risk, stress, FIRE, screener, alert rules, dividend, CSV export); Trading ticket gains stop/stop-limit, TIF and trigger evaluation.
+- 19 new tests (120 financial-system tests; 179 total); OpenAPI updated; README/USER_GUIDE/RUNBOOK updated.
+
 ## 4.1.0 — 2026-12-29
 
 Proper executive dashboard.

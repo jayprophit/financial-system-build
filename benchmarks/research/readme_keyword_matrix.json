@@ -1,0 +1,945 @@
+{
+ "fetched_at": "2026-12-30",
+ "method": "case-insensitive keyword presence in fetched GitHub READMEs (mention counts; not proof of feature depth)",
+ "features": {
+  "backtesting": {
+   "repos": [
+    "Lean",
+    "ccxt",
+    "cvxportfolio",
+    "freqtrade",
+    "hummingbot",
+    "nautilus_trader",
+    "pyfolio"
+   ],
+   "count": 7
+  },
+  "walk_forward_optimisation": {
+   "repos": [
+    "PyPortfolioOpt",
+    "cvxportfolio",
+    "freqtrade"
+   ],
+   "count": 3
+  },
+  "paper_trading_dry_run": {
+   "repos": [
+    "ccxt",
+    "cvxportfolio",
+    "freqtrade",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 5
+  },
+  "live_trading": {
+   "repos": [
+    "Lean",
+    "nautilus_trader"
+   ],
+   "count": 2
+  },
+  "websocket_streaming": {
+   "repos": [
+    "ccxt",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 3
+  },
+  "order_types_advanced": {
+   "repos": [
+    "ccxt"
+   ],
+   "count": 1
+  },
+  "order_book_market_making": {
+   "repos": [
+    "ccxt",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 3
+  },
+  "risk_limits": {
+   "repos": [
+    "PyPortfolioOpt",
+    "QuantLib",
+    "hummingbot"
+   ],
+   "count": 3
+  },
+  "portfolio_optimisation": {
+   "repos": [
+    "PyPortfolioOpt",
+    "cvxportfolio"
+   ],
+   "count": 2
+  },
+  "var_cvar_risk_metrics": {
+   "repos": [
+    "PyPortfolioOpt",
+    "ccxt",
+    "ghostfolio"
+   ],
+   "count": 3
+  },
+  "accounting_ledger_double_entry": {
+   "repos": [
+    "beancount",
+    "ccxt",
+    "firefly-iii",
+    "hummingbot",
+    "tigerbeetle"
+   ],
+   "count": 5
+  },
+  "multi_currency": {
+   "repos": [
+    "Lean",
+    "ccxt",
+    "freqtrade",
+    "nautilus_trader"
+   ],
+   "count": 4
+  },
+  "portfolio_tracking": {
+   "repos": [
+    "PyPortfolioOpt",
+    "cvxportfolio",
+    "ghostfolio",
+    "pyfolio"
+   ],
+   "count": 4
+  },
+  "dividends": {
+   "repos": [
+    "ghostfolio"
+   ],
+   "count": 1
+  },
+  "tax_reporting": {
+   "repos": [],
+   "count": 0
+  },
+  "benchmark_comparison": {
+   "repos": [
+    "ccxt",
+    "nautilus_trader"
+   ],
+   "count": 2
+  },
+  "time_weighted_return": {
+   "repos": [],
+   "count": 0
+  },
+  "rules_and_automation": {
+   "repos": [
+    "ccxt",
+    "firefly-iii"
+   ],
+   "count": 2
+  },
+  "import_export_csv": {
+   "repos": [
+    "OpenBB",
+    "PyPortfolioOpt",
+    "beancount",
+    "ccxt",
+    "cvxportfolio",
+    "firefly-iii",
+    "freqtrade",
+    "ghostfolio",
+    "nautilus_trader"
+   ],
+   "count": 9
+  },
+  "alerts_notifications": {
+   "repos": [
+    "OpenBB",
+    "ccxt",
+    "firefly-iii",
+    "freqtrade",
+    "ghostfolio",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 7
+  },
+  "authentication_rbac": {
+   "repos": [
+    "Lean",
+    "ccxt",
+    "firefly-iii",
+    "ghostfolio"
+   ],
+   "count": 4
+  },
+  "api_keys_secrets": {
+   "repos": [
+    "ccxt",
+    "ghostfolio",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 4
+  },
+  "rate_limiting": {
+   "repos": [
+    "ccxt",
+    "ghostfolio",
+    "nautilus_trader"
+   ],
+   "count": 3
+  },
+  "audit_logging": {
+   "repos": [
+    "ccxt",
+    "nautilus_trader"
+   ],
+   "count": 2
+  },
+  "idempotency": {
+   "repos": [],
+   "count": 0
+  },
+  "batch_atomicity": {
+   "repos": [],
+   "count": 0
+  },
+  "charts_visualisation": {
+   "repos": [
+    "Lean",
+    "OpenBB",
+    "PyPortfolioOpt",
+    "QuantLib",
+    "ccxt",
+    "firefly-iii",
+    "freqtrade",
+    "ghostfolio",
+    "hummingbot",
+    "nautilus_trader",
+    "pyfolio"
+   ],
+   "count": 11
+  },
+  "docker_deployment": {
+   "repos": [
+    "Lean",
+    "ccxt",
+    "firefly-iii",
+    "freqtrade",
+    "ghostfolio",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 7
+  },
+  "observability_metrics": {
+   "repos": [
+    "OpenBB",
+    "nautilus_trader"
+   ],
+   "count": 2
+  },
+  "testing_ci": {
+   "repos": [
+    "PyPortfolioOpt",
+    "cvxportfolio",
+    "firefly-iii",
+    "freqtrade",
+    "nautilus_trader",
+    "pyfolio"
+   ],
+   "count": 6
+  },
+  "plugin_modular_architecture": {
+   "repos": [
+    "Lean",
+    "PyPortfolioOpt",
+    "cvxportfolio",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 5
+  },
+  "ai_ml_integration": {
+   "repos": [
+    "OpenBB",
+    "PyPortfolioOpt",
+    "ccxt",
+    "firefly-iii",
+    "freqtrade",
+    "ghostfolio",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 8
+  },
+  "broker_exchange_integration": {
+   "repos": [
+    "ccxt",
+    "freqtrade",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 4
+  },
+  "paper_accounts_multi_user": {
+   "repos": [
+    "ccxt",
+    "ghostfolio"
+   ],
+   "count": 2
+  },
+  "goals_fire_projection": {
+   "repos": [
+    "PyPortfolioOpt",
+    "ccxt",
+    "firefly-iii",
+    "ghostfolio"
+   ],
+   "count": 4
+  },
+  "crypto_defi_staking": {
+   "repos": [
+    "beancount",
+    "ccxt",
+    "cvxportfolio",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 5
+  },
+  "fixed_income_bonds": {
+   "repos": [
+    "ccxt",
+    "ghostfolio"
+   ],
+   "count": 2
+  },
+  "options_derivatives": {
+   "repos": [
+    "PyPortfolioOpt",
+    "ccxt",
+    "cvxportfolio",
+    "firefly-iii",
+    "freqtrade",
+    "ghostfolio",
+    "hummingbot",
+    "nautilus_trader"
+   ],
+   "count": 8
+  }
+ },
+ "counts": {
+  "backtesting": {
+   "hummingbot": 1,
+   "firefly-iii": 0,
+   "freqtrade": 15,
+   "pyfolio": 1,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 4,
+   "cvxportfolio": 3,
+   "ghostfolio": 0,
+   "nautilus_trader": 10,
+   "ccxt": 1,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "walk_forward_optimisation": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 18,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 17,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 11,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "paper_trading_dry_run": {
+   "hummingbot": 2,
+   "firefly-iii": 0,
+   "freqtrade": 3,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 5,
+   "ghostfolio": 0,
+   "nautilus_trader": 2,
+   "ccxt": 2,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "live_trading": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 4,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 4,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "websocket_streaming": {
+   "hummingbot": 1,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 2,
+   "ccxt": 8,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "order_types_advanced": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 2,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "order_book_market_making": {
+   "hummingbot": 7,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 1,
+   "ccxt": 9,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "risk_limits": {
+   "hummingbot": 1,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 1,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 1,
+   "OpenBB": 0
+  },
+  "portfolio_optimisation": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 25,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 6,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "var_cvar_risk_metrics": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 13,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 5,
+   "nautilus_trader": 0,
+   "ccxt": 5,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "accounting_ledger_double_entry": {
+   "hummingbot": 1,
+   "firefly-iii": 4,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 6,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 1,
+   "tigerbeetle": 5,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "multi_currency": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 1,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 1,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 1,
+   "ccxt": 1,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "portfolio_tracking": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 1,
+   "PyPortfolioOpt": 112,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 65,
+   "ghostfolio": 15,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "dividends": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 2,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "tax_reporting": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "benchmark_comparison": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 2,
+   "ccxt": 2,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "time_weighted_return": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "rules_and_automation": {
+   "hummingbot": 0,
+   "firefly-iii": 4,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 1,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "import_export_csv": {
+   "hummingbot": 0,
+   "firefly-iii": 6,
+   "freqtrade": 1,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 12,
+   "beancount": 1,
+   "Lean": 0,
+   "cvxportfolio": 1,
+   "ghostfolio": 8,
+   "nautilus_trader": 10,
+   "ccxt": 27,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 2
+  },
+  "alerts_notifications": {
+   "hummingbot": 1,
+   "firefly-iii": 2,
+   "freqtrade": 6,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 1,
+   "nautilus_trader": 1,
+   "ccxt": 10,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 1
+  },
+  "authentication_rbac": {
+   "hummingbot": 0,
+   "firefly-iii": 1,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 1,
+   "cvxportfolio": 0,
+   "ghostfolio": 14,
+   "nautilus_trader": 0,
+   "ccxt": 7,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "api_keys_secrets": {
+   "hummingbot": 8,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 20,
+   "nautilus_trader": 1,
+   "ccxt": 38,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "rate_limiting": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 1,
+   "nautilus_trader": 1,
+   "ccxt": 10,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "audit_logging": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 9,
+   "ccxt": 1,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "idempotency": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "batch_atomicity": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 0,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "charts_visualisation": {
+   "hummingbot": 1,
+   "firefly-iii": 2,
+   "freqtrade": 1,
+   "pyfolio": 1,
+   "PyPortfolioOpt": 2,
+   "beancount": 0,
+   "Lean": 1,
+   "cvxportfolio": 0,
+   "ghostfolio": 4,
+   "nautilus_trader": 8,
+   "ccxt": 4,
+   "tigerbeetle": 0,
+   "QuantLib": 1,
+   "OpenBB": 5
+  },
+  "docker_deployment": {
+   "hummingbot": 13,
+   "firefly-iii": 6,
+   "freqtrade": 5,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 7,
+   "cvxportfolio": 0,
+   "ghostfolio": 57,
+   "nautilus_trader": 8,
+   "ccxt": 9,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "observability_metrics": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 1,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 1
+  },
+  "testing_ci": {
+   "hummingbot": 0,
+   "firefly-iii": 2,
+   "freqtrade": 3,
+   "pyfolio": 2,
+   "PyPortfolioOpt": 4,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 3,
+   "ghostfolio": 0,
+   "nautilus_trader": 15,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "plugin_modular_architecture": {
+   "hummingbot": 2,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 2,
+   "beancount": 0,
+   "Lean": 6,
+   "cvxportfolio": 2,
+   "ghostfolio": 0,
+   "nautilus_trader": 12,
+   "ccxt": 0,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "ai_ml_integration": {
+   "hummingbot": 8,
+   "firefly-iii": 5,
+   "freqtrade": 4,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 2,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 5,
+   "nautilus_trader": 5,
+   "ccxt": 12,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 10
+  },
+  "broker_exchange_integration": {
+   "hummingbot": 81,
+   "firefly-iii": 0,
+   "freqtrade": 25,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 0,
+   "nautilus_trader": 30,
+   "ccxt": 590,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "paper_accounts_multi_user": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 1,
+   "nautilus_trader": 0,
+   "ccxt": 1,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "goals_fire_projection": {
+   "hummingbot": 0,
+   "firefly-iii": 1,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 1,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 1,
+   "nautilus_trader": 0,
+   "ccxt": 1,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "crypto_defi_staking": {
+   "hummingbot": 4,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 1,
+   "Lean": 0,
+   "cvxportfolio": 1,
+   "ghostfolio": 0,
+   "nautilus_trader": 3,
+   "ccxt": 4,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "fixed_income_bonds": {
+   "hummingbot": 0,
+   "firefly-iii": 0,
+   "freqtrade": 0,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 0,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 0,
+   "ghostfolio": 1,
+   "nautilus_trader": 0,
+   "ccxt": 2,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  },
+  "options_derivatives": {
+   "hummingbot": 3,
+   "firefly-iii": 4,
+   "freqtrade": 3,
+   "pyfolio": 0,
+   "PyPortfolioOpt": 2,
+   "beancount": 0,
+   "Lean": 0,
+   "cvxportfolio": 3,
+   "ghostfolio": 40,
+   "nautilus_trader": 9,
+   "ccxt": 32,
+   "tigerbeetle": 0,
+   "QuantLib": 0,
+   "OpenBB": 0
+  }
+ }
+}

@@ -57,18 +57,32 @@ class TradingService:
             raise ApiError(422, "invalid_qty", "qty must be a positive finite number")
         if side not in ("buy", "sell"):
             raise ApiError(422, "invalid_side", "side must be buy or sell")
-        if order_type not in ("market", "limit"):
-            raise ApiError(422, "invalid_order_type", "order_type must be market or limit")
+        if order_type not in ("market", "limit", "stop", "stop_limit"):
+            raise ApiError(422, "invalid_order_type", "order_type must be market, limit, stop or stop_limit")
         if mode not in ("research", "paper", "live"):
             raise ApiError(422, "invalid_mode", "mode must be research, paper or live")
         if proposed_by not in ("human", "ai"):
             raise ApiError(422, "invalid_proposed_by", "proposed_by must be human or ai")
         limit_price = payload.get("limit_price_minor")
-        if order_type == "limit":
+        if order_type in ("limit", "stop_limit"):
             if isinstance(limit_price, bool) or not isinstance(limit_price, int) or limit_price <= 0:
-                raise ApiError(422, "invalid_limit_price", "limit_price_minor must be a positive integer for limit orders")
+                raise ApiError(422, "invalid_limit_price", "limit_price_minor must be a positive integer for limit and stop_limit orders")
         else:
             limit_price = None
+        stop_price = payload.get("stop_price_minor")
+        if order_type in ("stop", "stop_limit"):
+            if isinstance(stop_price, bool) or not isinstance(stop_price, int) or stop_price <= 0:
+                raise ApiError(422, "invalid_stop_price", "stop_price_minor must be a positive integer for stop and stop_limit orders")
+        else:
+            stop_price = None
+        tif = str(payload.get("time_in_force") or "gtc").strip().lower()
+        if tif not in ("gtc", "day", "ioc", "fok"):
+            raise ApiError(422, "invalid_time_in_force", "time_in_force must be gtc, day, ioc or fok")
+        if tif in ("ioc", "fok") and order_type in ("stop", "stop_limit"):
+            raise ApiError(422, "invalid_time_in_force", "ioc/fok are only valid for limit orders")
+        expires_at = None
+        if tif == "day":
+            expires_at = iso_now()[:10] + "T23:59:59Z"
 
         inst = self.conn.execute("SELECT * FROM instruments WHERE symbol = ?", (symbol,)).fetchone()
         if not inst:
@@ -81,15 +95,17 @@ class TradingService:
         now = iso_now()
         with _LOCK:
             cur = self.conn.execute(
-                "INSERT INTO orders(client_order_id, user_id, symbol, side, qty, order_type, limit_price_minor, mode, "
-                "proposed_by, approval_ref, status, reason, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,'proposed','',?)",
-                (client_order_id, session["id"], symbol, side, qty, order_type, limit_price, mode,
-                 proposed_by, approval_ref, now),
+                "INSERT INTO orders(client_order_id, user_id, symbol, side, qty, order_type, limit_price_minor, stop_price_minor, "
+                "time_in_force, expires_at, mode, proposed_by, approval_ref, status, reason, created_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'proposed','',?)",
+                (client_order_id, session["id"], symbol, side, qty, order_type, limit_price, stop_price,
+                 tif, expires_at, mode, proposed_by, approval_ref, now),
             )
             order_id = int(cur.lastrowid)
 
+            risk_price = stop_price if (order_type in ("stop", "stop_limit") and stop_price) else price
             risk_ok, risk_reasons, metrics = self.risk.evaluate_order(
-                {"symbol": symbol, "side": side, "qty": qty}, price, actor=session.get("email", ""))
+                {"symbol": symbol, "side": side, "qty": qty}, risk_price, actor=session.get("email", ""))
             audit(self.conn, session["email"], "risk.evaluation",
                   {"order_id": order_id, "approved": risk_ok, "reasons": risk_reasons, "metrics": metrics})
             if not risk_ok:
@@ -130,15 +146,27 @@ class TradingService:
 
             # paper mode: accept
             self.conn.execute("UPDATE orders SET status='accepted', reason='' WHERE id=?", (order_id,))
-            audit(self.conn, session["email"], "order.accepted", {"order_id": order_id, "mode": mode})
+            audit(self.conn, session["email"], "order.accepted", {"order_id": order_id, "mode": mode, "order_type": order_type, "tif": tif})
 
             fill_price = None
             if order_type == "market":
                 fill_price = price + (int(round(price * SLIPPAGE_BPS / 10000)) if side == "buy" else -int(round(price * SLIPPAGE_BPS / 10000)))
-            else:
+            elif order_type == "limit":
                 marketable = (side == "buy" and limit_price >= price) or (side == "sell" and limit_price <= price)
                 if marketable:
                     fill_price = limit_price
+                elif tif in ("ioc", "fok"):
+                    self.conn.execute("UPDATE orders SET status='cancelled', reason=? WHERE id=?",
+                                      (f"{tif}_not_filled: limit {limit_price} not marketable at {price}", order_id))
+                    audit(self.conn, session["email"], "order.cancelled", {"order_id": order_id, "reason": tif})
+                    return self.get_order(order_id)
+                else:
+                    self.conn.execute("UPDATE orders SET reason=? WHERE id=?",
+                                      (f"resting limit {limit_price} (tif {tif})", order_id))
+            else:  # stop / stop_limit: rests until the trigger price is reached
+                label = "stop" if order_type == "stop" else f"stop_limit {stop_price}/{limit_price}"
+                self.conn.execute("UPDATE orders SET reason=? WHERE id=?", (f"awaiting trigger: {label}"[:240], order_id))
+                return self.get_order(order_id)
             if fill_price is not None:
                 self._fill(order_id, fill_price)
             return self.get_order(order_id)
@@ -282,3 +310,67 @@ class TradingService:
             audit(self.conn, session["email"], "position.protection_triggered",
                   {"symbol": symbol, "trigger": kind, "price_minor": price, "order_id": order["id"]})
         return {"evaluated": len(rows), "triggered": triggered, "price_source": "simulated"}
+
+
+    # -------------------------------------------------------- trigger orders
+    def evaluate_triggers(self, session: dict) -> dict:
+        """Evaluate resting stop / stop_limit orders and expired day orders
+        against the simulated price. Resting limit orders that became marketable
+        on a triggered stop_limit are filled at their limit price."""
+        if not session or session.get("role") not in ("trader", "admin"):
+            raise ApiError(403, "forbidden", "traders or administrators may evaluate trigger orders")
+        now = iso_now()
+        results = []
+        triggered = 0
+        expired = 0
+        rows = [dict(r) for r in self.conn.execute("SELECT * FROM orders WHERE status='accepted' ORDER BY id")]
+        for o in rows:
+            # expiry of DAY orders
+            if o.get("expires_at") and now > o["expires_at"]:
+                self.conn.execute("UPDATE orders SET status='cancelled', reason='expired' WHERE id=?", (o["id"],))
+                audit(self.conn, session["email"], "order.expired", {"order_id": o["id"]})
+                results.append({"order_id": o["id"], "symbol": o["symbol"], "action": "expired"})
+                expired += 1
+                continue
+            if o["order_type"] not in ("stop", "stop_limit"):
+                continue
+            try:
+                price = self.market.get_ticker(o["symbol"])["price_minor"]
+            except ApiError:
+                continue
+            already = bool(o.get("triggered_at"))
+            if not already:
+                stop = o["stop_price_minor"]
+                hit = (o["side"] == "buy" and price >= stop) or (o["side"] == "sell" and price <= stop)
+                if not hit:
+                    continue
+                self.conn.execute("UPDATE orders SET triggered_at=? WHERE id=?", (now, o["id"]))
+                triggered += 1
+                audit(self.conn, session["email"], "order.triggered",
+                      {"order_id": o["id"], "symbol": o["symbol"], "order_type": o["order_type"],
+                       "stop_price_minor": stop, "price_minor": price, "simulated": True})
+            fill_price = None
+            if o["order_type"] == "stop":
+                if already:
+                    continue
+                fill_price = price + (int(round(price * SLIPPAGE_BPS / 10000)) if o["side"] == "buy" else -int(round(price * SLIPPAGE_BPS / 10000)))
+            else:
+                lim = o["limit_price_minor"]
+                marketable = (o["side"] == "buy" and lim >= price) or (o["side"] == "sell" and lim <= price)
+                if marketable:
+                    fill_price = lim
+            if fill_price is not None:
+                try:
+                    self._fill(o["id"], fill_price)
+                    action = "filled"
+                except ApiError as exc:
+                    self.conn.execute("UPDATE orders SET status='rejected', reason=? WHERE id=?",
+                                      (f"trigger_failed:{exc.code}"[:240], o["id"]))
+                    action = "rejected"
+            else:
+                self.conn.execute("UPDATE orders SET reason=? WHERE id=?",
+                                  (f"triggered at {price}; limit {o['limit_price_minor']} resting"[:240], o["id"]))
+                action = "triggered_limit_resting"
+            results.append({"order_id": o["id"], "symbol": o["symbol"], "action": action, "price_minor": price})
+        return {"evaluated": len(rows), "triggered": triggered, "expired": expired,
+                "results": results, "price_source": "simulated"}

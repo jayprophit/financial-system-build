@@ -18,9 +18,11 @@ from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlsplit
 
 from . import __version__
+from . import analytics as an
 from .ai import models as ai_models
 from .ai.service import AIIntelligenceService
-from .alerts import acknowledge_alert, list_alerts
+from .alerts import (acknowledge_alert, create_rule, delete_rule, evaluate_rules, list_alerts,
+                     list_rules)
 from .auth import (authenticate, create_user, list_users, login, logout, mfa_activate,
                    mfa_disable, mfa_enroll, mfa_status, require, set_user_disabled, set_user_role)
 from .db import connect, init_db
@@ -33,7 +35,7 @@ from .policy import PolicyEngine
 from .portfolio import PortfolioService
 from .risk import RiskEngine
 from .service import SystemService
-from .store_audit import ApiError, audit, verify_audit_chain
+from .store_audit import ApiError, audit, iso_now, verify_audit_chain
 from .trading import TradingService
 from .yieldcalc import compound_projection, dca_backtest
 
@@ -159,6 +161,13 @@ class App:
             data = self._route(conn, method, path, Ctx(conn, session, {}, body, query, headers, remote))
             if data is None:
                 raise ApiError(404, "not_found", f"no route for {method} {path}")
+            if isinstance(data, dict) and data.get("__raw__"):
+                self._count("responses_2xx")
+                hdrs = {"Content-Type": data.get("content_type", "application/octet-stream"),
+                        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
+                if data.get("filename"):
+                    hdrs["Content-Disposition"] = 'attachment; filename="%s"' % data["filename"]
+                return 200, hdrs, data["body"] if isinstance(data["body"], (bytes, bytearray)) else str(data["body"]).encode("utf-8")
             if isinstance(data, dict) and data.get("_order_event"):
                 self._count(data.pop("_order_event"))
             self._count("responses_2xx")
@@ -235,6 +244,55 @@ class App:
                         "X-Content-Type-Options": "nosniff"}, body
 
     # ---------------------------------------------------------------- routes
+    def _qfloat(self, query: dict, name: str):
+        if name not in query or query[name] == "":
+            return None
+        try:
+            return float(query[name])
+        except (TypeError, ValueError):
+            raise ApiError(422, "invalid_" + name, f"{name} must be a number")
+
+    def _csv_export(self, conn, dataset: str) -> Tuple[int, Dict[str, str], bytes]:
+        import csv as _csv
+        import io as _io
+        dataset = str(dataset or "orders").strip().lower()
+        buf = _io.StringIO()
+        w = _csv.writer(buf)
+        if dataset == "orders":
+            w.writerow(["id", "client_order_id", "symbol", "side", "qty", "order_type", "limit_price_minor",
+                        "stop_price_minor", "time_in_force", "mode", "proposed_by", "status", "reason",
+                        "filled_price_minor", "filled_qty", "fee_minor", "created_at", "filled_at"])
+            for o in conn.execute("SELECT * FROM orders ORDER BY id"):
+                w.writerow([o["id"], o["client_order_id"], o["symbol"], o["side"], o["qty"], o["order_type"],
+                            o["limit_price_minor"], o["stop_price_minor"], o["time_in_force"], o["mode"], o["proposed_by"],
+                            o["status"], o["reason"], o["filled_price_minor"], o["filled_qty"], o["fee_minor"],
+                            o["created_at"], o["filled_at"]])
+        elif dataset == "positions":
+            w.writerow(["symbol", "qty", "avg_cost_minor", "price_minor", "value_minor", "cost_basis_minor",
+                        "unrealised_pnl_minor", "stop_loss_minor", "take_profit_minor"])
+            for p in PortfolioService(conn).snapshot()["positions"]:
+                w.writerow([p["symbol"], p["qty"], p["avg_cost_minor"], p["price_minor"], p["value_minor"],
+                            p["cost_basis_minor"], p["unrealised_pnl_minor"], p.get("stop_loss_minor"), p.get("take_profit_minor")])
+        elif dataset == "trial-balance":
+            w.writerow(["currency", "debits_minor", "credits_minor", "balanced"])
+            for c in LedgerService(conn).trial_balance()["currencies"]:
+                w.writerow([c["currency"], c["debits"], c["credits"], c["balanced"]])
+        elif dataset == "snapshots":
+            w.writerow(["id", "ts", "equity_minor", "cash_minor", "positions_value_minor", "source", "created_by"])
+            for s_ in PortfolioService(conn).list_snapshots(1000):
+                w.writerow([s_["id"], s_["ts"], s_["equity_minor"], s_["cash_minor"], s_["positions_value_minor"], s_["source"], s_["created_by"]])
+        elif dataset == "journal":
+            w.writerow(["entry_id", "ref", "description", "entry_status", "created_at", "account_code", "account_name",
+                        "direction", "amount_minor", "currency"])
+            for e in LedgerService(conn).list_entries(500):
+                for p_ in e["postings"]:
+                    w.writerow([e["id"], e["ref"], e["description"], e["status"], e["created_at"], p_["account_code"],
+                                p_["account_name"], p_["direction"], p_["amount_minor"], p_["currency"]])
+        else:
+            raise ApiError(422, "invalid_dataset", "dataset must be orders, positions, trial-balance, snapshots or journal")
+        return {"__raw__": True, "content_type": "text/csv; charset=utf-8",
+                "filename": f"financial-system-{dataset}.csv", "body": buf.getvalue()}
+
     def _route(self, conn, method: str, path: str, ctx: Ctx):
         ledger = LedgerService(conn)
         trading = TradingService(conn)
@@ -244,6 +302,80 @@ class App:
         market = SimulatedMarketData(conn)
         s = ctx.session
         b = ctx.body
+
+        # ---- market microstructure + analytics (benchmark-driven)
+        m = re.fullmatch(r"/api/v1/market/orderbook/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            depth = int(ctx.query.get("depth", "10")) if str(ctx.query.get("depth", "10")).isdigit() else 10
+            return an.order_book(conn, m.group(1), depth)
+        if path == "/api/v1/analytics/bond" and method == "POST":
+            require(s, "viewer")
+            return an.bond_analytics(b.get("face"), b.get("coupon_rate_pct"), b.get("years"), b.get("yield_pct", 0.0),
+                                     freq=b.get("frequency", 2), accrued_days=b.get("accrued_days", 0), price=b.get("price"))
+        if path == "/api/v1/analytics/option" and method == "POST":
+            require(s, "viewer")
+            return an.option_analytics(b.get("spot"), b.get("strike"), b.get("t_years"), b.get("rate_pct", 0.0),
+                                       b.get("vol_pct"), option_type=b.get("option_type", "call"), market_price=b.get("market_price"))
+        if path == "/api/v1/analytics/risk" and method == "GET":
+            require(s, "viewer")
+            days = int(ctx.query.get("days", "120")) if str(ctx.query.get("days", "120")).isdigit() else 120
+            cm = an.correlation_matrix(conn, days=max(10, min(days, 365)))
+            return {"correlation": cm, "portfolio": an.portfolio_risk(conn, days=max(10, min(days, 365))),
+                    "kelly": an.kelly_and_risk_of_ruin(conn), "price_source": "simulated"}
+        if path == "/api/v1/analytics/stress" and method == "POST":
+            require(s, "viewer")
+            return an.stress_test(conn, shocks=b.get("shocks"), scenario=b.get("scenario"))
+        if path == "/api/v1/analytics/scenarios" and method == "GET":
+            require(s, "viewer")
+            return {"scenarios": an.DEFAULT_SCENARIOS}
+        if path == "/api/v1/analytics/fire" and method == "POST":
+            require(s, "viewer")
+            return an.fire_projection(b.get("current_minor", 0), b.get("monthly_contribution_minor", 0),
+                                      b.get("annual_return_pct", 5.0), b.get("annual_spend_minor"),
+                                      b.get("withdrawal_rate_pct", 4.0), b.get("inflation_pct", 2.5))
+        if path == "/api/v1/analytics/screener" and method == "GET":
+            require(s, "viewer")
+            limit = int(ctx.query.get("limit", "20")) if str(ctx.query.get("limit", "20")).isdigit() else 20
+            return an.screener(conn, min_momentum_30d=self._qfloat(ctx.query, "min_momentum_30d"),
+                               max_vol_pct=self._qfloat(ctx.query, "max_vol_pct"),
+                               rsi_min=self._qfloat(ctx.query, "rsi_min"), rsi_max=self._qfloat(ctx.query, "rsi_max"),
+                               limit=limit)
+        if path == "/api/v1/reports/export" and method == "GET":
+            require(s, "viewer")
+            return self._csv_export(conn, ctx.query.get("dataset", "orders"))
+
+        # ---- alert rules (Bloomberg/OpenBB-style user alerts)
+        if path == "/api/v1/alert-rules" and method == "GET":
+            require(s, "viewer")
+            return {"rules": list_rules(conn)}
+        if path == "/api/v1/alert-rules" and method == "POST":
+            require(s, "trader")
+            return create_rule(conn, s, b.get("name"), b.get("kind"), b.get("symbol"), b.get("threshold"))
+        m = re.fullmatch(r"/api/v1/alert-rules/(\d+)", path)
+        if m and method == "DELETE":
+            require(s, "trader")
+            return delete_rule(conn, s, int(m.group(1)))
+        if path == "/api/v1/alert-rules/evaluate" and method == "POST":
+            require(s, "trader")
+            return evaluate_rules(conn, s)
+
+        # ---- dividends (ledger income posting)
+        if path == "/api/v1/ledger/dividend" and method == "POST":
+            require(s, "trader")
+            symbol = str(b.get("symbol") or "").strip().upper()
+            if not conn.execute("SELECT 1 FROM instruments WHERE symbol = ?", (symbol,)).fetchone():
+                raise ApiError(404, "instrument_not_found", f"instrument '{symbol}' is not registered")
+            amount = b.get("amount_minor")
+            if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
+                raise ApiError(422, "invalid_amount", "amount_minor must be a positive integer")
+            ref = str(b.get("ref") or ("dividend-%s-%s" % (symbol, iso_now()[:10])))[:80]
+            entry = LedgerService(conn).post_entry(
+                ref, f"Dividend income: {symbol}", [
+                    {"account_code": "1000", "direction": "debit", "amount_minor": amount},
+                    {"account_code": "4000", "direction": "credit", "amount_minor": amount}], s["email"])
+            audit(conn, s["email"], "dividend.posted", {"symbol": symbol, "amount_minor": amount, "entry_id": entry["id"], "ref": ref})
+            return entry
 
         # ---- MFA (self-service)
         if path == "/api/v1/auth/mfa" and method == "GET":
@@ -494,6 +626,9 @@ class App:
             order["_order_event"] = {"filled": "orders_filled", "risk_rejected": "orders_rejected",
                                      "policy_rejected": "orders_rejected", "rejected": "orders_rejected"}.get(order.get("status"), "orders_placed")
             return order
+        if path == "/api/v1/orders/evaluate-triggers" and method == "POST":
+            require(s, "trader")
+            return trading.evaluate_triggers(s)
         m = re.fullmatch(r"/api/v1/orders/(\d+)", path)
         if m and method == "GET":
             require(s, "viewer")
@@ -617,6 +752,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_PUT(self):
         self._serve("PUT")
+
+    def do_DELETE(self):
+        self._serve("DELETE")
 
 
 class Server(ThreadingHTTPServer):

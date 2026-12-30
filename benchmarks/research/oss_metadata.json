@@ -1,0 +1,146 @@
+{
+ "fetched_at": "2026-12-30T00:00:00Z",
+ "method": "GitHub GraphQL API repository query (authenticated app sign-in)",
+ "repos": {
+  "r1": {
+   "name": "OpenBB",
+   "full_name": "openbq-org/OpenBB",
+   "description": "Open Data Platform for analysts, quants and AI agents.",
+   "stars": 77184,
+   "language": "Python",
+   "license": "NOASSERTION",
+   "url": "https://github.com/openbq-org/OpenBB",
+   "pushed": "2026-11-29"
+  },
+  "r2": {
+   "name": "freqtrade",
+   "full_name": "freqtrade/freqtrade",
+   "description": "Free, open source crypto trading bot",
+   "stars": 58543,
+   "language": "Python",
+   "license": "GPL-3.0",
+   "url": "https://github.com/freqtrade/freqtrade",
+   "pushed": "2026-12-29"
+  },
+  "r3": {
+   "name": "hummingbot",
+   "full_name": "hummingbot/hummingbot",
+   "description": "Open source software that helps you create and deploy high-frequency crypto trading bots",
+   "stars": 21928,
+   "language": "Python",
+   "license": "Apache-2.0",
+   "url": "https://github.com/hummingbot/hummingbot",
+   "pushed": "2026-12-24"
+  },
+  "r4": {
+   "name": "ghostfolio",
+   "full_name": "ghostfolio/ghostfolio",
+   "description": "Open Source Wealth Management Software. Angular + NestJS + Prisma + Nx + TypeScript",
+   "stars": 9925,
+   "language": "TypeScript",
+   "license": "AGPL-3.0",
+   "url": "https://github.com/ghostfolio/ghostfolio",
+   "pushed": "2026-12-29"
+  },
+  "r5": {
+   "name": "firefly-iii",
+   "full_name": "firefly-iii/firefly-iii",
+   "description": "Firefly III: a personal finances manager",
+   "stars": 25613,
+   "language": "PHP",
+   "license": "AGPL-3.0",
+   "url": "https://github.com/firefly-iii/firefly-iii",
+   "pushed": "2026-12-29"
+  },
+  "r6": {
+   "name": "beancount",
+   "full_name": "beancount/beancount",
+   "description": "Beancount: Double-Entry Accounting from Text Files.",
+   "stars": 6406,
+   "language": "Python",
+   "license": "GPL-2.0",
+   "url": "https://github.com/beancount/beancount",
+   "pushed": "2026-12-25"
+  },
+  "r7": {
+   "name": "tigerbeetle",
+   "full_name": "tigerbeetle/tigerbeetle",
+   "description": "The financial transactions database designed for mission critical safety and performance.",
+   "stars": 17685,
+   "language": "Zig",
+   "license": "Apache-2.0",
+   "url": "https://github.com/tigerbeetle/tigerbeetle",
+   "pushed": "2026-12-21"
+  },
+  "r8": {
+   "name": "Lean",
+   "full_name": "QuantConnect/Lean",
+   "description": "Lean Algorithmic Trading Engine by QuantConnect (Python, C#)",
+   "stars": 23225,
+   "language": "C#",
+   "license": "Apache-2.0",
+   "url": "https://github.com/QuantConnect/Lean",
+   "pushed": "2026-12-29"
+  },
+  "r9": {
+   "name": "nautilus_trader",
+   "full_name": "nautechsystems/nautilus_trader",
+   "description": "Production-grade Rust-native trading engine with deterministic event-driven architecture",
+   "stars": 32974,
+   "language": "Rust",
+   "license": "LGPL-3.0",
+   "url": "https://github.com/nautechsystems/nautilus_trader",
+   "pushed": "2026-12-30"
+  },
+  "r10": {
+   "name": "ccxt",
+   "full_name": "ccxt/ccxt",
+   "description": "A unified trading API with more than 100 crypto exchanges and prediction markets in JavaScript / TypeScript / Python / C# / PHP / Go / Java / Rust",
+   "stars": 45415,
+   "language": "Python",
+   "license": "MIT",
+   "url": "https://github.com/ccxt/ccxt",
+   "pushed": "2026-12-29"
+  },
+  "r11": {
+   "name": "QuantLib",
+   "full_name": "lballabio/QuantLib",
+   "description": "The QuantLib C++ library",
+   "stars": 7988,
+   "language": "C++",
+   "license": "NOASSERTION",
+   "url": "https://github.com/lballabio/QuantLib",
+   "pushed": "2026-12-29"
+  },
+  "r12": {
+   "name": "PyPortfolioOpt",
+   "full_name": "PyPortfolio/PyPortfolioOpt",
+   "description": "Financial portfolio optimization in python, including classical efficient frontier, Black-Litterman, Hierarchical Risk Parity",
+   "stars": 6289,
+   "language": "Jupyter Notebook",
+   "license": "MIT",
+   "url": "https://github.com/PyPortfolio/PyPortfolioOpt",
+   "pushed": "2026-07-07"
+  },
+  "r13": {
+   "name": "cvxportfolio",
+   "full_name": "cvxgrp/cvxportfolio",
+   "description": "Portfolio optimization and back-testing.",
+   "stars": 1355,
+   "language": "Python",
+   "license": "GPL-3.0",
+   "url": "https://github.com/cvxgrp/cvxportfolio",
+   "pushed": "2026-04-27"
+  },
+  "r14": {
+   "name": "pyfolio",
+   "full_name": "quantopian/pyfolio",
+   "description": "Portfolio and risk analytics in Python",
+   "stars": 6462,
+   "language": "Jupyter Notebook",
+   "license": "Apache-2.0",
+   "url": "https://github.com/quantopian/pyfolio",
+   "pushed": "2023-12-23"
+  }
+ }
+}

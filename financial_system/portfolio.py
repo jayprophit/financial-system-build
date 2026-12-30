@@ -36,6 +36,7 @@ class PortfolioService:
                 "qty": p["qty"], "avg_cost_minor": round(p["avg_cost_minor"], 2),
                 "price_minor": price, "value_minor": value, "cost_basis_minor": cost,
                 "unrealised_pnl_minor": value - cost,
+                "stop_loss_minor": p["stop_loss_minor"], "take_profit_minor": p["take_profit_minor"],
                 "simulated_price": True, "updated_at": p["updated_at"],
             })
         equity = cash + pos_value

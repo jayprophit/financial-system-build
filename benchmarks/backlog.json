@@ -1,0 +1,246 @@
+{
+ "generated_at": "2026-12-30",
+ "note": "Honest backlog: items NOT implemented in v5.0.0; retained as registered gaps in the knowledge base via sources/benchmark-synthesis.md",
+ "items": [
+  {
+   "id": "B01",
+   "area": "Orders",
+   "capability": "Trailing stop orders",
+   "inspiration": "IBKR/Alpaca, freqtrade trailing stop",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B02",
+   "area": "Orders",
+   "capability": "Modify/replace open order (cancel-replace)",
+   "inspiration": "FIX, brokers",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B03",
+   "area": "Backtesting",
+   "capability": "Walk-forward optimisation / hyperopt",
+   "inspiration": "freqtrade, cvxportfolio",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B04",
+   "area": "Optimisation",
+   "capability": "Mean-variance / Black-Litterman / HRP allocation",
+   "inspiration": "PyPortfolioOpt, cvxportfolio",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B05",
+   "area": "Ledger",
+   "capability": "Two-phase pending transfers with timeout/commit/void",
+   "inspiration": "tigerbeetle",
+   "priority": "high",
+   "status": "backlog"
+  },
+  {
+   "id": "B06",
+   "area": "Ledger",
+   "capability": "Linked chain transfers",
+   "inspiration": "tigerbeetle",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B07",
+   "area": "Ledger",
+   "capability": "Plain-text ledger import/export (beancount style) + query DSL",
+   "inspiration": "beancount",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B08",
+   "area": "Ledger",
+   "capability": "Transaction rule engine: auto-tagging / auto-categorisation",
+   "inspiration": "firefly-iii",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B09",
+   "area": "Tax",
+   "capability": "Tax lots and UK CGT report",
+   "inspiration": "ghostfolio, UK HMRC rules",
+   "priority": "high",
+   "status": "backlog"
+  },
+  {
+   "id": "B10",
+   "area": "Reports",
+   "capability": "PDF tear-sheet report (pyfolio style)",
+   "inspiration": "pyfolio, ghostfolio",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B11",
+   "area": "Data",
+   "capability": "CSV/OFX/QIF statement import and OCR",
+   "inspiration": "firefly-iii, OpenBB",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B12",
+   "area": "Alerts",
+   "capability": "Signed webhook outbox + email/Telegram notifications",
+   "inspiration": "Stripe, freqtrade",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B13",
+   "area": "Market data",
+   "capability": "Real vendor connectors (with keys, rate limits)",
+   "inspiration": "OpenBB, ccxt",
+   "priority": "high",
+   "status": "backlog"
+  },
+  {
+   "id": "B14",
+   "area": "Execution",
+   "capability": "Real broker/exchange adapters (paper\u2192live certification)",
+   "inspiration": "Lean, nautilus, ccxt",
+   "priority": "high",
+   "status": "backlog"
+  },
+  {
+   "id": "B15",
+   "area": "Streaming",
+   "capability": "Websocket/event bus for live prices and order updates",
+   "inspiration": "nautilus, ccxt",
+   "priority": "high",
+   "status": "backlog"
+  },
+  {
+   "id": "B16",
+   "area": "Infra",
+   "capability": "PostgreSQL store + migrations parity",
+   "inspiration": "enterprise platforms",
+   "priority": "high",
+   "status": "backlog"
+  },
+  {
+   "id": "B17",
+   "area": "Infra",
+   "capability": "Multi-tenant isolation and per-tenant keys",
+   "inspiration": "ghostfolio, SaaS norms",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B18",
+   "area": "Infra",
+   "capability": "Prometheus metrics exporter + OpenTelemetry traces",
+   "inspiration": "nautilus, OpenBB",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B19",
+   "area": "Infra",
+   "capability": "Kubernetes manifests / Helm chart",
+   "inspiration": "Lean, freqtrade",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B20",
+   "area": "Security",
+   "capability": "API key vault & rotation for providers; HSM/WORM audit storage",
+   "inspiration": "compliance practice",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B21",
+   "area": "AI",
+   "capability": "News/fundamentals ingestion + sentiment features",
+   "inspiration": "Bloomberg, OpenBB",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B22",
+   "area": "AI",
+   "capability": "Mean-variance/ML optimiser trained on validated features",
+   "inspiration": "patent US12743727B2, PyPortfolioOpt",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B23",
+   "area": "AI",
+   "capability": "Supervised fraud/anomaly scoring service",
+   "inspiration": "patent US12711511B2",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B24",
+   "area": "Crypto/DeFi",
+   "capability": "On-chain wallet and staking/DeFi adapters (read-only first)",
+   "inspiration": "handoff req. 17, ERC-4626",
+   "priority": "medium",
+   "status": "backlog"
+  },
+  {
+   "id": "B25",
+   "area": "Interop",
+   "capability": "FIX engine/session + ISO 20022 message export",
+   "inspiration": "FIX, ISO 20022",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B26",
+   "area": "Notifications",
+   "capability": "In-app notification centre with unread state and digests",
+   "inspiration": "TradingView, Ghostfolio",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B27",
+   "area": "Market making",
+   "capability": "Simulated market-making strategy with inventory limits",
+   "inspiration": "hummingbot",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B28",
+   "area": "Options",
+   "capability": "Option chain, implied-vol surface, American binomial pricer",
+   "inspiration": "QuantLib",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B29",
+   "area": "Bonds",
+   "capability": "Yield-curve bootstrap & curve-based pricing",
+   "inspiration": "QuantLib",
+   "priority": "low",
+   "status": "backlog"
+  },
+  {
+   "id": "B30",
+   "area": "FIRE",
+   "capability": "Monte-Carlo FIRE projection (deterministic seed)",
+   "inspiration": "ghostfolio, FIRE community",
+   "priority": "low",
+   "status": "backlog"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "google_patents_xhr": {
+  "status": 200,
+  "bytes": 44412,
+  "preview": "{\"results\":{\"total_num_results\":130761,\"total_num_pages\":100,\"many_results\":false,\"num_page\":0,\"cluster\":[{\"result\":[{\"id\":\"patent/US7890417B2/en\",\"rank\":0,\"patent\":{\"title\":\" Electronic block trading"
+ },
+ "google_patents_html": {
+  "status": 200,
+  "bytes": 4168,
+  "preview": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Google Patents</title>\n\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta charset=\"UTF-8\">\n    <meta name=\"referre"
+ },
+ "ddg_patent": {
+  "status": 202,
+  "bytes": 15242,
+  "preview": "<!-- <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> -->\n<!DOCTYPE html>\n<html lang=\"en\">\n\n<head>\n    <link rel=\"canonical\" href=\"https://duckduc"
+ }
+}

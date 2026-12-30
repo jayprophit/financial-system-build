@@ -138,6 +138,7 @@ const VIEW_META = {
   trading: ["Trading", "Risk- and policy-gated paper order ticket"],
   risk: ["Risk & Alerts", "Limits, circuit breaker, protections, alerts"],
   ai: ["AI Intelligence", "Regime, models, backtests, proposals (AI proposes only)"],
+  analytics: ["Analytics", "Order book, bonds, options, risk, stress, FIRE, screener, alert rules, export"],
   strategies: ["Strategies", "Registry and seven-stage promotion"],
   governance: ["Governance", "Mode, live gate, promotion gates, emergency stop"],
   simulator: ["Simulator", "Yield projection and DCA backtest (simulated)"],
@@ -317,9 +318,10 @@ async function refreshAll() {
       (S.user && S.user.role === "admin") ? api("GET", "/api/v1/users") : Promise.resolve({ users: [] }),
       api("GET", "/api/v1/portfolio/snapshots?limit=300").catch(() => ({ snapshots: [] })),
       api("GET", "/api/v1/reports/performance").catch(() => ({ available: false })),
+      api("GET", "/api/v1/alert-rules").catch(() => ({ rules: [] })),
     ];
     const [health, ready, state, portfolio, risk, limits, accounts, trial, bs, orders, alerts, strategies,
-      backtests, entries, auditV, audit, aiProps, aiMods, users, snapsRes, perfRes] = await Promise.all(reqs);
+      backtests, entries, auditV, audit, aiProps, aiMods, users, snapsRes, perfRes, rulesRes] = await Promise.all(reqs);
     S.snapshots = snapsRes.snapshots || []; S.perf = perfRes || {};
     S.state = state; S.portfolio = portfolio;
 
@@ -418,6 +420,13 @@ async function refreshAll() {
     $("users").innerHTML = S.user.role === "admin" ? table([["#", (u) => u.id], ["Email", (u) => u.email], ["Role", (u) => u.role],
       ["Disabled", (u) => u.disabled ? "yes" : "no"]], users.users) : `<div class="empty">Administrator role required.</div>`;
     if ($("mfaStatus")) $("mfaStatus").textContent = S.user.mfa_enabled ? "MFA is enabled on your account." : (S.user.mfa_pending ? "MFA enrollment pending activation." : "MFA is not enabled.");
+
+    /* alert rules table */
+    if ($("rulesTable")) {
+      $("rulesTable").innerHTML = table([["#", (r) => r.id], ["Name", (r) => r.name], ["Kind", (r) => r.kind],
+        ["Symbol", (r) => r.symbol || "—"], ["Threshold", (r) => r.threshold], ["Last triggered", (r) => r.last_triggered_at || "—"],
+        ["", (r) => `<button class="btn ghost tiny" data-rule-del="${r.id}">Delete</button>`, true]], rulesRes.rules || [], "No alert rules yet.");
+    }
 
     /* metrics */
     if (S.activeTab === "admin") {
@@ -631,7 +640,7 @@ async function enterApp() {
   const inst = await api("GET", "/api/v1/instruments");
   S.instruments = inst.instruments;
   const opts = S.instruments.filter((i) => i.asset_class !== "cash").map((i) => `<option value="${esc(i.symbol)}">${esc(i.symbol)} — ${esc(i.name)}</option>`).join("");
-  ["osym", "bsym", "psym", "aisym", "aipsym", "aitrainsym", "aibtsym", "dashAiSym", "watchSym"].forEach((id) => { if ($(id)) $(id).innerHTML = opts; });
+  ["osym", "bsym", "psym", "aisym", "aipsym", "aitrainsym", "aibtsym", "dashAiSym", "watchSym", "obSym", "ruleSymbol", "divSym"].forEach((id) => { if ($(id)) $(id).innerHTML = opts; });
   if ($("dashAiSym")) $("dashAiSym").value = "BTC";
   startAutoRefresh();
   switchTab("dashboard");
@@ -715,8 +724,10 @@ window.addEventListener("DOMContentLoaded", () => {
   $("placeOrderBtn").addEventListener("click", async () => {
     try {
       const body = { client_order_id: $("oid").value || "ui-" + Date.now(), symbol: $("osym").value, side: $("oside").value,
-        qty: parseFloat($("oqty").value), order_type: $("otype").value, mode: $("omode").value, proposed_by: $("oby").value };
-      if (body.order_type === "limit") body.limit_price_minor = parseInt($("olimit").value, 10);
+        qty: parseFloat($("oqty").value), order_type: $("otype").value, mode: $("omode").value, proposed_by: $("oby").value,
+        time_in_force: $("otif").value };
+      if (body.order_type === "limit" || body.order_type === "stop_limit") body.limit_price_minor = parseInt($("olimit").value, 10);
+      if (body.order_type === "stop" || body.order_type === "stop_limit") body.stop_price_minor = parseInt($("ostop").value, 10);
       const order = await api("POST", "/api/v1/orders", body);
       show("orderResult", order);
       toast("Order " + order.status + (order.reason ? " — " + order.reason.slice(0, 80) : ""), (order.status === "filled" || order.status === "accepted") ? "ok" : "warn");
@@ -865,6 +876,84 @@ window.addEventListener("DOMContentLoaded", () => {
   $("mfaDisableBtn").addEventListener("click", async () => {
     try { show("mfaResult", await api("POST", "/api/v1/auth/mfa/disable", { totp_code: $("mfaCode").value })); toast("MFA disabled", "ok"); await refreshAll(); }
     catch (e) { show("mfaResult", "Error: " + e.message); }
+  });
+
+  /* trigger orders */
+  $("evalTriggersBtn").addEventListener("click", async () => {
+    try { const r = await api("POST", "/api/v1/orders/evaluate-triggers", {}); show("triggerResult", r); toast(`Triggers evaluated · ${r.triggered} triggered · ${r.expired} expired`, "ok"); await refreshAll(); }
+    catch (e) { show("triggerResult", "Error: " + e.message); }
+  });
+
+  /* analytics */
+  const numOrNull = (id) => $(id).value === "" ? null : parseFloat($(id).value);
+  $("obBtn").addEventListener("click", async () => { try { show("obResult", await api("GET", `/api/v1/market/orderbook/${encodeURIComponent($("obSym").value)}?depth=8`)); } catch (e) { show("obResult", "Error: " + e.message); } });
+  $("bondBtn").addEventListener("click", async () => {
+    try {
+      const body = { face: parseFloat($("bondFace").value), coupon_rate_pct: parseFloat($("bondCoupon").value), years: parseFloat($("bondYears").value),
+        yield_pct: parseFloat($("bondYield").value || "0"), frequency: parseInt($("bondFreq").value, 10), accrued_days: parseInt($("bondAccrued").value || "0", 10) };
+      if ($("bondPrice").value) body.price = parseFloat($("bondPrice").value);
+      show("bondResult", await api("POST", "/api/v1/analytics/bond", body));
+    } catch (e) { show("bondResult", "Error: " + e.message); }
+  });
+  $("optBtn").addEventListener("click", async () => {
+    try {
+      const body = { spot: parseFloat($("optSpot").value), strike: parseFloat($("optStrike").value), t_years: parseFloat($("optT").value),
+        rate_pct: parseFloat($("optRate").value), vol_pct: parseFloat($("optVol").value), option_type: $("optType").value };
+      if ($("optPrice").value) body.market_price = parseFloat($("optPrice").value);
+      show("optResult", await api("POST", "/api/v1/analytics/option", body));
+    } catch (e) { show("optResult", "Error: " + e.message); }
+  });
+  $("riskAnaBtn").addEventListener("click", async () => { try { show("riskAnaResult", await api("GET", "/api/v1/analytics/risk")); } catch (e) { show("riskAnaResult", "Error: " + e.message); } });
+  $("stressBtn").addEventListener("click", async () => { try { show("stressResult", await api("POST", "/api/v1/analytics/stress", { scenario: $("stressSel").value })); } catch (e) { show("stressResult", "Error: " + e.message); } });
+  $("fireBtn").addEventListener("click", async () => {
+    try {
+      show("fireResult", await api("POST", "/api/v1/analytics/fire", {
+        current_minor: parseInt($("fireCurrent").value, 10), monthly_contribution_minor: parseInt($("fireMonthly").value, 10),
+        annual_return_pct: parseFloat($("fireReturn").value), annual_spend_minor: parseInt($("fireSpend").value, 10),
+        withdrawal_rate_pct: parseFloat($("fireRate").value), inflation_pct: parseFloat($("fireInflation").value) }));
+    } catch (e) { show("fireResult", "Error: " + e.message); }
+  });
+  $("scrBtn").addEventListener("click", async () => {
+    try {
+      const q = new URLSearchParams();
+      [["scrMinMom", "min_momentum_30d"], ["scrMaxVol", "max_vol_pct"], ["scrRsiMin", "rsi_min"], ["scrRsiMax", "rsi_max"]].forEach(([id, key]) => { if ($(id).value !== "") q.set(key, $(id).value); });
+      show("scrResult", await api("GET", "/api/v1/analytics/screener?" + q.toString()));
+    } catch (e) { show("scrResult", "Error: " + e.message); }
+  });
+  $("ruleBtn").addEventListener("click", async () => {
+    try {
+      const r = await api("POST", "/api/v1/alert-rules", { name: $("ruleName").value, kind: $("ruleKind").value,
+        symbol: $("ruleKind").value === "drawdown_pct_above" ? "" : $("ruleSymbol").value, threshold: parseFloat($("ruleThreshold").value) });
+      show("ruleResult", r); toast("Alert rule created", "ok"); await refreshAll();
+    } catch (e) { show("ruleResult", "Error: " + e.message); }
+  });
+  $("evalRulesBtn").addEventListener("click", async () => {
+    try { const r = await api("POST", "/api/v1/alert-rules/evaluate", {}); show("ruleResult", r); toast(`Rules evaluated · ${r.triggered.length} triggered`, r.triggered.length ? "warn" : "ok"); await refreshAll(); }
+    catch (e) { show("ruleResult", "Error: " + e.message); }
+  });
+  $("rulesTable").addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-rule-del]");
+    if (!b) return;
+    try { await api("DELETE", `/api/v1/alert-rules/${b.dataset.ruleDel}`); toast("Rule deleted", "ok"); await refreshAll(); }
+    catch (e) { toast(e.message, "error"); }
+  });
+  $("divBtn").addEventListener("click", async () => {
+    try {
+      const body = { symbol: $("divSym").value, amount_minor: parseInt($("divAmount").value, 10) };
+      if ($("divRef").value) body.ref = $("divRef").value;
+      const res = await api("POST", "/api/v1/ledger/dividend", body); show("divResult", res); toast("Dividend posted to ledger", "ok"); await refreshAll();
+    } catch (e) { show("divResult", "Error: " + e.message); }
+  });
+  $("exportBtn").addEventListener("click", async () => {
+    try {
+      const ds = $("exportSel").value;
+      const res = await fetch(`/api/v1/reports/export?dataset=${encodeURIComponent(ds)}`, { headers: { Authorization: "Bearer " + S.token } });
+      if (!res.ok) throw new Error("export failed (" + res.status + ")");
+      const blob = await res.blob(); const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `financial-system-${ds}.csv`; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      toast("CSV export downloaded", "ok");
+    } catch (e) { toast(e.message, "error"); }
   });
 
   if (S.token) {

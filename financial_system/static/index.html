@@ -45,6 +45,7 @@
       <button data-tab="trading"><i data-ico="bolt"></i><span>Trading</span></button>
       <button data-tab="risk"><i data-ico="shield"></i><span>Risk &amp; Alerts</span></button>
       <button data-tab="ai"><i data-ico="spark"></i><span>AI</span><em class="nav-pill">NEW</em></button>
+      <button data-tab="analytics"><i data-ico="chart"></i><span>Analytics</span></button>
       <button data-tab="strategies"><i data-ico="layers"></i><span>Strategies</span></button>
       <button data-tab="governance"><i data-ico="scale"></i><span>Governance</span></button>
       <button data-tab="simulator"><i data-ico="flask"></i><span>Simulator</span></button>
@@ -214,14 +215,20 @@
               <label class="field"><span>Client order id</span><input id="oid" placeholder="ord-1"></label>
               <label class="field"><span>Symbol</span><select id="osym"></select></label>
               <label class="field"><span>Side</span><select id="oside"><option value="buy">buy</option><option value="sell">sell</option></select></label>
-              <label class="field"><span>Order type</span><select id="otype"><option value="market">market</option><option value="limit">limit</option></select></label>
+              <label class="field"><span>Order type</span><select id="otype"><option value="market">market</option><option value="limit">limit</option><option value="stop">stop</option><option value="stop_limit">stop_limit</option></select></label>
+              <label class="field"><span>Time in force</span><select id="otif"><option value="gtc">gtc</option><option value="day">day</option><option value="ioc">ioc</option><option value="fok">fok</option></select></label>
               <label class="field"><span>Quantity</span><input id="oqty" type="number" step="any" value="0.001"></label>
-              <label class="field"><span>Limit price (minor)</span><input id="olimit" type="number" placeholder="optional"></label>
+              <label class="field"><span>Limit price (minor)</span><input id="olimit" type="number" placeholder="limit / stop_limit"></label>
+              <label class="field"><span>Stop trigger price (minor)</span><input id="ostop" type="number" placeholder="stop / stop_limit"></label>
               <label class="field"><span>Mode</span><select id="omode"><option value="paper">paper</option><option value="research">research</option><option value="live">live</option></select></label>
               <label class="field"><span>Proposed by</span><select id="oby"><option value="human">human</option><option value="ai">ai (proposes only)</option></select></label>
             </div>
-            <button id="placeOrderBtn" class="btn primary">Submit through risk &amp; policy engines</button>
+            <div class="row gap wrap">
+              <button id="placeOrderBtn" class="btn primary">Submit through risk &amp; policy engines</button>
+              <button id="evalTriggersBtn" class="btn secondary">Evaluate stop triggers &amp; expiries</button>
+            </div>
             <pre id="orderResult" class="outlet hidden"></pre>
+            <pre id="triggerResult" class="outlet hidden"></pre>
           </div>
           <div class="card glass span-2"><div class="card-head"><h3>Orders</h3></div><div id="orders" class="scroll-x"></div></div>
           <div class="card glass span-3"><div class="card-head"><h3>Instruments <span class="tag sim">simulated prices</span></h3></div><div id="instruments" class="scroll-x"></div></div>
@@ -309,6 +316,117 @@
               <button id="aiAttributionBtn" class="btn secondary">P&amp;L attribution</button>
             </div>
             <pre id="aiPortfolioResult" class="outlet hidden"></pre></div>
+        </div>
+      </section>
+
+      <!-- ============================== Analytics ============================== -->
+      <section class="view" data-tab="analytics" aria-label="Analytics">
+        <div class="bento">
+          <div class="card glass"><div class="card-head"><h3>Order book</h3><span class="tag sim">simulated venue</span></div>
+            <div class="grid2">
+              <label class="field"><span>Symbol</span><select id="obSym"></select></label>
+              <label class="field"><span>&nbsp;</span><button id="obBtn" class="btn primary block">Show book</button></label>
+            </div>
+            <pre id="obResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>Bond pricer</h3><span class="tag">YTM · duration · convexity · DV01</span></div>
+            <div class="grid2">
+              <label class="field"><span>Face value</span><input id="bondFace" type="number" value="1000"></label>
+              <label class="field"><span>Coupon rate %</span><input id="bondCoupon" type="number" step="any" value="5"></label>
+              <label class="field"><span>Years to maturity</span><input id="bondYears" type="number" step="any" value="10"></label>
+              <label class="field"><span>Yield % (or leave for YTM from price)</span><input id="bondYield" type="number" step="any" value="5"></label>
+              <label class="field"><span>Frequency / yr</span><select id="bondFreq"><option value="2">2 (semi-annual)</option><option value="1">1 (annual)</option><option value="4">4 (quarterly)</option><option value="12">12 (monthly)</option></select></label>
+              <label class="field"><span>Accrued days</span><input id="bondAccrued" type="number" value="0"></label>
+              <label class="field"><span>Optional price (solve YTM)</span><input id="bondPrice" type="number" step="any" placeholder="optional"></label>
+            </div>
+            <button id="bondBtn" class="btn primary">Price bond</button>
+            <pre id="bondResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>Option pricer</h3><span class="tag">Black-Scholes · greeks · IV</span></div>
+            <div class="grid2">
+              <label class="field"><span>Spot</span><input id="optSpot" type="number" step="any" value="100"></label>
+              <label class="field"><span>Strike</span><input id="optStrike" type="number" step="any" value="100"></label>
+              <label class="field"><span>Time (years)</span><input id="optT" type="number" step="any" value="1"></label>
+              <label class="field"><span>Rate %</span><input id="optRate" type="number" step="any" value="5"></label>
+              <label class="field"><span>Vol %</span><input id="optVol" type="number" step="any" value="20"></label>
+              <label class="field"><span>Type</span><select id="optType"><option value="call">call</option><option value="put">put</option></select></label>
+              <label class="field"><span>Market price (for implied vol)</span><input id="optPrice" type="number" step="any" placeholder="optional"></label>
+            </div>
+            <button id="optBtn" class="btn primary">Price option</button>
+            <pre id="optResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>Risk analytics</h3><span class="tag">correlation · VaR · Kelly</span></div>
+            <button id="riskAnaBtn" class="btn primary">Compute correlation, portfolio VaR, Kelly &amp; ruin</button>
+            <pre id="riskAnaResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>Stress test</h3><span class="tag">static shocks</span></div>
+            <div class="grid2">
+              <label class="field"><span>Scenario</span><select id="stressSel">
+                <option value="crypto_crash">Crypto -30%</option>
+                <option value="equity_selloff">Equities/ETFs -15%, bonds -3%</option>
+                <option value="rate_shock">Rates +200bp</option>
+                <option value="risk_off">Risk-off</option>
+              </select></label>
+              <label class="field"><span>&nbsp;</span><button id="stressBtn" class="btn primary block">Run stress test</button></label>
+            </div>
+            <pre id="stressResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>FIRE projection</h3><span class="tag sim">estimate · not a guarantee</span></div>
+            <div class="grid2">
+              <label class="field"><span>Current pot (minor)</span><input id="fireCurrent" type="number" value="100000"></label>
+              <label class="field"><span>Monthly contribution (minor)</span><input id="fireMonthly" type="number" value="5000"></label>
+              <label class="field"><span>Annual return %</span><input id="fireReturn" type="number" step="any" value="5"></label>
+              <label class="field"><span>Annual spend (minor)</span><input id="fireSpend" type="number" value="400000"></label>
+              <label class="field"><span>Withdrawal rate %</span><input id="fireRate" type="number" step="any" value="4"></label>
+              <label class="field"><span>Inflation %</span><input id="fireInflation" type="number" step="any" value="2.5"></label>
+            </div>
+            <button id="fireBtn" class="btn primary">Project FI date</button>
+            <pre id="fireResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>Feature screener</h3><span class="tag sim">simulated instruments</span></div>
+            <div class="grid4">
+              <label class="field"><span>Min 30d momentum %</span><input id="scrMinMom" type="number" step="any" placeholder="any"></label>
+              <label class="field"><span>Max vol %</span><input id="scrMaxVol" type="number" step="any" placeholder="any"></label>
+              <label class="field"><span>RSI min</span><input id="scrRsiMin" type="number" step="any" placeholder="any"></label>
+              <label class="field"><span>RSI max</span><input id="scrRsiMax" type="number" step="any" placeholder="any"></label>
+            </div>
+            <button id="scrBtn" class="btn primary">Screen instruments</button>
+            <pre id="scrResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>Alert rules</h3><span class="tag">price · drawdown · VaR</span></div>
+            <div class="grid2">
+              <label class="field"><span>Name</span><input id="ruleName" placeholder="BTC above 3k"></label>
+              <label class="field"><span>Kind</span><select id="ruleKind">
+                <option value="price_above">price_above</option><option value="price_below">price_below</option>
+                <option value="drawdown_pct_above">drawdown_pct_above</option><option value="var95_above">var95_above</option>
+              </select></label>
+              <label class="field"><span>Symbol (optional for drawdown)</span><select id="ruleSymbol"></select></label>
+              <label class="field"><span>Threshold</span><input id="ruleThreshold" type="number" step="any" placeholder="price minor / %"></label>
+            </div>
+            <div class="row gap wrap">
+              <button id="ruleBtn" class="btn primary">Create rule</button>
+              <button id="evalRulesBtn" class="btn secondary">Evaluate rules</button>
+            </div>
+            <pre id="ruleResult" class="outlet hidden"></pre>
+            <div id="rulesTable" class="scroll-x" style="margin-top:8px"></div></div>
+
+          <div class="card glass"><div class="card-head"><h3>Dividend posting</h3><span class="tag">ledger income</span></div>
+            <div class="grid2">
+              <label class="field"><span>Symbol</span><select id="divSym"></select></label>
+              <label class="field"><span>Amount (minor)</span><input id="divAmount" type="number" value="500"></label>
+              <label class="field"><span>Reference (idempotent)</span><input id="divRef" placeholder="dividend-2026-12"></label>
+              <label class="field"><span>&nbsp;</span><button id="divBtn" class="btn primary block">Post dividend</button></label>
+            </div>
+            <pre id="divResult" class="outlet hidden"></pre></div>
+
+          <div class="card glass"><div class="card-head"><h3>Export CSV</h3><span class="tag">analysis-ready</span></div>
+            <div class="grid2">
+              <label class="field"><span>Dataset</span><select id="exportSel">
+                <option value="orders">orders</option><option value="positions">positions</option>
+                <option value="trial-balance">trial-balance</option><option value="snapshots">snapshots</option><option value="journal">journal</option>
+              </select></label>
+              <label class="field"><span>&nbsp;</span><button id="exportBtn" class="btn primary block">Download CSV</button></label>
+            </div></div>
         </div>
       </section>
 

@@ -30,6 +30,12 @@ The Dashboard is an executive overview built from live API data:
 - **Market movers** — 1d / 7d / 30d change for every simulated instrument.
 - **Open positions, Alerts, Activity, Service health** — positions table, unacknowledged alerts feed, merged order + audit activity feed, health/readiness rows and quick actions.
 
+## Analytics tab and advanced orders
+
+- **Trading ticket**: order types `market`, `limit`, `stop`, `stop_limit`; time-in-force `gtc`, `day`, `ioc`, `fok`; stop trigger price field. Stop/stop-limit orders rest as `accepted` until **Evaluate stop triggers & expiries** (also expires DAY orders) triggers them against the simulated price — a triggered stop-limit whose limit is not marketable rests until it is.
+- **Analytics tab**: simulated **order book**; **bond pricer** (clean/dirty price, accrued interest, YTM solver from a price, Macaulay/modified duration, convexity, DV01); **option pricer** (Black-Scholes call/put greeks + implied volatility from a market price); **risk analytics** (correlation matrix, portfolio VaR95/99/CVaR95, Kelly fraction and risk of ruin); **stress test** scenarios; **FIRE projection**; **feature screener**; **alert rules** (price above/below, drawdown %, VaR %) with evaluation; **dividend posting** to the ledger; **CSV export** (orders, positions, trial balance, snapshots, journal).
+- Benchmark evidence and the honest backlog live in `benchmarks/` (see `benchmarks/COMPETITIVE_BENCHMARK.md`).
+
 ## Tabs
 
 - **Dashboard** — portfolio valuation (simulated prices), equity, P&L, service health and readiness, quick refresh and quick emergency stop.
