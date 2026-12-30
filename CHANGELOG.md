@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.5.0 — 2026-12-30
+
+- Federation handoff published: `agent-bridge-comm` issue #70 (`engineering-bridge`, `eb-report`) — message `FH-001-2026-12-30`, cycle FH-001, protocol 1.2.0. Acknowledgement pending (no `eb-review`/`eb-ack` yet); docs/AGENT_BRIDGE_HANDOFF.md updated with published status.
+
 ## 5.4.1 — 2026-12-30
 
 - Added `tests_app/test_ecosystem_package.py` (package contract + export determinism) and a CI drift check (`scripts/export_ecosystem_package.py` must match the committed package).

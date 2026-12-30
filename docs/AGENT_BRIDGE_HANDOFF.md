@@ -1,7 +1,20 @@
-# Agent Bridge handoff message (draft — for owner to post to agent-bridge-comm)
+# Agent Bridge handoff message (published)
 
-This message is ready to be placed into the Agent Bridge communication queue by the owner. It was
-**not** posted automatically because `agent-bridge-comm` is an owner-attended queue.
+**Status:** published 2026-12-30 as `jayprophit/agent-bridge-comm` issue **#70** (labels `engineering-bridge`, `eb-report`).
+Message ID `FH-001-2026-12-30`, cycle `FH-001`, protocol `1.2.0`.
+**Acknowledgement:** PENDING — a genuine two-way connection exists only once KAI posts an `eb-review`/`eb-ack` response referencing issue #70; none has been observed yet.
+
+## Published report (sanitized, summary)
+
+- Repository `jayprophit/financial-system-build`, commit `bd3591db705d9294a5a7f940f2ec19cc35661b99`, CI run 52687981530 (success).
+- 204 tests green (59 engine + 147 full-stack); knowledge PASS: 1,016 building blocks, 217 requirements, 5,899 edges; FIN-0001…5 preserved.
+- API: 136 OpenAPI paths, `/ws`, `/metrics`, HMAC-signed webhooks.
+- Safety: AI proposes only; human approval; deterministic risk + policy gates; LIVE refused; simulated data; no guaranteed returns; hash-chained audit.
+- Environment-blocked: PostgreSQL runtime driver, OCR, real-venue certification, in-process multi-tenancy/HSM-WORM.
+- Requests: (1) `eb-ack` acknowledgement / review record; (2) Agent Bridge capability-interface registration for governed financial execution; (3) federation registry fields for sibling projects.
+
+## Local draft (kept for reference)
+
 
 ```json
 {
