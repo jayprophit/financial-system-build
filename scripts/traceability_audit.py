@@ -107,10 +107,16 @@ def scan_tests(base: str) -> list:
         except SyntaxError:
             continue
         mod = fn[:-3]
-        for node in ast.walk(tree):
+        for node in tree.body:
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test_"):
                 out.append({"test_id": mod + "." + node.name, "file": base + "/" + fn,
                             "line": node.lineno, "doc": _first_doc(node)[:160]})
+            elif isinstance(node, ast.ClassDef):
+                for sub in node.body:
+                    if isinstance(sub, (ast.FunctionDef, ast.AsyncFunctionDef)) and sub.name.startswith("test_"):
+                        out.append({"test_id": mod + "." + node.name + "." + sub.name,
+                                    "file": base + "/" + fn, "line": sub.lineno,
+                                    "doc": _first_doc(sub)[:160]})
     return out
 
 
