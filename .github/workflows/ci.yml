@@ -60,6 +60,9 @@ jobs:
           print("health:", data)
           PY
 
+      - name: Guided demo tour (in-process API walkthrough)
+        run: python3 scripts/demo_tour.py
+
       - name: Build container image
         run: docker build -t financial-system-build:ci .
 

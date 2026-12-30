@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.3.1 — 2026-12-30
+
+- Added `scripts/demo_tour.py` (guided 11-step walkthrough over the in-process API: login, journal, paper order, AI proposal with human approval, snapshot, performance, CGT, alert rule, PDF tear sheet, audit verification) and a CI step running it.
+
 ## 5.3.0 — 2026-12-30
 
 - `seed-demo` now seeds a demo strategy (`btc-dca-demo`), alert rule, equity snapshot and notification (idempotent, simulated) so every dashboard tab has content immediately.

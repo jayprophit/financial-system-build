@@ -36,6 +36,8 @@ python3 -m financial_system seed-demo --db data/financial.db
 python3 -m financial_system serve --db data/financial.db --port 8080
 ```
 
+Guided walkthrough of the whole stack (no server needed): `python3 scripts/demo_tour.py`
+
 Docker: `docker compose up --build` (see `Dockerfile`, `docker-compose.yml`, `docs/DEPLOYMENT.md`).
 
 Open `http://127.0.0.1:8080` and sign in with one of the seeded demo accounts:
