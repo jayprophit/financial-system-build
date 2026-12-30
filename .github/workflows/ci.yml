@@ -60,6 +60,11 @@ jobs:
           print("health:", data)
           PY
 
+      - name: Check ecosystem package is up to date
+        run: |
+          python3 scripts/export_ecosystem_package.py
+          git diff --exit-code ecosystem/ || (echo 'ecosystem package out of date; run scripts/export_ecosystem_package.py' && exit 1)
+
       - name: Guided demo tour (in-process API walkthrough)
         run: python3 scripts/demo_tour.py
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.4.1 — 2026-12-30
+
+- Added `tests_app/test_ecosystem_package.py` (package contract + export determinism) and a CI drift check (`scripts/export_ecosystem_package.py` must match the committed package).
+
 ## 5.4.0 — 2026-12-30
 
 - Ecosystem integration: `docs/ECOSYSTEM_INTEGRATION.md` (mapping to Ergynth, passive-incomes, 3d-blockchain, Aetherius One/OS, Agent Bridge + agent-bridge-comm, MAT, AI supply chain, Hive Mind builds), `scripts/export_ecosystem_package.py` + `ecosystem/financial-system-build.package.json` (`ecosystem.knowledge-package/v1`), `docs/AGENT_BRIDGE_HANDOFF.md` draft message (not auto-posted).
