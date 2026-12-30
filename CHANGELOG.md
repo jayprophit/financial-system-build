@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.3.3 — 2026-12-30
+
+- Added `docs/STATUS.md`: consolidated project status (capabilities by area, verified numbers, environment-blocked items, safety posture).
+
 ## 5.3.2 — 2026-12-30
 
 - README: documented /metrics, /ws, backup and demo-tour snippets; exact edge count (5,899).
