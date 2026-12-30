@@ -1,0 +1,4439 @@
+{
+ "inventory": {
+  "documented_fact": 6,
+  "proposed": 6,
+  "requirements_total": 217,
+  "source_defined": 205,
+  "source_symbols_scanned": 233,
+  "tests_discovered": 228,
+  "tests_executed_evidence": 0
+ },
+ "method": "deterministic lexical overlap (>=2 informative tokens) between requirement statement and symbol/test identifiers+docstrings; candidates only, not evidence",
+ "records": [
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/reconcile.py",
+     "line": 14,
+     "score": 2,
+     "symbol": "ReconciliationService"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000001",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/reconcile.py",
+     "line": 14,
+     "score": 3,
+     "symbol": "ReconciliationService"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000002",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000003",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000004",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000005",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/reconcile.py",
+     "line": 14,
+     "score": 3,
+     "symbol": "ReconciliationService"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000006",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000007",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000008",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 126,
+     "score": 2,
+     "test_id": "test_financial_system.test_balanced_entry_posts_and_trial_balance_matches"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 189,
+     "score": 2,
+     "test_id": "test_financial_system.test_multi_currency_entry_balances_per_currency"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000009",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000010",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000011",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 202,
+     "score": 2,
+     "test_id": "test_financial_system.test_reversal_is_linked_and_only_once"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000012",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000013",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 219,
+     "score": 2,
+     "symbol": "LedgerService.trial_balance"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 126,
+     "score": 2,
+     "test_id": "test_financial_system.test_balanced_entry_posts_and_trial_balance_matches"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000014",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000015",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000016",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 278,
+     "score": 2,
+     "test_id": "test_financial_system.test_research_mode_cannot_place_orders"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000017",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000018",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 3,
+     "symbol": "SimulatedMarketData"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 44,
+     "score": 2,
+     "symbol": "BinancePublicMarketData"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 61,
+     "score": 2,
+     "symbol": "BinancePublicMarketData.get_candles"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000019",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000020",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000021",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000022",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 3,
+     "symbol": "SimulatedMarketData"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 153,
+     "score": 2,
+     "symbol": "market_provider"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000023",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000024",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/risk.py",
+     "line": 35,
+     "score": 2,
+     "symbol": "RiskEngine.risk_status"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 136,
+     "score": 2,
+     "test_id": "test_ai.test_train_challenger_reproducible_and_champion_promotion"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000025",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000026",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/db.py",
+     "line": 67,
+     "score": 2,
+     "symbol": "init_db"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 171,
+     "score": 2,
+     "test_id": "test_ai.test_training_is_reproducible_in_process"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000027",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/policy.py",
+     "line": 61,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_limit_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 67,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_mode_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 33,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_order"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000028",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 136,
+     "score": 2,
+     "test_id": "test_ai.test_train_challenger_reproducible_and_champion_promotion"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000029",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000030",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000031",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 106,
+     "score": 2,
+     "test_id": "test_ai.test_backtest_metrics_bias_guards_and_determinism"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000032",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 58,
+     "score": 2,
+     "symbol": "NullExchangeAdapter"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_finishing.py",
+     "line": 195,
+     "score": 2,
+     "test_id": "test_finishing.test_live_route_uses_injected_adapter_but_labels_it_simulated"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000033",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 155,
+     "score": 2,
+     "symbol": "SimulatedExchangeAdapter.get_trade_history"
+    },
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 2,
+     "symbol": "SimulatedMarketData"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000034",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000035",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 75,
+     "score": 2,
+     "test_id": "test_ai.test_optimiser_weights_sum_to_100_capped_and_places_no_orders"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000036",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/policy.py",
+     "line": 61,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_limit_change"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_finishing.py",
+     "line": 102,
+     "score": 4,
+     "test_id": "test_finishing.test_asset_class_concentration_limit_rejects_buy"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 335,
+     "score": 2,
+     "test_id": "test_financial_system.test_admin_limit_change_is_audited_with_previous_and_new"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000037",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 91,
+     "score": 3,
+     "test_id": "test_ai.test_attribution_fifo_replay"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000038",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000039",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 186,
+     "score": 2,
+     "test_id": "test_ai.test_ai_proposal_requires_human_approval_and_executes_through_gates"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000040",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 186,
+     "score": 3,
+     "test_id": "test_ai.test_ai_proposal_requires_human_approval_and_executes_through_gates"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 289,
+     "score": 3,
+     "test_id": "test_financial_system.test_ai_proposed_live_order_requires_human_approval_ref"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000041",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/policy.py",
+     "line": 33,
+     "score": 3,
+     "symbol": "PolicyEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/risk.py",
+     "line": 100,
+     "score": 3,
+     "symbol": "RiskEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 29,
+     "score": 2,
+     "symbol": "PolicyEngine"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 3,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 257,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_insufficient_cash_and_reserve"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000042",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/service.py",
+     "line": 99,
+     "score": 2,
+     "symbol": "SystemService.disable_live_mode"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 83,
+     "score": 2,
+     "symbol": "SystemService.enable_live_mode"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 289,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_proposed_live_order_requires_human_approval_ref"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000043",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000044",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000045",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000046",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000047",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 58,
+     "score": 2,
+     "symbol": "NullExchangeAdapter"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 186,
+     "score": 2,
+     "test_id": "test_ai.test_ai_proposal_requires_human_approval_and_executes_through_gates"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000048",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 81,
+     "score": 3,
+     "symbol": "SimulatedExchangeAdapter"
+    },
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 3,
+     "symbol": "SimulatedMarketData"
+    },
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 75,
+     "score": 2,
+     "symbol": "SimulatedMarketData.fx_rate"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 21,
+     "score": 2,
+     "test_id": "test_ai.test_features_are_deterministic_and_labelled_simulated"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000049",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "proposed",
+   "id": "REQ-000050",
+   "lifecycle_status": "PROPOSED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "proposed",
+   "id": "REQ-000051",
+   "lifecycle_status": "PROPOSED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 257,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_insufficient_cash_and_reserve"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000052",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 4,
+     "symbol": "TradingService.evaluate_triggers"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 109,
+     "score": 2,
+     "symbol": "SystemService.set_emergency_stop"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 272,
+     "score": 2,
+     "symbol": "TradingService.cancel_order"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 59,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_limit_rests_if_limit_not_marketable_then_fills_when_marketable"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 27,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_order_rests_then_triggers_and_fills"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 304,
+     "score": 2,
+     "test_id": "test_financial_system.test_emergency_stop_blocks_orders_and_preserves_history"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000053",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 41,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_buy_not_triggered_below_stop_price"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 59,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_limit_rests_if_limit_not_marketable_then_fills_when_marketable"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 27,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_order_rests_then_triggers_and_fills"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000054",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 272,
+     "score": 2,
+     "symbol": "TradingService.cancel_order"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 281,
+     "score": 2,
+     "symbol": "TradingService.get_order"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 440,
+     "score": 2,
+     "symbol": "TradingService.modify_order"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000055",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 3,
+     "symbol": "TradingService.evaluate_triggers"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 272,
+     "score": 2,
+     "symbol": "TradingService.cancel_order"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 281,
+     "score": 2,
+     "symbol": "TradingService.get_order"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 267,
+     "score": 2,
+     "test_id": "test_financial_system.test_limit_order_rests_when_not_marketable_and_can_cancel"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000056",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000057",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 287,
+     "score": 2,
+     "symbol": "TradingService.list_orders"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000058",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 59,
+     "score": 3,
+     "test_id": "test_benchmark_features.test_stop_limit_rests_if_limit_not_marketable_then_fills_when_marketable"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 267,
+     "score": 3,
+     "test_id": "test_financial_system.test_limit_order_rests_when_not_marketable_and_can_cancel"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 41,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_buy_not_triggered_below_stop_price"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000059",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000060",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 108,
+     "score": 3,
+     "test_id": "test_benchmark_features.test_stop_price_used_for_risk_preview"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 41,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_buy_not_triggered_below_stop_price"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 50,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_sell_triggers_when_price_at_or_below_stop"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000061",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 136,
+     "score": 2,
+     "symbol": "SimulatedExchangeAdapter.cancel_order"
+    },
+    {
+     "file": "financial_system/adapters.py",
+     "line": 146,
+     "score": 2,
+     "symbol": "SimulatedExchangeAdapter.get_order"
+    },
+    {
+     "file": "financial_system/adapters.py",
+     "line": 119,
+     "score": 2,
+     "symbol": "SimulatedExchangeAdapter.place_order"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000062",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000063",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000064",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics.py",
+     "line": 66,
+     "score": 4,
+     "symbol": "bond_analytics"
+    },
+    {
+     "file": "financial_system/analytics.py",
+     "line": 53,
+     "score": 3,
+     "symbol": "bond_price"
+    },
+    {
+     "file": "financial_system/analytics2.py",
+     "line": 213,
+     "score": 2,
+     "symbol": "price_bond_from_curve"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 126,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_bond_price_par_ytm_duration"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 288,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_bond_price_solver_and_option_math"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000065",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics.py",
+     "line": 146,
+     "score": 2,
+     "symbol": "black_scholes"
+    },
+    {
+     "file": "financial_system/analytics.py",
+     "line": 66,
+     "score": 2,
+     "symbol": "bond_analytics"
+    },
+    {
+     "file": "financial_system/analytics.py",
+     "line": 174,
+     "score": 2,
+     "symbol": "option_analytics"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 288,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_bond_price_solver_and_option_math"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000066",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics.py",
+     "line": 213,
+     "score": 2,
+     "symbol": "correlation_matrix"
+    },
+    {
+     "file": "financial_system/analytics.py",
+     "line": 238,
+     "score": 2,
+     "symbol": "portfolio_risk"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 166,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_risk_analytics_and_stress_and_kelly"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000067",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 81,
+     "score": 2,
+     "symbol": "SimulatedExchangeAdapter"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000068",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics.py",
+     "line": 390,
+     "score": 2,
+     "symbol": "fire_projection"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 198,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_fire_projection_and_screener"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 419,
+     "score": 2,
+     "test_id": "test_financial_system.test_yield_projection_is_labelled_simulated_and_compounds"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000069",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000070",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "proposed",
+   "id": "REQ-000071",
+   "lifecycle_status": "PROPOSED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 66,
+     "score": 2,
+     "test_id": "test_fullstack.test_admin_can_list_create_and_change_users"
+    },
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 160,
+     "score": 2,
+     "test_id": "test_fullstack.test_create_list_and_duplicate"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000072",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 221,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_alert_rules_crud_and_evaluate_dedupe"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 245,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_drawdown_and_var_alert_rules"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 41,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_buy_not_triggered_below_stop_price"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000073",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 81,
+     "score": 3,
+     "symbol": "LedgerService.post_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 62,
+     "score": 2,
+     "symbol": "LedgerService.get_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 275,
+     "score": 2,
+     "symbol": "LedgerService.post_chain"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000074",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000075",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 219,
+     "score": 2,
+     "symbol": "LedgerService.trial_balance"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 126,
+     "score": 3,
+     "test_id": "test_financial_system.test_balanced_entry_posts_and_trial_balance_matches"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000076",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 219,
+     "score": 2,
+     "symbol": "LedgerService.trial_balance"
+    },
+    {
+     "file": "financial_system/reports.py",
+     "line": 40,
+     "score": 2,
+     "symbol": "performance_from_snapshots"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 126,
+     "score": 2,
+     "test_id": "test_financial_system.test_balanced_entry_posts_and_trial_balance_matches"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000077",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 62,
+     "score": 2,
+     "symbol": "LedgerService.get_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 81,
+     "score": 2,
+     "symbol": "LedgerService.post_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 162,
+     "score": 2,
+     "symbol": "LedgerService.reverse_entry"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 189,
+     "score": 3,
+     "test_id": "test_financial_system.test_multi_currency_entry_balances_per_currency"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000078",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000079",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 41,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_buy_not_triggered_below_stop_price"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 108,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_price_used_for_risk_preview"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 50,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_stop_sell_triggers_when_price_at_or_below_stop"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000080",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/providers.py",
+     "line": 137,
+     "score": 2,
+     "symbol": "BinanceSpotAdapter.cancel_order"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 143,
+     "score": 2,
+     "symbol": "BinanceSpotAdapter.get_open_orders"
+    },
+    {
+     "file": "financial_system/adapters.py",
+     "line": 45,
+     "score": 2,
+     "symbol": "ExchangeAdapter.cancel_order"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 99,
+     "score": 3,
+     "test_id": "test_blockers.test_modify_order_cancel_replace"
+    },
+    {
+     "file": "tests_app/test_benchmark_features.py",
+     "line": 86,
+     "score": 2,
+     "test_id": "test_benchmark_features.test_day_order_expires_on_evaluation"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 267,
+     "score": 2,
+     "test_id": "test_financial_system.test_limit_order_rests_when_not_marketable_and_can_cancel"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000081",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000082",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000083",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 247,
+     "score": 2,
+     "symbol": "LedgerService.commit_pending"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 266,
+     "score": 2,
+     "symbol": "LedgerService.expire_pending"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 76,
+     "score": 2,
+     "symbol": "LedgerService.list_entries"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 184,
+     "score": 2,
+     "test_id": "test_blockers.test_ledger_rules_tag_entries"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000084",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 202,
+     "score": 2,
+     "symbol": "LedgerService.balances"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 114,
+     "score": 2,
+     "test_id": "test_blockers.test_pending_entry_commit_void_expire_and_balances_excluded"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000085",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 141,
+     "score": 2,
+     "test_id": "test_blockers.test_linked_chain_atomic_and_idempotent_guard"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000086",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 327,
+     "score": 3,
+     "symbol": "LedgerService.export_text"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 335,
+     "score": 3,
+     "symbol": "LedgerService.import_text"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 306,
+     "score": 3,
+     "symbol": "LedgerService.query_entries"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 158,
+     "score": 4,
+     "test_id": "test_blockers.test_text_export_import_roundtrip_and_query"
+    },
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 184,
+     "score": 2,
+     "test_id": "test_blockers.test_ledger_rules_tag_entries"
+    },
+    {
+     "file": "tests/test_cli.py",
+     "line": 19,
+     "score": 2,
+     "test_id": "test_cli.test_init_status_run_query_search"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000087",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 76,
+     "score": 2,
+     "symbol": "LedgerService.list_entries"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 306,
+     "score": 2,
+     "symbol": "LedgerService.query_entries"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 184,
+     "score": 3,
+     "test_id": "test_blockers.test_ledger_rules_tag_entries"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000088",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 215,
+     "score": 3,
+     "test_id": "test_blockers.test_cgt_report_same_day_and_pool"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000089",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000090",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000091",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000092",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000093",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/notify.py",
+     "line": 149,
+     "score": 2,
+     "symbol": "send_email"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 275,
+     "score": 2,
+     "test_id": "test_blockers.test_email_and_telegram_channels"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000094",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/providers.py",
+     "line": 44,
+     "score": 3,
+     "symbol": "BinancePublicMarketData"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 61,
+     "score": 3,
+     "symbol": "BinancePublicMarketData.get_candles"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 72,
+     "score": 3,
+     "symbol": "BinancePublicMarketData.get_orderbook"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 289,
+     "score": 2,
+     "test_id": "test_blockers.test_market_provider_switch_and_ticker"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000095",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 58,
+     "score": 3,
+     "symbol": "NullExchangeAdapter"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 80,
+     "score": 2,
+     "symbol": "BinanceSpotAdapter"
+    },
+    {
+     "file": "financial_system/adapters.py",
+     "line": 20,
+     "score": 2,
+     "symbol": "ExchangeAdapter"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 327,
+     "score": 2,
+     "test_id": "test_blockers.test_binance_signed_adapter_against_stub"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000096",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000097",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 81,
+     "score": 2,
+     "symbol": "SimulatedExchangeAdapter"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "proposed",
+   "id": "REQ-000098",
+   "lifecycle_status": "PROPOSED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 430,
+     "score": 2,
+     "test_id": "test_blockers.test_prometheus_metrics_and_ws"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000099",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000100",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/providers.py",
+     "line": 189,
+     "score": 3,
+     "symbol": "eth_balance"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000101",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000102",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics2.py",
+     "line": 236,
+     "score": 2,
+     "symbol": "binomial_american"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000103",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics2.py",
+     "line": 156,
+     "score": 2,
+     "symbol": "yield_curve"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 382,
+     "score": 2,
+     "test_id": "test_blockers.test_yield_curve_option_chain_fire_mc"
+    },
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 487,
+     "score": 2,
+     "test_id": "test_blockers.test_yield_curve_par_bootstrap_exact"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000104",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics2.py",
+     "line": 286,
+     "score": 3,
+     "symbol": "fire_monte_carlo"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000105",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000106",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "documented_fact",
+   "id": "REQ-000107",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 445,
+     "score": 2,
+     "test_id": "test_financial_system.test_real_http_server_and_static_dashboard"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000108",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000109",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 300,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_proposal_in_paper_mode_is_allowed_through_gates"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000110",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000111",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000112",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests/test_pipeline.py",
+     "line": 259,
+     "score": 2,
+     "test_id": "test_pipeline.test_specs_only_for_source_defined_requirements"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000113",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000114",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000115",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000116",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000117",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/risk.py",
+     "line": 100,
+     "score": 2,
+     "symbol": "RiskEngine.evaluate_order"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000118",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 4,
+     "symbol": "SimulatedMarketData"
+    },
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 17,
+     "score": 3,
+     "symbol": "MarketDataAdapter"
+    },
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 26,
+     "score": 3,
+     "symbol": "MarketDataAdapter.get_candles"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 216,
+     "score": 2,
+     "test_id": "test_ai.test_ai_live_proposal_is_policy_rejected_and_requires_admin_to_execute"
+    },
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 229,
+     "score": 2,
+     "test_id": "test_ai.test_risk_rejected_proposal_is_previewed_and_fails_honestly_on_execute"
+    },
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 289,
+     "score": 2,
+     "test_id": "test_blockers.test_market_provider_switch_and_ticker"
+    }
+   ],
+   "classification": "documented_fact",
+   "id": "REQ-000119",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000120",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/analytics.py",
+     "line": 291,
+     "score": 2,
+     "symbol": "kelly_and_risk_of_ruin"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "documented_fact",
+   "id": "REQ-000121",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000122",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000123",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000124",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000125",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "proposed",
+   "id": "REQ-000126",
+   "lifecycle_status": "PROPOSED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "documented_fact",
+   "id": "REQ-000127",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "documented_fact",
+   "id": "REQ-000128",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 160,
+     "score": 2,
+     "test_id": "test_fullstack.test_create_list_and_duplicate"
+    },
+    {
+     "file": "tests/test_pipeline.py",
+     "line": 179,
+     "score": 2,
+     "test_id": "test_pipeline.test_reconcile_duplicate_does_not_create_new_requirement"
+    }
+   ],
+   "classification": "documented_fact",
+   "id": "REQ-000129",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/store_audit.py",
+     "line": 49,
+     "score": 2,
+     "symbol": "verify_audit_chain"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000130",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000131",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000132",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000133",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000134",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000135",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 419,
+     "score": 2,
+     "test_id": "test_financial_system.test_yield_projection_is_labelled_simulated_and_compounds"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000136",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000137",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 62,
+     "score": 2,
+     "symbol": "LedgerService.get_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 81,
+     "score": 2,
+     "symbol": "LedgerService.post_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 162,
+     "score": 2,
+     "symbol": "LedgerService.reverse_entry"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 189,
+     "score": 3,
+     "test_id": "test_financial_system.test_multi_currency_entry_balances_per_currency"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000138",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000139",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000140",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000141",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000142",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 167,
+     "score": 2,
+     "test_id": "test_financial_system.test_idempotent_replay_returns_same_entry"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000143",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 167,
+     "score": 2,
+     "test_id": "test_financial_system.test_idempotent_replay_returns_same_entry"
+    },
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 160,
+     "score": 2,
+     "test_id": "test_fullstack.test_create_list_and_duplicate"
+    },
+    {
+     "file": "tests/test_pipeline.py",
+     "line": 179,
+     "score": 2,
+     "test_id": "test_pipeline.test_reconcile_duplicate_does_not_create_new_requirement"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000144",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 178,
+     "score": 3,
+     "test_id": "test_financial_system.test_reference_conflict_on_different_payload"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000145",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 62,
+     "score": 2,
+     "symbol": "LedgerService.get_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 76,
+     "score": 2,
+     "symbol": "LedgerService.list_entries"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 81,
+     "score": 2,
+     "symbol": "LedgerService.post_entry"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 184,
+     "score": 2,
+     "test_id": "test_blockers.test_ledger_rules_tag_entries"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000146",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 62,
+     "score": 2,
+     "symbol": "LedgerService.get_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 81,
+     "score": 2,
+     "symbol": "LedgerService.post_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 162,
+     "score": 2,
+     "symbol": "LedgerService.reverse_entry"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000147",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000148",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 219,
+     "score": 2,
+     "symbol": "LedgerService.trial_balance"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 126,
+     "score": 2,
+     "test_id": "test_financial_system.test_balanced_entry_posts_and_trial_balance_matches"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000149",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/policy.py",
+     "line": 61,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_limit_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 67,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_mode_change"
+    },
+    {
+     "file": "financial_system/store_audit.py",
+     "line": 34,
+     "score": 2,
+     "symbol": "audit"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 335,
+     "score": 2,
+     "test_id": "test_financial_system.test_admin_limit_change_is_audited_with_previous_and_new"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 267,
+     "score": 2,
+     "test_id": "test_financial_system.test_limit_order_rests_when_not_marketable_and_can_cancel"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000150",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/store_audit.py",
+     "line": 34,
+     "score": 2,
+     "symbol": "audit"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 335,
+     "score": 2,
+     "test_id": "test_financial_system.test_admin_limit_change_is_audited_with_previous_and_new"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000151",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 76,
+     "score": 2,
+     "symbol": "LedgerService.list_entries"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 306,
+     "score": 2,
+     "symbol": "LedgerService.query_entries"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 184,
+     "score": 2,
+     "test_id": "test_blockers.test_ledger_rules_tag_entries"
+    },
+    {
+     "file": "tests/test_extraction.py",
+     "line": 30,
+     "score": 2,
+     "test_id": "test_extraction.test_ledger_never_reuses_numbers"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000152",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000153",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000154",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_finishing.py",
+     "line": 102,
+     "score": 2,
+     "test_id": "test_finishing.test_asset_class_concentration_limit_rejects_buy"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000155",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000156",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 3,
+     "symbol": "SimulatedMarketData"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 153,
+     "score": 3,
+     "symbol": "market_provider"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 44,
+     "score": 2,
+     "symbol": "BinancePublicMarketData"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 289,
+     "score": 2,
+     "test_id": "test_blockers.test_market_provider_switch_and_ticker"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000157",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000158",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 2,
+     "symbol": "SimulatedMarketData"
+    },
+    {
+     "file": "financial_system/providers.py",
+     "line": 153,
+     "score": 2,
+     "symbol": "market_provider"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 21,
+     "score": 2,
+     "test_id": "test_ai.test_features_are_deterministic_and_labelled_simulated"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 300,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_proposal_in_paper_mode_is_allowed_through_gates"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 419,
+     "score": 2,
+     "test_id": "test_financial_system.test_yield_projection_is_labelled_simulated_and_compounds"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000159",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 189,
+     "score": 2,
+     "test_id": "test_financial_system.test_multi_currency_entry_balances_per_currency"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000160",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000161",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000162",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000163",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/policy.py",
+     "line": 67,
+     "score": 4,
+     "symbol": "PolicyEngine.evaluate_mode_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 61,
+     "score": 3,
+     "symbol": "PolicyEngine.evaluate_limit_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 33,
+     "score": 3,
+     "symbol": "PolicyEngine.evaluate_order"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 3,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000164",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/risk.py",
+     "line": 30,
+     "score": 2,
+     "symbol": "RiskEngine"
+    },
+    {
+     "file": "financial_system/risk.py",
+     "line": 100,
+     "score": 2,
+     "symbol": "RiskEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/risk.py",
+     "line": 90,
+     "score": 2,
+     "symbol": "RiskEngine.reset_circuit_breaker"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 257,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_insufficient_cash_and_reserve"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000165",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000166",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 58,
+     "score": 2,
+     "symbol": "NullExchangeAdapter"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 99,
+     "score": 2,
+     "symbol": "SystemService.disable_live_mode"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 83,
+     "score": 2,
+     "symbol": "SystemService.enable_live_mode"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000167",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/risk.py",
+     "line": 100,
+     "score": 3,
+     "symbol": "RiskEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 33,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/risk.py",
+     "line": 30,
+     "score": 2,
+     "symbol": "RiskEngine"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 3,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 257,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_insufficient_cash_and_reserve"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000168",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 3,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000169",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/service.py",
+     "line": 99,
+     "score": 2,
+     "symbol": "SystemService.disable_live_mode"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 83,
+     "score": 2,
+     "symbol": "SystemService.enable_live_mode"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 4,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 283,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_order_rejected_while_live_disabled"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000170",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/service.py",
+     "line": 99,
+     "score": 2,
+     "symbol": "SystemService.disable_live_mode"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 83,
+     "score": 2,
+     "symbol": "SystemService.enable_live_mode"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000171",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/service.py",
+     "line": 109,
+     "score": 2,
+     "symbol": "SystemService.set_emergency_stop"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 304,
+     "score": 4,
+     "test_id": "test_financial_system.test_emergency_stop_blocks_orders_and_preserves_history"
+    },
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 118,
+     "score": 2,
+     "test_id": "test_fullstack.test_emergency_stop_creates_critical_alert"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000172",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/service.py",
+     "line": 109,
+     "score": 2,
+     "symbol": "SystemService.set_emergency_stop"
+    },
+    {
+     "file": "financial_system/store_audit.py",
+     "line": 49,
+     "score": 2,
+     "symbol": "verify_audit_chain"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 304,
+     "score": 2,
+     "test_id": "test_financial_system.test_emergency_stop_blocks_orders_and_preserves_history"
+    },
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 118,
+     "score": 2,
+     "test_id": "test_fullstack.test_emergency_stop_creates_critical_alert"
+    },
+    {
+     "file": "tests_app/test_requirements_audit.py",
+     "line": 45,
+     "score": 2,
+     "test_id": "test_requirements_audit.test_every_showcase_requirement_is_audited_exactly_once"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000173",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/strategy.py",
+     "line": 105,
+     "score": 2,
+     "symbol": "StrategyService.backtest"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 25,
+     "score": 2,
+     "symbol": "incomplete_promotion_stages"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000174",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/policy.py",
+     "line": 29,
+     "score": 2,
+     "symbol": "PolicyEngine"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 61,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_limit_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 67,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_mode_change"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 257,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_insufficient_cash_and_reserve"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000175",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000176",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000177",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 267,
+     "score": 2,
+     "test_id": "test_financial_system.test_limit_order_rests_when_not_marketable_and_can_cancel"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000178",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000179",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000180",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000181",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 58,
+     "score": 4,
+     "symbol": "NullExchangeAdapter"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_finishing.py",
+     "line": 195,
+     "score": 2,
+     "test_id": "test_finishing.test_live_route_uses_injected_adapter_but_labels_it_simulated"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000182",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 58,
+     "score": 2,
+     "symbol": "NullExchangeAdapter"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 283,
+     "score": 3,
+     "test_id": "test_financial_system.test_live_order_rejected_while_live_disabled"
+    },
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 216,
+     "score": 2,
+     "test_id": "test_ai.test_ai_live_proposal_is_policy_rejected_and_requires_admin_to_execute"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000183",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/trading.py",
+     "line": 311,
+     "score": 2,
+     "symbol": "TradingService.evaluate_protections"
+    }
+   ],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000184",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/yieldcalc.py",
+     "line": 14,
+     "score": 2,
+     "symbol": "compound_projection"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 419,
+     "score": 2,
+     "test_id": "test_financial_system.test_yield_projection_is_labelled_simulated_and_compounds"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000185",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000186",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000187",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000188",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_dashboard.py",
+     "line": 55,
+     "score": 2,
+     "test_id": "test_dashboard.test_performance_metrics_twr_drawdown_and_series"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000189",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000190",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000191",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000192",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "proposed",
+   "id": "REQ-000193",
+   "lifecycle_status": "PROPOSED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000194",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 87,
+     "score": 3,
+     "test_id": "test_financial_system.test_unauthenticated_requests_rejected"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000195",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000196",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 219,
+     "score": 2,
+     "symbol": "LedgerService.trial_balance"
+    },
+    {
+     "file": "financial_system/risk.py",
+     "line": 35,
+     "score": 2,
+     "symbol": "RiskEngine.risk_status"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 221,
+     "score": 2,
+     "test_id": "test_financial_system.test_account_balances_reflect_postings"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 126,
+     "score": 2,
+     "test_id": "test_financial_system.test_balanced_entry_posts_and_trial_balance_matches"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000197",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 81,
+     "score": 2,
+     "symbol": "LedgerService.post_entry"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 109,
+     "score": 2,
+     "symbol": "SystemService.set_emergency_stop"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 311,
+     "score": 2,
+     "symbol": "TradingService.evaluate_protections"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 304,
+     "score": 2,
+     "test_id": "test_financial_system.test_emergency_stop_blocks_orders_and_preserves_history"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 278,
+     "score": 2,
+     "test_id": "test_financial_system.test_research_mode_cannot_place_orders"
+    },
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 118,
+     "score": 2,
+     "test_id": "test_fullstack.test_emergency_stop_creates_critical_alert"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000198",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 30,
+     "score": 2,
+     "symbol": "SimulatedMarketData"
+    },
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 75,
+     "score": 2,
+     "symbol": "SimulatedMarketData.fx_rate"
+    },
+    {
+     "file": "financial_system/marketdata.py",
+     "line": 66,
+     "score": 2,
+     "symbol": "SimulatedMarketData.get_candles"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 3,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 283,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_order_rejected_while_live_disabled"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000199",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/service.py",
+     "line": 99,
+     "score": 2,
+     "symbol": "SystemService.disable_live_mode"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 83,
+     "score": 2,
+     "symbol": "SystemService.enable_live_mode"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000200",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/risk.py",
+     "line": 100,
+     "score": 2,
+     "symbol": "RiskEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/risk.py",
+     "line": 195,
+     "score": 2,
+     "symbol": "RiskEngine.set_limit"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 267,
+     "score": 2,
+     "test_id": "test_financial_system.test_limit_order_rests_when_not_marketable_and_can_cancel"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000201",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 445,
+     "score": 2,
+     "test_id": "test_financial_system.test_real_http_server_and_static_dashboard"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000202",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ui.py",
+     "line": 20,
+     "score": 2,
+     "test_id": "test_ui.test_index_is_self_contained_app_shell"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000203",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000204",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000205",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000206",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000207",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000208",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000209",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000210",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [],
+   "classification": "source_defined",
+   "id": "REQ-000211",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_ai.py",
+     "line": 186,
+     "score": 2,
+     "test_id": "test_ai.test_ai_proposal_requires_human_approval_and_executes_through_gates"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000212",
+   "lifecycle_status": "MAPPED",
+   "registry_implementation_symbols": [],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/ledger.py",
+     "line": 202,
+     "score": 2,
+     "symbol": "LedgerService.balances"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 62,
+     "score": 2,
+     "symbol": "LedgerService.get_entry"
+    },
+    {
+     "file": "financial_system/ledger.py",
+     "line": 76,
+     "score": 2,
+     "symbol": "LedgerService.list_entries"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 189,
+     "score": 4,
+     "test_id": "test_financial_system.test_multi_currency_entry_balances_per_currency"
+    },
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 184,
+     "score": 2,
+     "test_id": "test_blockers.test_ledger_rules_tag_entries"
+    },
+    {
+     "file": "tests_app/test_blockers.py",
+     "line": 114,
+     "score": 2,
+     "test_id": "test_blockers.test_pending_entry_commit_void_expire_and_balances_excluded"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000213",
+   "lifecycle_status": "IMPLEMENTED",
+   "registry_implementation_symbols": [
+    "LedgerService.post_entry",
+    "LedgerService.reverse_entry"
+   ],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/risk.py",
+     "line": 100,
+     "score": 3,
+     "symbol": "RiskEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 33,
+     "score": 2,
+     "symbol": "PolicyEngine.evaluate_order"
+    },
+    {
+     "file": "financial_system/risk.py",
+     "line": 30,
+     "score": 2,
+     "symbol": "RiskEngine"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 3,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 2,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 257,
+     "score": 2,
+     "test_id": "test_financial_system.test_risk_engine_rejects_insufficient_cash_and_reserve"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000214",
+   "lifecycle_status": "IMPLEMENTED",
+   "registry_implementation_symbols": [
+    "RiskEngine.evaluate_order"
+   ],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/policy.py",
+     "line": 61,
+     "score": 3,
+     "symbol": "PolicyEngine.evaluate_limit_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 67,
+     "score": 3,
+     "symbol": "PolicyEngine.evaluate_mode_change"
+    },
+    {
+     "file": "financial_system/policy.py",
+     "line": 33,
+     "score": 3,
+     "symbol": "PolicyEngine.evaluate_order"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 289,
+     "score": 4,
+     "test_id": "test_financial_system.test_ai_proposed_live_order_requires_human_approval_ref"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 328,
+     "score": 3,
+     "test_id": "test_financial_system.test_ai_cannot_change_risk_limits"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 251,
+     "score": 3,
+     "test_id": "test_financial_system.test_risk_engine_rejects_oversized_order"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000215",
+   "lifecycle_status": "IMPLEMENTED",
+   "registry_implementation_symbols": [
+    "PolicyEngine.evaluate_limit_change",
+    "PolicyEngine.evaluate_order"
+   ],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/adapters.py",
+     "line": 58,
+     "score": 2,
+     "symbol": "NullExchangeAdapter"
+    },
+    {
+     "file": "financial_system/strategy.py",
+     "line": 71,
+     "score": 2,
+     "symbol": "StrategyService.set_stage"
+    },
+    {
+     "file": "financial_system/service.py",
+     "line": 99,
+     "score": 2,
+     "symbol": "SystemService.disable_live_mode"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 356,
+     "score": 4,
+     "test_id": "test_financial_system.test_live_mode_disabled_by_default_and_requires_admin"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 283,
+     "score": 2,
+     "test_id": "test_financial_system.test_live_order_rejected_while_live_disabled"
+    },
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 387,
+     "score": 2,
+     "test_id": "test_financial_system.test_mode_change_requires_admin_and_live_flag"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000216",
+   "lifecycle_status": "IMPLEMENTED",
+   "registry_implementation_symbols": [
+    "SystemService.enable_live_mode",
+    "SystemService.set_promotion_stage"
+   ],
+   "registry_tests": 0
+  },
+  {
+   "basis": "lexical_candidate_unverified",
+   "candidate_symbols": [
+    {
+     "file": "financial_system/service.py",
+     "line": 109,
+     "score": 2,
+     "symbol": "SystemService.set_emergency_stop"
+    },
+    {
+     "file": "financial_system/trading.py",
+     "line": 345,
+     "score": 2,
+     "symbol": "TradingService.evaluate_triggers"
+    },
+    {
+     "file": "financial_system/store_audit.py",
+     "line": 49,
+     "score": 2,
+     "symbol": "verify_audit_chain"
+    }
+   ],
+   "candidate_tests": [
+    {
+     "file": "tests_app/test_financial_system.py",
+     "line": 304,
+     "score": 4,
+     "test_id": "test_financial_system.test_emergency_stop_blocks_orders_and_preserves_history"
+    },
+    {
+     "file": "tests_app/test_fullstack.py",
+     "line": 118,
+     "score": 2,
+     "test_id": "test_fullstack.test_emergency_stop_creates_critical_alert"
+    },
+    {
+     "file": "tests_app/test_requirements_audit.py",
+     "line": 45,
+     "score": 2,
+     "test_id": "test_requirements_audit.test_every_showcase_requirement_is_audited_exactly_once"
+    }
+   ],
+   "classification": "source_defined",
+   "id": "REQ-000217",
+   "lifecycle_status": "IMPLEMENTED",
+   "registry_implementation_symbols": [
+    "SystemService.set_emergency_stop"
+   ],
+   "registry_tests": 0
+  }
+ ],
+ "schema": "financial-system.traceability-map/v1",
+ "summary": {
+  "independently_accepted": 0,
+  "registry_linked_implementation": 5,
+  "with_any_candidate": 117,
+  "with_candidate_symbols": 85,
+  "with_candidate_tests": 96,
+  "without_any_candidate": 100
+ }
+}
