@@ -54,6 +54,12 @@ class TestEvidenceUnitTests(unittest.TestCase):
         self.assertEqual(bs["source_defined_total"], 1)
         self.assertEqual(bs["independently_accepted"], 0)
 
+    def test_tree_digest_is_stable_hex(self):
+        a = te.compute_tree_digest()
+        b = te.compute_tree_digest()
+        self.assertEqual(a, b)
+        self.assertRegex(a, r"^[0-9a-f]{64}$")
+
     def test_duplicate_test_ids_are_preserved_not_overwritten(self):
         outcomes = {"x": {"status": "passed"}, "x#dup": {"status": "failed"}}
         s = te.summarise(outcomes)

@@ -74,6 +74,23 @@ class _Result(unittest.TextTestResult):
         self.outcomes[test.id()] = {"status": "unexpected_success", "duration_s": self._dur(test)}
 
 
+def compute_tree_digest() -> str:
+    """Deterministic digest of the executed Python source tree (paths + contents)."""
+    h = hashlib.sha256()
+    for base in ("financial_system", "scripts", "tests", "tests_app"):
+        directory = os.path.join(ROOT, base)
+        if not os.path.isdir(directory):
+            continue
+        for fn in sorted(os.listdir(directory)):
+            if not fn.endswith(".py"):
+                continue
+            path = os.path.join(directory, fn)
+            h.update((base + "/" + fn).encode("utf-8"))
+            with open(path, "rb") as fh:
+                h.update(hashlib.sha256(fh.read()).digest())
+    return h.hexdigest()
+
+
 def _err_hash(result, err) -> str:
     try:
         text = result._exc_info_to_string(err, None)
@@ -154,9 +171,14 @@ def build_evidence(outcomes: dict, trace_map: dict, commit: str = "", suites=Non
     return {
         "schema": "financial-system.test-evidence/v1",
         "candidate_commit": commit or None,
+        "source_tree_sha256": compute_tree_digest(),
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "environment": {"python": platform.python_version(), "platform": sys.platform,
-                        "suites": suites or []},
+                        "suites": suites or [],
+                        "ignored_env": ["FS_EVIDENCE_CAPTURE"],
+                        "justified_exclusions": [
+                            "test_evidence.TestEvidenceArtifactTests.* skipped during their own capture run "
+                            "so the snapshot cannot depend on itself"]},
         "summary": summarise(outcomes),
         "tests": {tid: outcomes[tid] for tid in sorted(outcomes)},
         "requirement_test_bindings": bindings,
@@ -186,6 +208,8 @@ def main(argv=None) -> int:
         trace_map = json.load(fh)
     ev = build_evidence(run["outcomes"], trace_map, args.commit, suites)
     ev["log_tail_sha256"] = run["log_tail_sha256"]
+    ev["termination"] = {"mode": "os._exit" if args.exit_fast else "normal",
+                          "normal_shutdown": not args.exit_fast}
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(ev, fh, indent=1, ensure_ascii=False, sort_keys=True)
         fh.write("\n")

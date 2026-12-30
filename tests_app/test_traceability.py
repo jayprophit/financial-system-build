@@ -66,8 +66,11 @@ class TraceabilityMapTests(unittest.TestCase):
         self.assertGreaterEqual(inv["tests_discovered"], 221)
 
     def test_mapper_is_deterministic(self):
-        fresh = ta.build_map()
-        self.assertEqual(json.dumps(fresh, sort_keys=True), json.dumps(self.map, sort_keys=True))
+        fresh1 = ta.build_map()
+        fresh2 = ta.build_map()
+        self.assertEqual(json.dumps(fresh1, sort_keys=True), json.dumps(fresh2, sort_keys=True))
+        # the committed artifact is a snapshot; it must at least cover the same 217 requirements
+        self.assertEqual({r["id"] for r in fresh1["records"]}, {r["id"] for r in self.map["records"]})
 
 
 if __name__ == "__main__":

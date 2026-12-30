@@ -114,12 +114,15 @@ class TestHealthAndAuth(ApiTestCase):
     def test_password_and_token_not_stored_in_clear(self):
         from financial_system.db import connect
         conn = connect(self.db)
-        user = conn.execute("SELECT * FROM users WHERE email = ?", (ADMIN[0],)).fetchone()
-        self.assertNotEqual(user["password_hash"], ADMIN[1])
-        self.assertEqual(len(user["password_hash"]), 64)
-        sess = conn.execute("SELECT * FROM sessions LIMIT 1").fetchone()
-        self.assertNotEqual(sess["token_hash"], self.admin)
-        self.assertEqual(len(sess["token_hash"]), 64)
+        try:
+            user = conn.execute("SELECT * FROM users WHERE email = ?", (ADMIN[0],)).fetchone()
+            self.assertNotEqual(user["password_hash"], ADMIN[1])
+            self.assertEqual(len(user["password_hash"]), 64)
+            sess = conn.execute("SELECT * FROM sessions LIMIT 1").fetchone()
+            self.assertNotEqual(sess["token_hash"], self.admin)
+            self.assertEqual(len(sess["token_hash"]), 64)
+        finally:
+            conn.close()
 
 
 class TestLedger(ApiTestCase):
