@@ -2,20 +2,20 @@
 
 Result: **PASS**
 
-Executed: 2026-12-30T03:35:06Z
+Executed: 2026-12-30T04:15:45Z
 
 Environment: Python 3.14.7 on iPadOS-27.2.1-iPad13,10-arm64-64bit
 
 | Check | Result | Detail |
 | --- | --- | --- |
-| id_format_and_uniqueness | PASS | 2096 registry ids checked; duplicates/invalid: [] |
+| id_format_and_uniqueness | PASS | 2112 registry ids checked; duplicates/invalid: [] |
 | registry_bidirectional_links | PASS | 0 problems; e.g. [] |
-| referential_integrity | PASS | 5854 edges; dangling 0: [] |
+| referential_integrity | PASS | 5894 edges; dangling 0: [] |
 | lifecycle_state_validity | PASS | invalid lifecycle states: [] |
 | no_completion_claims_without_evidence | PASS | claims at TESTED/VERIFIED/ACCEPTED without evidence: [] |
 | provenance_resolvable | PASS | blocks without resolvable provenance: [] |
 | archived_source_integrity | PASS | 67 archived sources checksum-verified; mismatches: [] |
-| dedupe_index_integrity | PASS | 1990 dedupe index entries; dangling: [] |
+| dedupe_index_integrity | PASS | 2006 dedupe index entries; dangling: [] |
 | untrusted_content_contained | PASS | instruction-like content flagged in 0 source(s) and treated as data only: [] |
 
 This verifies the internal consistency of the knowledge base. It does not assert that any downstream system implements the registered requirements.

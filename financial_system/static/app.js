@@ -640,7 +640,7 @@ async function enterApp() {
   const inst = await api("GET", "/api/v1/instruments");
   S.instruments = inst.instruments;
   const opts = S.instruments.filter((i) => i.asset_class !== "cash").map((i) => `<option value="${esc(i.symbol)}">${esc(i.symbol)} — ${esc(i.name)}</option>`).join("");
-  ["osym", "bsym", "psym", "aisym", "aipsym", "aitrainsym", "aibtsym", "dashAiSym", "watchSym", "obSym", "ruleSymbol", "divSym"].forEach((id) => { if ($(id)) $(id).innerHTML = opts; });
+  ["osym", "bsym", "psym", "aisym", "aipsym", "aitrainsym", "aibtsym", "dashAiSym", "watchSym", "obSym", "ruleSymbol", "divSym", "anomSym", "wfSymbol"].forEach((id) => { if ($(id)) $(id).innerHTML = opts; });
   if ($("dashAiSym")) $("dashAiSym").value = "BTC";
   startAutoRefresh();
   switchTab("dashboard");
@@ -954,6 +954,57 @@ window.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => URL.revokeObjectURL(url), 2000);
       toast("CSV export downloaded", "ok");
     } catch (e) { toast(e.message, "error"); }
+  });
+
+  /* v5.1 controls: reports, anomaly, walk-forward, optimiser, curve, providers */
+  async function download(path, fallbackName) {
+    const res = await fetch(path, { headers: { Authorization: "Bearer " + S.token } });
+    if (!res.ok) throw new Error("download failed (" + res.status + ")");
+    const blob = await res.blob(); const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = fallbackName; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  $("cgtBtn").addEventListener("click", async () => {
+    try { const y = $("cgtYear").value; show("cgtResult", await api("GET", "/api/v1/reports/cgt" + (y ? "?tax_year=" + encodeURIComponent(y) : ""))); }
+    catch (e) { show("cgtResult", "Error: " + e.message); }
+  });
+  $("tearsheetBtn").addEventListener("click", async () => { try { await download("/api/v1/reports/tearsheet.pdf", "financial-system-tearsheet.pdf"); toast("PDF tear sheet downloaded", "ok"); } catch (e) { toast(e.message, "error"); } });
+  $("exportTextBtn").addEventListener("click", async () => { try { await download("/api/v1/ledger/export.txt", "financial-system-ledger.txt"); toast("Text ledger downloaded", "ok"); } catch (e) { toast(e.message, "error"); } });
+  $("anomBtn").addEventListener("click", async () => {
+    try { show("anomResult", await api("POST", "/api/v1/risk/anomaly-check", { amount_minor: parseInt($("anomAmount").value, 10), symbol: $("anomSym").value })); }
+    catch (e) { show("anomResult", "Error: " + e.message); }
+  });
+  $("wfBtn").addEventListener("click", async () => {
+    try { show("wfResult", await api("POST", "/api/v1/ai/walk-forward", { strategy: $("wfStrategy").value, symbol: $("wfSymbol").value, days: parseInt($("wfDays").value, 10), folds: 3 })); }
+    catch (e) { show("wfResult", "Error: " + e.message); }
+  });
+  $("sentBtn").addEventListener("click", async () => {
+    try { const texts = $("sentText").value.split("\n").map((x) => x.trim()).filter(Boolean); show("sentResult", await api("POST", "/api/v1/ai/sentiment", { texts })); }
+    catch (e) { show("sentResult", "Error: " + e.message); }
+  });
+  $("chainBtn").addEventListener("click", async () => {
+    try { show("aiCalcResult", await api("POST", "/api/v1/analytics/option-chain", { spot: parseFloat($("chSpot").value), t_years: parseFloat($("chT").value), rate_pct: parseFloat($("chRate").value), vol_pct: parseFloat($("chVol").value), count: 3 })); }
+    catch (e) { show("aiCalcResult", "Error: " + e.message); }
+  });
+  $("fimcBtn").addEventListener("click", async () => {
+    try { show("aiCalcResult", await api("POST", "/api/v1/analytics/fire-montecarlo", { current_minor: parseInt($("fireCurrent").value, 10), monthly_contribution_minor: parseInt($("fireMonthly").value, 10), annual_spend_minor: parseInt($("fireSpend").value, 10), annual_return_pct: parseFloat($("fireReturn").value), withdrawal_rate_pct: parseFloat($("fireRate").value), years: 25, runs: 500, seed: 42 })); }
+    catch (e) { show("aiCalcResult", "Error: " + e.message); }
+  });
+  $("optBtn").addEventListener("click", async () => {
+    try { show("optResult", await api("GET", "/api/v1/analytics/optimize?method=" + encodeURIComponent($("optMethod").value))); }
+    catch (e) { show("optResult", "Error: " + e.message); }
+  });
+  $("curveBtn").addEventListener("click", async () => {
+    try { let instruments; try { instruments = JSON.parse($("curveInputs").value); } catch (e) { throw new Error("Instruments must be valid JSON"); } show("curveResult", await api("POST", "/api/v1/analytics/yield-curve", { instruments })); }
+    catch (e) { show("curveResult", "Error: " + e.message); }
+  });
+  $("provBtn").addEventListener("click", async () => {
+    try { const body = { provider: $("provSel").value }; if ($("provBase").value) body.base_url = $("provBase").value; show("opsResult", await api("PUT", "/api/v1/market/provider", body)); }
+    catch (e) { show("opsResult", "Error: " + e.message); }
+  });
+  $("vaultBtn").addEventListener("click", async () => {
+    try { show("opsResult", await api("PUT", "/api/v1/vault/keys/" + encodeURIComponent($("vaultProv").value || "binance"), { api_key: $("vaultKey").value, api_secret: $("vaultSecret").value })); $("vaultKey").value = ""; $("vaultSecret").value = ""; }
+    catch (e) { show("opsResult", "Error: " + e.message); }
   });
 
   if (S.token) {

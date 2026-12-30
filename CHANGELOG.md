@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.2.0 — 2026-12-30
+
+UI + contract sync for the blocker-removal pass.
+
+### Added
+- Dashboard exposes v5.1 capabilities: Ledger **Reports & exports** (CGT report, PDF tear-sheet download, text-ledger download), Risk **Anomaly check**, AI **Walk-forward + sentiment**, AI **Option chain + Monte-Carlo FIRE**, Analytics **Portfolio optimiser (4 methods)**, **Yield curve bootstrapper**, **Provider switch + vault key storage**.
+- OpenAPI 3.1 expanded to 136 paths covering every v5.1 endpoint (/orders/{id} PUT, /ledger pending/chain/query/text/import, /ledger-rules, /reports/cgt, /reports/tearsheet.pdf, notifications, webhooks, vault, providers, DeFi, FIX/ISO 20022, optimisers, curve, option chain, FIRE MC, walk-forward, market-making, sentiment, anomaly, live-adapter, /ws, /metrics).
+- Knowledge rebuilt: 1015 building blocks, 5,894 edges, verification PASS.
+
 ## 5.1.0 — 2026-12-30
 
 Blocker-removal pass: 29 of 30 backlog items implemented or made configurable; 4 environment-blocked items documented honestly.

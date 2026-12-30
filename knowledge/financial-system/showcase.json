@@ -8,12 +8,12 @@
   "SRC": 67,
   "DOC": 0,
   "RES": 0,
-  "KNW": 170,
-  "BLK": 1007,
+  "KNW": 177,
+  "BLK": 1015,
   "REQ": 217,
   "CAP": 102,
   "FTR": 0,
-  "FNC": 395,
+  "FNC": 396,
   "MEC": 0,
   "ARC": 30,
   "SYS": 0,
@@ -55,7 +55,7 @@
   "WPK": 3,
   "VRF": 1,
   "LRN": 0,
-  "REL": 5856
+  "REL": 5896
  },
  "block_ids": [
   "BLK-000001",
@@ -1064,7 +1064,15 @@
   "BLK-001004",
   "BLK-001005",
   "BLK-001006",
-  "BLK-001007"
+  "BLK-001007",
+  "BLK-001008",
+  "BLK-001009",
+  "BLK-001010",
+  "BLK-001011",
+  "BLK-001012",
+  "BLK-001013",
+  "BLK-001014",
+  "BLK-001015"
  ],
  "requirement_ids": [
   "REQ-000001",
@@ -1634,16 +1642,16 @@
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 1007,
-   "denominator": 1007,
+   "numerator": 1015,
+   "denominator": 1015,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 1007,
-   "denominator": 1007,
+   "numerator": 1015,
+   "denominator": 1015,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",

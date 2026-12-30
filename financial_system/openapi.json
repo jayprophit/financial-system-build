@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Financial System Build API",
-  "version": "5.0.0",
+  "version": "5.2.0",
   "description": "Genesis Financial Intelligence System working slice. LIVE trading is disabled by default, no live exchange adapter is connected, and market data is simulated. Nothing here is a guarantee of returns."
  },
  "servers": [
@@ -346,6 +346,9 @@
    }
   },
   "/api/v1/orders/{id}": {
+   "put": {
+    "summary": "Cancel/replace: modify an open order (qty, prices, TIF)"
+   },
    "get": {
     "summary": "Order detail"
    }
@@ -697,12 +700,244 @@
   },
   "/api/v1/ledger/dividend": {
    "post": {
-    "summary": "Post idempotent dividend income to the ledger (trader+)"
+    "summary": "Post idempotent dividend income"
    }
   },
   "/api/v1/reports/export": {
    "get": {
     "summary": "CSV export: orders, positions, trial-balance, snapshots, journal"
+   }
+  },
+  "/api/v1/journal-entries/{id}/commit": {
+   "post": {
+    "summary": "Commit a pending (two-phase) entry"
+   }
+  },
+  "/api/v1/journal-entries/{id}/void": {
+   "post": {
+    "summary": "Void a pending entry"
+   }
+  },
+  "/api/v1/ledger/pending/expire": {
+   "post": {
+    "summary": "Void expired pending entries"
+   }
+  },
+  "/api/v1/ledger/chains": {
+   "post": {
+    "summary": "Post an atomic linked chain of entries"
+   }
+  },
+  "/api/v1/ledger/chains/{id}": {
+   "get": {
+    "summary": "Get a chain with its entries"
+   }
+  },
+  "/api/v1/ledger/query": {
+   "post": {
+    "summary": "Query entries by account/amount/description/tag/status"
+   }
+  },
+  "/api/v1/ledger/export.txt": {
+   "get": {
+    "summary": "Plain-text ledger export"
+   }
+  },
+  "/api/v1/ledger/import-text": {
+   "post": {
+    "summary": "Import plain-text ledger entries"
+   }
+  },
+  "/api/v1/ledger/import-statement": {
+   "post": {
+    "summary": "Import CSV/OFX/QIF statement transactions (optional posting)"
+   }
+  },
+  "/api/v1/ledger-rules": {
+   "get": {
+    "summary": "List ledger tagging rules"
+   },
+   "post": {
+    "summary": "Create a ledger rule (trader+)"
+   }
+  },
+  "/api/v1/ledger-rules/{id}": {
+   "delete": {
+    "summary": "Delete ledger rule"
+   }
+  },
+  "/api/v1/ledger-rules/apply": {
+   "post": {
+    "summary": "Re-apply rules to existing entries"
+   }
+  },
+  "/api/v1/reports/cgt": {
+   "get": {
+    "summary": "UK-style CGT report (same-day, 30-day B&B, Section 104 pool)"
+   }
+  },
+  "/api/v1/reports/tearsheet.pdf": {
+   "get": {
+    "summary": "PDF tear sheet"
+   }
+  },
+  "/api/v1/notifications": {
+   "get": {
+    "summary": "In-app notifications"
+   }
+  },
+  "/api/v1/notifications/read": {
+   "post": {
+    "summary": "Mark notifications read"
+   }
+  },
+  "/api/v1/notifications/test": {
+   "post": {
+    "summary": "Create a test notification"
+   }
+  },
+  "/api/v1/notify/email": {
+   "post": {
+    "summary": "Send email (SMTP env required)"
+   }
+  },
+  "/api/v1/notify/telegram": {
+   "post": {
+    "summary": "Send Telegram message (token env required)"
+   }
+  },
+  "/api/v1/webhooks": {
+   "get": {
+    "summary": "List webhooks"
+   },
+   "post": {
+    "summary": "Create signed webhook"
+   }
+  },
+  "/api/v1/webhooks/{id}": {
+   "delete": {
+    "summary": "Delete webhook"
+   }
+  },
+  "/api/v1/webhooks/dispatch": {
+   "post": {
+    "summary": "Deliver pending outbox events with HMAC signatures"
+   }
+  },
+  "/api/v1/webhooks/emit": {
+   "post": {
+    "summary": "Emit an event to the outbox"
+   }
+  },
+  "/api/v1/webhooks/outbox": {
+   "get": {
+    "summary": "List outbox events"
+   }
+  },
+  "/api/v1/vault/keys": {
+   "get": {
+    "summary": "List provider key versions (metadata only)"
+   }
+  },
+  "/api/v1/vault/keys/{provider}": {
+   "put": {
+    "summary": "Store/rotate provider API key (admin)"
+   }
+  },
+  "/api/v1/vault/keys/{provider}/rotate": {
+   "post": {
+    "summary": "Rotate provider key"
+   }
+  },
+  "/api/v1/market/provider": {
+   "get": {
+    "summary": "Current market data provider"
+   },
+   "put": {
+    "summary": "Select market provider (admin)"
+   }
+  },
+  "/api/v1/market/ticker/{symbol}": {
+   "get": {
+    "summary": "Ticker from the selected provider"
+   }
+  },
+  "/api/v1/defi/balance": {
+   "post": {
+    "summary": "Read-only Ethereum/ERC-20 balance via JSON-RPC"
+   }
+  },
+  "/api/v1/messages/fix/order": {
+   "post": {
+    "summary": "Build FIX 4.4 NewOrderSingle"
+   }
+  },
+  "/api/v1/messages/fix/exec-report": {
+   "post": {
+    "summary": "Build FIX 4.4 ExecutionReport"
+   }
+  },
+  "/api/v1/messages/iso20022/pain001": {
+   "post": {
+    "summary": "Build ISO 20022 pain.001 XML"
+   }
+  },
+  "/api/v1/analytics/optimize": {
+   "get": {
+    "summary": "Portfolio optimisation proposal (inverse_vol/min_variance/max_sharpe/hrp)"
+   },
+   "post": {
+    "summary": "Portfolio optimisation proposal"
+   }
+  },
+  "/api/v1/analytics/yield-curve": {
+   "post": {
+    "summary": "Bootstrap zero curve from deposits/par bonds (+ optional bond price)"
+   }
+  },
+  "/api/v1/analytics/option-chain": {
+   "post": {
+    "summary": "Option chain: Black-Scholes + American binomial"
+   }
+  },
+  "/api/v1/analytics/fire-montecarlo": {
+   "post": {
+    "summary": "Seeded Monte-Carlo FIRE projection"
+   }
+  },
+  "/api/v1/ai/walk-forward": {
+   "post": {
+    "summary": "Walk-forward optimisation"
+   }
+  },
+  "/api/v1/ai/backtests/market-making": {
+   "post": {
+    "summary": "Toy simulated market-making backtest"
+   }
+  },
+  "/api/v1/ai/sentiment": {
+   "post": {
+    "summary": "Lexicon sentiment scoring"
+   }
+  },
+  "/api/v1/risk/anomaly-check": {
+   "post": {
+    "summary": "Deterministic anomaly score"
+   }
+  },
+  "/api/v1/system/live-adapter": {
+   "put": {
+    "summary": "Select live adapter (null | binance_spot, admin)"
+   }
+  },
+  "/ws": {
+   "get": {
+    "summary": "WebSocket event stream (hello, order.filled, alert.created)"
+   }
+  },
+  "/metrics": {
+   "get": {
+    "summary": "Prometheus metrics text (public)"
    }
   }
  }

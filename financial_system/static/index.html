@@ -204,6 +204,15 @@
             <pre id="reconResult" class="outlet hidden"></pre>
           </div>
           <div class="card glass span-2"><div class="card-head"><h3>Journal entries</h3></div><div id="entries" class="scroll-x"></div></div>
+          <div class="card glass span-3"><div class="card-head"><h3>Reports &amp; exports</h3><span class="tag">PDF · CGT · text ledger</span></div>
+            <div class="row gap wrap">
+              <label class="field" style="margin:0"><span>Tax year</span><input id="cgtYear" placeholder="2026/27" style="width:120px"></label>
+              <button id="cgtBtn" class="btn secondary tiny" type="button">CGT report</button>
+              <button id="tearsheetBtn" class="btn secondary tiny" type="button">Download PDF tear sheet</button>
+              <button id="exportTextBtn" class="btn secondary tiny" type="button">Download text ledger</button>
+            </div>
+            <pre id="cgtResult" class="outlet hidden"></pre>
+          </div>
         </div>
       </section>
 
@@ -262,6 +271,14 @@
             </div>
             <button id="evalProtectBtn" class="btn secondary">Evaluate protections (paper)</button>
             <pre id="protectResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Anomaly check</h3><span class="tag">deterministic score</span></div>
+            <div class="grid2">
+              <label class="field"><span>Amount (minor)</span><input id="anomAmount" type="number" value="500000"></label>
+              <label class="field"><span>Symbol (optional)</span><select id="anomSym"></select></label>
+            </div>
+            <button id="anomBtn" class="btn secondary" type="button">Score transaction</button>
+            <pre id="anomResult" class="outlet hidden"></pre>
+          </div>
           <div class="card glass span-2"><div class="card-head"><h3>Alerts</h3></div><div id="alerts" class="scroll-x"></div></div>
         </div>
       </section>
@@ -304,6 +321,29 @@
             </div>
             <button id="aiBacktestBtn" class="btn primary">Run backtest</button>
             <pre id="aiBacktestResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Walk-forward &amp; sentiment</h3></div>
+            <div class="grid2">
+              <label class="field"><span>Strategy</span><select id="wfStrategy"><option value="momentum">momentum</option><option value="mean_reversion">mean_reversion</option></select></label>
+              <label class="field"><span>Symbol</span><select id="wfSymbol"></select></label>
+              <label class="field"><span>Days</span><input id="wfDays" type="number" value="240"></label>
+              <label class="field"><span>&nbsp;</span><button id="wfBtn" class="btn primary block" type="button">Run walk-forward</button></label>
+            </div>
+            <pre id="wfResult" class="outlet hidden"></pre>
+            <label class="field" style="margin-top:8px"><span>Headlines for sentiment (one per line)</span><textarea id="sentText" rows="2">profits surge to record high</textarea></label>
+            <button id="sentBtn" class="btn secondary" type="button">Score sentiment</button>
+            <pre id="sentResult" class="outlet hidden"></pre>
+          </div>
+          <div class="card glass span-2"><div class="card-head"><h3>Option chain &amp; Monte-Carlo FIRE</h3></div>
+            <div class="grid4">
+              <label class="field"><span>Spot</span><input id="chSpot" type="number" value="100"></label>
+              <label class="field"><span>Years</span><input id="chT" type="number" step="any" value="1"></label>
+              <label class="field"><span>Rate %</span><input id="chRate" type="number" step="any" value="5"></label>
+              <label class="field"><span>Vol %</span><input id="chVol" type="number" step="any" value="20"></label>
+            </div>
+            <div class="row gap wrap"><button id="chainBtn" class="btn secondary" type="button">Option chain (BS + American)</button>
+              <button id="fimcBtn" class="btn secondary" type="button">Monte-Carlo FIRE (seed 42)</button></div>
+            <pre id="aiCalcResult" class="outlet hidden"></pre>
+          </div>
           <div class="card glass span-3"><div class="card-head"><h3>AI proposals</h3><span class="muted small">Approve → Execute (through risk &amp; policy gates as proposed_by=ai)</span></div><div id="aiProposals" class="scroll-x"></div></div>
           <div class="card glass span-3"><div class="card-head"><h3>Model registry</h3></div><div id="aiModels" class="scroll-x"></div></div>
           <div class="card glass"><div class="card-head"><h3>Ask the analysed chat-feed documents</h3><span class="tag">extractive · citations</span></div>
@@ -427,6 +467,31 @@
               </select></label>
               <label class="field"><span>&nbsp;</span><button id="exportBtn" class="btn primary block">Download CSV</button></label>
             </div></div>
+          <div class="card glass"><div class="card-head"><h3>Portfolio optimiser</h3><span class="tag">proposal only</span></div>
+            <div class="grid2">
+              <label class="field"><span>Method</span><select id="optMethod">
+                <option value="inverse_vol">inverse_vol</option><option value="min_variance">min_variance</option>
+                <option value="max_sharpe">max_sharpe</option><option value="hrp">hrp</option></select></label>
+              <label class="field"><span>&nbsp;</span><button id="optBtn" class="btn primary block" type="button">Optimise</button></label>
+            </div>
+            <pre id="optResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Yield curve</h3><span class="tag">deposit + par bootstrap</span></div>
+            <label class="field"><span>Instruments JSON</span><textarea id="curveInputs" rows="2">[{"type":"deposit","years":1,"rate_pct":4.0},{"type":"par","years":2,"rate_pct":4.5},{"type":"par","years":5,"rate_pct":5.0}]</textarea></label>
+            <button id="curveBtn" class="btn primary" type="button">Bootstrap curve</button>
+            <pre id="curveResult" class="outlet hidden"></pre></div>
+          <div class="card glass"><div class="card-head"><h3>Providers &amp; vault</h3></div>
+            <div class="grid2">
+              <label class="field"><span>Market provider</span><select id="provSel"><option value="simulated">simulated</option><option value="binance_public">binance_public (public HTTP)</option></select></label>
+              <label class="field"><span>Base URL (optional)</span><input id="provBase" placeholder="optional base URL"></label>
+            </div>
+            <button id="provBtn" class="btn secondary" type="button">Set provider (admin)</button>
+            <div class="grid4" style="margin-top:8px">
+              <label class="field"><span>Vault provider</span><input id="vaultProv" value="binance"></label>
+              <label class="field"><span>API key</span><input id="vaultKey" placeholder="api key"></label>
+              <label class="field"><span>API secret</span><input id="vaultSecret" type="password" placeholder="secret"></label>
+              <label class="field"><span>&nbsp;</span><button id="vaultBtn" class="btn secondary block" type="button">Store key (admin)</button></label>
+            </div>
+            <pre id="opsResult" class="outlet hidden"></pre></div>
         </div>
       </section>
 
