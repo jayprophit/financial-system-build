@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.3.2 — 2026-12-30
+
+- README: documented /metrics, /ws, backup and demo-tour snippets; exact edge count (5,899).
+
 ## 5.3.1 — 2026-12-30
 
 - Added `scripts/demo_tour.py` (guided 11-step walkthrough over the in-process API: login, journal, paper order, AI proposal with human approval, snapshot, performance, CGT, alert rule, PDF tear sheet, audit verification) and a CI step running it.

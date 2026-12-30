@@ -174,7 +174,17 @@ python3 -m ekae --root knowledge-store status
 16. **AI proposes only**: every AI proposal carries rationale, regime, confidence, citations and deterministic risk + policy previews; nothing executes without human approval; execution is submitted as `proposed_by="ai"` and still passes the risk and policy gates; AI live proposals need an admin and remain refused while no live adapter is connected.
 17. The AI cannot change limits, modes, promotion gates or model status; only an admin promotes a champion model; the first model per name bootstraps as champion so predictions exist.
 
-### Honest limitations (by design)
+#### Realtime, metrics and ops snippets
+
+```bash
+curl -s localhost:8080/metrics | grep financial_system_        # Prometheus text (public, no sensitive data)
+curl -s localhost:8080/api/v1/health | python3 -m json.tool    # liveness + honest capability flags
+python3 -m financial_system backup --db data/financial.db --out backups/fin.db
+python3 scripts/demo_tour.py                                   # in-process guided tour (no server)
+# WebSocket: GET /ws (Upgrade: websocket) → hello frame, then JSON events (order.filled, alert.created)
+```
+
+## Honest limitations (by design)
 
 - **Market data is simulated.** Prices, FX rates, fees and slippage are deterministic reference values for paper mode and tests — not live market facts.
 - **No live trading.** LIVE is gated end-to-end and the full `ExchangeAdapter` contract (11 methods) is defined, but the production adapter is `NullExchangeAdapter`; any live order is rejected with `live_not_connected`. `SimulatedExchangeAdapter` exists only for offline contract tests and labels everything simulated.
@@ -261,7 +271,7 @@ sources/ + financial_system/ + registries/legacy-financial-requirements.json
    → extract requirements, controls, risks, constraints, decisions, code symbols
    → classify evidence (code = EXISTING_IMPLEMENTATION, never VERIFIED)
    → register 1016 atomic building blocks + 217 requirements (205 source-defined, 6 proposed, 5 legacy FIN ids)
-   → map 40 architecture layers, build 5,900 typed relationships
+   → map 40 architecture layers, build 5,899 typed relationships
    → traceability matrix + gap analysis + 205 specifications + 3 work packages
    → verification: PASS (9/9 integrity checks)
    → curated excerpt committed in knowledge/financial-system/
