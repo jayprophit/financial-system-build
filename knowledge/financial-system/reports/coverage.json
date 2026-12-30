@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T04:15:45Z",
+ "generated_at": "2026-12-30T04:24:34Z",
  "metrics": {
   "source_ingestion_coverage": {
    "numerator": 66,
@@ -18,16 +18,16 @@
    "method": "parsed sources that produced at least one registered building block / parsed sources"
   },
   "registration_coverage": {
-   "numerator": 1015,
-   "denominator": 1015,
+   "numerator": 1016,
+   "denominator": 1016,
    "unit": "items",
    "percent": 100.0,
    "scope": "extracted candidate items registered as canonical building blocks",
    "method": "canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately)"
   },
   "architecture_mapping_coverage": {
-   "numerator": 1015,
-   "denominator": 1015,
+   "numerator": 1016,
+   "denominator": 1016,
    "unit": "items",
    "percent": 100.0,
    "scope": "all building blocks",
@@ -133,9 +133,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000011__instrument-map.xlsx",
      "extraction_path": "extracted/SRC-000011.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -180,9 +180,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000015____init__.py",
      "extraction_path": "extracted/SRC-000015.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -227,9 +227,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000047____init__.py",
      "extraction_path": "extracted/SRC-000047.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -274,9 +274,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000057__001_init.sql",
      "extraction_path": "extracted/SRC-000057.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -321,9 +321,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000058__002_fullstack.sql",
      "extraction_path": "extracted/SRC-000058.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -368,9 +368,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000059__003_risk_mfa.sql",
      "extraction_path": "extracted/SRC-000059.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -415,9 +415,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000060__004_ai.sql",
      "extraction_path": "extracted/SRC-000060.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -462,9 +462,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000061__005_dashboard.sql",
      "extraction_path": "extracted/SRC-000061.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -509,9 +509,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000062__006_benchmark.sql",
      "extraction_path": "extracted/SRC-000062.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -556,9 +556,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000063__007_blockers.sql",
      "extraction_path": "extracted/SRC-000063.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -603,9 +603,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000066__styles.css",
      "extraction_path": "extracted/SRC-000066.txt",
-     "ingested_at": "2026-12-30T04:15:43Z",
+     "ingested_at": "2026-12-30T04:24:32Z",
      "runs": [
-      "2026-12-30T04:15:43Z"
+      "2026-12-30T04:24:32Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -614,7 +614,7 @@
      }
     }
    ],
-   "building_blocks": 1015,
+   "building_blocks": 1016,
    "requirements": 217,
    "source_defined_requirements": 205,
    "proposed_requirements": 6,
@@ -626,7 +626,7 @@
     "CAP": 102,
     "FTR": 0,
     "MEC": 0,
-    "FNC": 396,
+    "FNC": 397,
     "CMP": 24,
     "MOD": 0,
     "SVC": 0,

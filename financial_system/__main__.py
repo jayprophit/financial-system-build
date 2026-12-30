@@ -39,6 +39,26 @@ def cmd_init_admin(args) -> int:
     return 0
 
 
+def _seed_demo_extras(conn) -> None:
+    """Create a demo strategy, alert rule, snapshot and notification so every
+    dashboard tab has content immediately (idempotent, simulated data only)."""
+    try:
+        from .portfolio import PortfolioService
+        from .strategy import StrategyService
+        from .alerts import create_rule, list_rules
+        from .notify import notify
+        PortfolioService(conn).take_snapshot("seed", "admin@example.test")
+        admin_s = {"id": 1, "email": "admin@example.test", "role": "admin"}
+        if not conn.execute("SELECT 1 FROM strategies WHERE name = 'btc-dca-demo'").fetchone():
+            StrategyService(conn).create(admin_s, "btc-dca-demo", "dca", {"symbol": "BTC", "daily_minor": 100, "days": 90})
+        if not list_rules(conn):
+            create_rule(conn, admin_s, "BTC price watch", "price_above", "BTC", 100)
+        if not conn.execute("SELECT 1 FROM notifications WHERE title = 'Demo data seeded'").fetchone():
+            notify(conn, "admin@example.test", "Demo data seeded", "Simulated demo strategy, alert rule, snapshot and notification created.", "info")
+    except Exception:  # noqa: BLE001 - demo seeding must never break the CLI
+        pass
+
+
 def cmd_seed_demo(args) -> int:
     conn = init_db(args.db)
     try:
@@ -64,6 +84,7 @@ def cmd_seed_demo(args) -> int:
     except ApiError as exc:
         if exc.code != "reference_conflict":
             raise
+    _seed_demo_extras(conn)
     print(json.dumps({"seeded": True, "db": args.db, "accounts": ["admin@example.test", "trader@example.test", "viewer@example.test"]}))
     _ = session
     conn.close()
@@ -107,7 +128,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--password", required=True)
     sp.set_defaults(func=cmd_init_admin)
 
-    sp = sub.add_parser("seed-demo", help="seed demo users and an opening balance (simulated data)")
+    sp = sub.add_parser("seed-demo", help="seed demo users, opening balance and demo strategy/rule/snapshot/notification (simulated)")
     sp.add_argument("--db", default="data/financial.db")
     sp.set_defaults(func=cmd_seed_demo)
 

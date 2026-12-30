@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.3.0 — 2026-12-30
+
+- `seed-demo` now seeds a demo strategy (`btc-dca-demo`), alert rule, equity snapshot and notification (idempotent, simulated) so every dashboard tab has content immediately.
+- CI smoke-checks `/metrics`; USER_GUIDE documents v5.1/v5.2 UI additions; knowledge rebuilt (1016 blocks, verification PASS).
+
 ## 5.2.0 — 2026-12-30
 
 UI + contract sync for the blocker-removal pass.

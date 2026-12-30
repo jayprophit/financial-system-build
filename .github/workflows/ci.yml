@@ -55,6 +55,8 @@ jobs:
           assert json.loads(body)["ready"] is True
           status, headers, body = app.handle("GET", "/api/v1/openapi.json", {}, b"")
           assert status == 200 and json.loads(body)["openapi"] == "3.1.0"
+          status, headers, body = app.handle("GET", "/metrics", {}, b"")
+          assert status == 200 and b"financial_system_requests_total" in body
           print("health:", data)
           PY
 

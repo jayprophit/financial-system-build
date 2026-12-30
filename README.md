@@ -17,7 +17,7 @@ Everything here is **pure Python standard library** (SQLite + `http.server`), ru
 | **Data sources** | The requirement corpus: the Genesis financial-intelligence handoff and conversation, a derived financial-system specification, accounting controls, risk-limit table, engine config, test plan, DOCX/XLSX/PDF/PNG fixtures | `sources/` |
 | **Legacy requirements** | Existing `FIN-0001 … FIN-0005` identifiers (double-entry ledger, deterministic risk gate, AI-proposes-only policy, promotion gate, emergency stop) reconciled without renumbering, with implementation references | `registries/legacy-financial-requirements.json` |
 | **Knowledge engine** | The Universal Document-to-Architecture Protocol pipeline: ingestion with provenance, extraction, evidence classification, atomic building blocks, 50 registries, 40-layer mapping, relationship graph, traceability matrix, gap analysis, specs, work packages, verification, exports | `ekae/` |
-| **Curated knowledge build** | Output of the pipeline over the finance corpus, AI blueprint, benchmark synthesis and code: coverage report, traceability matrix, verification report, specifications, work packages, 1015 building blocks, 217 requirements | `knowledge/financial-system/` |
+| **Curated knowledge build** | Output of the pipeline over the finance corpus, AI blueprint, benchmark synthesis and code: coverage report, traceability matrix, verification report, specifications, work packages, 1016 building blocks, 217 requirements | `knowledge/financial-system/` |
 | **Financial system app** | The working slice: multi-currency double-entry ledger, deterministic risk engine, policy engine, paper trading with simulated fills, portfolio valuation, FX, yield projection, DCA backtest, hash-chained audit trail, versioned REST API, web dashboard | `financial_system/` |
 | **AI Intelligence layer** | Deterministic stdlib AI system built from `sources/ai-intelligence-blueprint.md` (derived from the analysed chat feeds): features, regime/anomaly detection, reproducible logistic model with champion/challenger registry, realistic backtester with bias guards, VaR/CVaR forecast, FIFO attribution, inverse-vol allocation proposal, extractive document retrieval with citations, **AI proposals that require human approval and pass the risk & policy gates** | `financial_system/ai/`, dashboard **AI** tab |
 | **Tests** | 59 knowledge-engine tests + 144 full-stack financial-system tests (real HTTP server, SQLite, migrations, ledger invariants, risk/policy gates, circuit breaker, protections, MFA, governance, reconciliation, strategies/backtests, admin/RBAC, alerts, audit tamper detection, adapters contract, backup/restore, AI engine, equity snapshots + performance, dashboard widgets, rich UI, advanced orders/TIF, bond/option/risk analytics, stress, FIRE, screener, alert rules, exports) | `tests/`, `tests_app/` |
@@ -258,8 +258,8 @@ sources/ + financial_system/ + registries/legacy-financial-requirements.json
    → ingest (67 sources: md, csv, yaml, docx, xlsx, pdf, png, py, sql) with provenance & checksums
    → extract requirements, controls, risks, constraints, decisions, code symbols
    → classify evidence (code = EXISTING_IMPLEMENTATION, never VERIFIED)
-   → register 1015 atomic building blocks + 217 requirements (205 source-defined, 6 proposed, 5 legacy FIN ids)
-   → map 40 architecture layers, build 5,894 typed relationships
+   → register 1016 atomic building blocks + 217 requirements (205 source-defined, 6 proposed, 5 legacy FIN ids)
+   → map 40 architecture layers, build 5,900 typed relationships
    → traceability matrix + gap analysis + 205 specifications + 3 work packages
    → verification: PASS (9/9 integrity checks)
    → curated excerpt committed in knowledge/financial-system/

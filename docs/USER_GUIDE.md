@@ -36,6 +36,14 @@ The Dashboard is an executive overview built from live API data:
 - **Analytics tab**: simulated **order book**; **bond pricer** (clean/dirty price, accrued interest, YTM solver from a price, Macaulay/modified duration, convexity, DV01); **option pricer** (Black-Scholes call/put greeks + implied volatility from a market price); **risk analytics** (correlation matrix, portfolio VaR95/99/CVaR95, Kelly fraction and risk of ruin); **stress test** scenarios; **FIRE projection**; **feature screener**; **alert rules** (price above/below, drawdown %, VaR %) with evaluation; **dividend posting** to the ledger; **CSV export** (orders, positions, trial balance, snapshots, journal).
 - Benchmark evidence and the honest backlog live in `benchmarks/` (see `benchmarks/COMPETITIVE_BENCHMARK.md`).
 
+## v5.1/v5.2 additions in the UI
+
+- **Ledger → Reports & exports**: CGT report (tax year e.g. `2026/27`), **PDF tear sheet** download, **plain-text ledger** download.
+- **Risk → Anomaly check**: score an amount (and optional symbol) against ledger history and order velocity.
+- **AI tab**: **walk-forward** optimisation (momentum / mean-reversion), **sentiment** scoring (headlines, one per line), **option chain** (Black-Scholes + American binomial), **Monte-Carlo FIRE** (seeded, deterministic).
+- **Analytics tab**: **portfolio optimiser** (`inverse_vol`, `min_variance`, `max_sharpe`, `hrp`), **yield-curve** bootstrap (JSON list of deposit/par instruments), **market-provider switch** (`simulated` / `binance_public`), **provider key vault** store/rotate (admin; requires `FIN_MASTER_KEY`).
+- `python3 -m financial_system seed-demo` also creates a demo strategy, alert rule, snapshot and notification so each tab has data immediately.
+
 ## Tabs
 
 - **Dashboard** — portfolio valuation (simulated prices), equity, P&L, service health and readiness, quick refresh and quick emergency stop.
