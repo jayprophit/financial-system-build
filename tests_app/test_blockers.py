@@ -449,24 +449,33 @@ class TestMessagingAnalyticsV51(BugBase):
             req = ("GET /ws HTTP/1.1\r\nHost: 127.0.0.1\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
                    "Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\n\r\n" % key)
             sock.sendall(req.encode())
-            resp = sock.recv(4096).decode("latin-1")
+            raw0 = b""
+            sock.settimeout(3)
+            while b"\r\n\r\n" not in raw0:
+                raw0 += sock.recv(4096)
+            head, _, buf = raw0.partition(b"\r\n\r\n")
+            resp = head.decode("latin-1")
             self.assertIn("101", resp.splitlines()[0])
             self.assertIn("Sec-WebSocket-Accept", resp)
-            # trigger an alert event
-            from financial_system import ws as wsm
-            wsm.BUS.publish("alert.created", {"test": True})
-            sock.settimeout(3)
-            data = sock.recv(4096)
-            self.assertIn(b"hello", data) if b"hello" in data else None
-            # read remaining frames until event arrives
-            buf = data
-            deadline = 10
-            while b"alert.created" not in buf and deadline > 0:
+            # wait for the server hello frame (subscription registered before hello is sent)
+            for _ in range(20):
+                if b"hello" in buf:
+                    break
                 try:
                     buf += sock.recv(4096)
                 except socket.timeout:
                     break
-                deadline -= 1
+            self.assertIn(b"hello", buf)
+            # trigger an alert event and wait for it
+            from financial_system import ws as wsm
+            wsm.BUS.publish("alert.created", {"test": True})
+            for _ in range(20):
+                if b"alert.created" in buf:
+                    break
+                try:
+                    buf += sock.recv(4096)
+                except socket.timeout:
+                    break
             self.assertIn(b"alert.created", buf)
             sock.close()
             conn.close()
