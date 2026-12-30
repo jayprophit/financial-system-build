@@ -1,6 +1,6 @@
 # Coverage and Progress Report
 
-Generated: 2026-12-30T03:28:42Z
+Generated: 2026-12-30T03:35:06Z
 
 Percentages are shown only where a denominator exists; `unknown` means the denominator is zero or not measurable.
 
@@ -11,7 +11,7 @@ Percentages are shown only where a denominator exists; `unknown` means the denom
 | registration_coverage | 1007/1007 | 100.0% | extracted candidate items registered as canonical building blocks | canonical BLK records / canonical BLK records (candidates skipped as duplicates are reported separately) |
 | architecture_mapping_coverage | 1007/1007 | 100.0% | all building blocks | blocks mapped to at least one of the 40 protocol architecture layers / all blocks |
 | architecture_layer_breadth | 30/40 | 75.0% | 40 protocol architecture layers | layers referenced by at least one block / 40 layers |
-| specification_coverage | 200/205 | 97.6% | source-defined (non-proposed) requirements | requirements with a generated specification / source-defined requirements |
+| specification_coverage | 205/205 | 100.0% | source-defined (non-proposed) requirements | requirements with a generated specification / source-defined requirements |
 | implementation_coverage | 5/205 | 2.4% | source-defined requirements | requirements with a linked implementation reference or IMPLEMENTS/SATISFIES edge / source-defined requirements |
 | integration_coverage | 0/205 | 0.0% | source-defined requirements | requirements whose lifecycle is INTEGRATED or later / source-defined requirements |
 | testing_coverage | 0/205 | 0.0% | source-defined requirements | requirements linked to an executed test result / source-defined requirements |

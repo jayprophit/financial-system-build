@@ -260,7 +260,7 @@ sources/ + financial_system/ + registries/legacy-financial-requirements.json
    → classify evidence (code = EXISTING_IMPLEMENTATION, never VERIFIED)
    → register 1007 atomic building blocks + 217 requirements (205 source-defined, 6 proposed, 5 legacy FIN ids)
    → map 40 architecture layers, build 5,854 typed relationships
-   → traceability matrix + gap analysis + 179 specifications + 3 work packages
+   → traceability matrix + gap analysis + 205 specifications + 3 work packages
    → verification: PASS (9/9 integrity checks)
    → curated excerpt committed in knowledge/financial-system/
 ```

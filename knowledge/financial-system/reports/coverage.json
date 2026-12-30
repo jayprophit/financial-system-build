@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T03:28:42Z",
+ "generated_at": "2026-12-30T03:35:06Z",
  "metrics": {
   "source_ingestion_coverage": {
    "numerator": 66,
@@ -42,10 +42,10 @@
    "method": "layers referenced by at least one block / 40 layers"
   },
   "specification_coverage": {
-   "numerator": 200,
+   "numerator": 205,
    "denominator": 205,
    "unit": "items",
-   "percent": 97.6,
+   "percent": 100.0,
    "scope": "source-defined (non-proposed) requirements",
    "method": "requirements with a generated specification / source-defined requirements"
   },
@@ -133,9 +133,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000011__instrument-map.xlsx",
      "extraction_path": "extracted/SRC-000011.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -180,9 +180,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000015____init__.py",
      "extraction_path": "extracted/SRC-000015.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -227,9 +227,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000047____init__.py",
      "extraction_path": "extracted/SRC-000047.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -274,9 +274,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000057__001_init.sql",
      "extraction_path": "extracted/SRC-000057.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -321,9 +321,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000058__002_fullstack.sql",
      "extraction_path": "extracted/SRC-000058.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -368,9 +368,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000059__003_risk_mfa.sql",
      "extraction_path": "extracted/SRC-000059.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -415,9 +415,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000060__004_ai.sql",
      "extraction_path": "extracted/SRC-000060.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -462,9 +462,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000061__005_dashboard.sql",
      "extraction_path": "extracted/SRC-000061.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -509,9 +509,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000062__006_benchmark.sql",
      "extraction_path": "extracted/SRC-000062.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -556,9 +556,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000063__007_blockers.sql",
      "extraction_path": "extracted/SRC-000063.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",
@@ -603,9 +603,9 @@
      "supersession_history": [],
      "archived_path": "sources/raw/SRC-000066__styles.css",
      "extraction_path": "extracted/SRC-000066.txt",
-     "ingested_at": "2026-12-30T03:28:40Z",
+     "ingested_at": "2026-12-30T03:35:03Z",
      "runs": [
-      "2026-12-30T03:28:40Z"
+      "2026-12-30T03:35:03Z"
      ],
      "content_ref": {
       "section": "whole file",

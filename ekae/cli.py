@@ -204,7 +204,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("paths", nargs="*")
     sp.add_argument("--project", default="")
     sp.add_argument("--registry", action="append", help="existing registry JSON to reconcile (repeatable)")
-    sp.add_argument("--max-specs", type=int, default=200)
+    sp.add_argument("--max-specs", type=int, default=2000)
     sp.add_argument("--work-packages", type=int, default=0)
     sp.add_argument("--no-export", action="store_true")
     sp.add_argument("--no-verify", action="store_true")

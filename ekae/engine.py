@@ -22,7 +22,7 @@ from .store import Store, now_iso
 
 
 def run(store: Store, paths: Optional[List[str]] = None, project: str = "",
-        external_registries: Optional[List[str]] = None, max_specs: int = 200,
+        external_registries: Optional[List[str]] = None, max_specs: int = 2000,
         max_work_packages: int = 0, do_export: bool = True, do_verify: bool = True,
         checkpoint_label: str = "pipeline run") -> dict:
     summary: dict = {"started_at": now_iso(), "paths": paths or [], "steps": {}}

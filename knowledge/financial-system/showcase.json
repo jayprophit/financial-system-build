@@ -1658,10 +1658,10 @@
    "method": "layers referenced by at least one block / 40 layers"
   },
   "specification_coverage": {
-   "numerator": 200,
+   "numerator": 205,
    "denominator": 205,
    "unit": "items",
-   "percent": 97.6,
+   "percent": 100.0,
    "scope": "source-defined (non-proposed) requirements",
    "method": "requirements with a generated specification / source-defined requirements"
   },
