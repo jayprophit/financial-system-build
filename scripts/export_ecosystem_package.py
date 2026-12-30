@@ -14,11 +14,21 @@ from financial_system import __version__ as app_version  # noqa: E402
 from ekae import __version__ as engine_version, PROTOCOL_VERSION, SCHEMA_VERSION  # noqa: E402
 
 
+def _read_json(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _read_text(*parts):
+    with open(os.path.join(ROOT, *parts), encoding="utf-8") as fh:
+        return fh.read()
+
+
 def main():
-    showcase = json.load(open(os.path.join(ROOT, "knowledge", "financial-system", "showcase.json"), encoding="utf-8"))
-    openapi = json.load(open(os.path.join(ROOT, "financial_system", "openapi.json"), encoding="utf-8"))
-    legacy = json.load(open(os.path.join(ROOT, "registries", "legacy-financial-requirements.json"), encoding="utf-8"))
-    verify_md = open(os.path.join(ROOT, "knowledge", "financial-system", "verification", "verification_report.md"), encoding="utf-8").read()
+    showcase = _read_json("knowledge", "financial-system", "showcase.json")
+    openapi = _read_json("financial_system", "openapi.json")
+    legacy = _read_json("registries", "legacy-financial-requirements.json")
+    verify_md = _read_text("knowledge", "financial-system", "verification", "verification_report.md")
     package = {
         "schema": "ecosystem.knowledge-package/v1",
         "project": "financial-system-build",

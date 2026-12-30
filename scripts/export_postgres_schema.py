@@ -7,7 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MIG = os.path.join(os.path.dirname(HERE), "financial_system", "migrations")
 print("-- Financial System Build - PostgreSQL-flavoured schema (generated, review before use)")
 for path in sorted(glob.glob(os.path.join(MIG, "*.sql"))):
-    sql = open(path, encoding="utf-8").read()
+    with open(path, encoding="utf-8") as fh:
+        sql = fh.read()
     sql = re.sub(r"--[^\n]*", "", sql)
     sql = re.sub(r"PRAGMA[^;]+;", "", sql)
     sql = sql.replace("INTEGER PRIMARY KEY AUTOINCREMENT", "BIGSERIAL PRIMARY KEY")
