@@ -17,10 +17,10 @@ Everything here is **pure Python standard library** (SQLite + `http.server`), ru
 | **Data sources** | The requirement corpus: the Genesis financial-intelligence handoff and conversation, a derived financial-system specification, accounting controls, risk-limit table, engine config, test plan, DOCX/XLSX/PDF/PNG fixtures | `sources/` |
 | **Legacy requirements** | Existing `FIN-0001 … FIN-0005` identifiers (double-entry ledger, deterministic risk gate, AI-proposes-only policy, promotion gate, emergency stop) reconciled without renumbering, with implementation references | `registries/legacy-financial-requirements.json` |
 | **Knowledge engine** | The Universal Document-to-Architecture Protocol pipeline: ingestion with provenance, extraction, evidence classification, atomic building blocks, 50 registries, 40-layer mapping, relationship graph, traceability matrix, gap analysis, specs, work packages, verification, exports | `ekae/` |
-| **Curated knowledge build** | Output of the pipeline over the finance corpus, AI blueprint, benchmark synthesis and code: coverage report, traceability matrix, verification report, specifications, work packages, 872 building blocks, 191 requirements | `knowledge/financial-system/` |
+| **Curated knowledge build** | Output of the pipeline over the finance corpus, AI blueprint, benchmark synthesis and code: coverage report, traceability matrix, verification report, specifications, work packages, 1007 building blocks, 217 requirements | `knowledge/financial-system/` |
 | **Financial system app** | The working slice: multi-currency double-entry ledger, deterministic risk engine, policy engine, paper trading with simulated fills, portfolio valuation, FX, yield projection, DCA backtest, hash-chained audit trail, versioned REST API, web dashboard | `financial_system/` |
 | **AI Intelligence layer** | Deterministic stdlib AI system built from `sources/ai-intelligence-blueprint.md` (derived from the analysed chat feeds): features, regime/anomaly detection, reproducible logistic model with champion/challenger registry, realistic backtester with bias guards, VaR/CVaR forecast, FIFO attribution, inverse-vol allocation proposal, extractive document retrieval with citations, **AI proposals that require human approval and pass the risk & policy gates** | `financial_system/ai/`, dashboard **AI** tab |
-| **Tests** | 59 knowledge-engine tests + 120 full-stack financial-system tests (real HTTP server, SQLite, migrations, ledger invariants, risk/policy gates, circuit breaker, protections, MFA, governance, reconciliation, strategies/backtests, admin/RBAC, alerts, audit tamper detection, adapters contract, backup/restore, AI engine, equity snapshots + performance, dashboard widgets, rich UI, advanced orders/TIF, bond/option/risk analytics, stress, FIRE, screener, alert rules, exports) | `tests/`, `tests_app/` |
+| **Tests** | 59 knowledge-engine tests + 144 full-stack financial-system tests (real HTTP server, SQLite, migrations, ledger invariants, risk/policy gates, circuit breaker, protections, MFA, governance, reconciliation, strategies/backtests, admin/RBAC, alerts, audit tamper detection, adapters contract, backup/restore, AI engine, equity snapshots + performance, dashboard widgets, rich UI, advanced orders/TIF, bond/option/risk analytics, stress, FIRE, screener, alert rules, exports) | `tests/`, `tests_app/` |
 
 ---
 
@@ -63,7 +63,7 @@ MFA: `POST /api/v1/auth/mfa/enroll` → add the secret to an authenticator app �
 # knowledge engine — 59 tests
 cd tests && python3 -m unittest
 
-# financial system — 120 full-stack tests (HTTP server, SQLite, ledger, risk/policy gates,
+# financial system — 144 full-stack tests (HTTP server, SQLite, ledger, risk/policy gates,
 # circuit breaker, protections, MFA, reconciliation, strategies, admin, backup/restore, AI engine,
 # dashboard, UI, advanced orders/TIF, analytics (bonds/options/risk/stress/FIRE/screener), rules)
 cd tests_app && python3 -m unittest
@@ -214,6 +214,12 @@ The dashboard **AI** tab exposes all of the above (analysis, proposals with Appr
 
 ---
 
+## Blocker-removal pass (v5.1.0)
+
+29 of 30 backlog items are now implemented or configurable (see `benchmarks/backlog.json`): trailing stops & cancel/replace, walk-forward optimisation, inverse-vol/min-variance/max-Sharpe/HRP optimisers, two-phase pending ledger entries + atomic chains, plain-text ledger export/import + query, ledger rules, CSV/OFX/QIF statement import, UK-style CGT report, stdlib PDF tear sheet, signed webhook outbox + dispatch + SMTP/Telegram adapters, in-app notifications, market-provider switch + Binance public/signed adapter (tested vs local stub), provider key vault with rotation, read-only Ethereum JSON-RPC balances, FIX 4.4 + ISO 20022 pain.001 builders, option chain + American binomial, yield-curve bootstrap, seeded FIRE Monte Carlo, lexicon sentiment, anomaly scoring, toy market-making backtest, WebSocket `/ws` event stream, Prometheus `/metrics`, Kubernetes manifests, PostgreSQL schema exporter. Environment-blocked and documented honestly: PostgreSQL runtime driver, OCR, real-venue live certification, in-process multi-tenancy/HSM-WORM.
+
+---
+
 ## Competitive benchmark & abstracted mechanisms
 
 Evidence-based comparison against 14 open-source financial/trading/quant systems (GitHub metadata and README keyword scans), closed products (Bloomberg Terminal, LSEG, FactSet, TradingView, IBKR/Alpaca, exchanges, Stripe/Plaid — public product knowledge, not fetched), standards (FIX, ISO 20022, Open Banking, ERC-20/4626/4337, OpenAPI, OAuth, TOTP, webhooks), patents (4 Google Patents queries) and 40 fiction/theory/game topics (design prompts only, never factual sources). Full report: [`benchmarks/COMPETITIVE_BENCHMARK.md`](benchmarks/COMPETITIVE_BENCHMARK.md); matrix: [`benchmarks/feature-matrix.md`](benchmarks/feature-matrix.md); backlog: [`benchmarks/backlog.json`](benchmarks/backlog.json); raw evidence in `benchmarks/research/`.
@@ -249,11 +255,11 @@ The finance corpus in `sources/` (including the verbatim Genesis handoff and con
 
 ```
 sources/ + financial_system/ + registries/legacy-financial-requirements.json
-   → ingest (55 sources: md, csv, yaml, docx, xlsx, pdf, png, py, sql) with provenance & checksums
+   → ingest (67 sources: md, csv, yaml, docx, xlsx, pdf, png, py, sql) with provenance & checksums
    → extract requirements, controls, risks, constraints, decisions, code symbols
    → classify evidence (code = EXISTING_IMPLEMENTATION, never VERIFIED)
-   → register 872 atomic building blocks + 191 requirements (179 source-defined, 6 proposed, 5 legacy FIN ids)
-   → map 40 architecture layers, build 5,104 typed relationships
+   → register 1007 atomic building blocks + 217 requirements (205 source-defined, 6 proposed, 5 legacy FIN ids)
+   → map 40 architecture layers, build 5,854 typed relationships
    → traceability matrix + gap analysis + 179 specifications + 3 work packages
    → verification: PASS (9/9 integrity checks)
    → curated excerpt committed in knowledge/financial-system/
@@ -263,8 +269,8 @@ Key results from the committed build:
 
 - **Sources:** 55 discovered — 54 text/code/SQL sources accessible (3 `PARTIAL`: docx/xlsx/pdf best-effort; 51 fully parsed) and 1 binary PNG catalogued `INACCESSIBLE`; every `financial_system/**/*.py` module (AI, analytics, dashboard) and SQL migrations are ingested as `EXISTING_IMPLEMENTATION`.
 - **Legacy programme preserved:** `FIN-0001 … FIN-0005` reconciled with original ladder states and `DEPENDS_ON` edges.
-- **Implementation linking:** requirements with code references (`LedgerService.post_entry`, `RiskEngine.evaluate_order`, `PolicyEngine.evaluate_order`, `SystemService.enable_live_mode`, `SystemService.set_emergency_stop`, …) are linked to real `EXISTING_IMPLEMENTATION` code blocks via `IMPLEMENTS` edges — **implementation coverage 5/179 (2.8%)**, honestly reported.
-- **Not claimed:** testing coverage 0/179, independent verification 0/179, acceptance 0/179 — the knowledge pipeline does not treat its own existence or the app's tests as verification of every requirement.
+- **Implementation linking:** requirements with code references (`LedgerService.post_entry`, `RiskEngine.evaluate_order`, `PolicyEngine.evaluate_order`, `SystemService.enable_live_mode`, `SystemService.set_emergency_stop`, …) are linked to real `EXISTING_IMPLEMENTATION` code blocks via `IMPLEMENTS` edges — **implementation coverage 5/205 (2.4%)**, honestly reported.
+- **Not claimed:** testing coverage 0/205, independent verification 0/205, acceptance 0/205 — the knowledge pipeline does not treat its own existence or the app's tests as verification of every requirement.
 
 See `knowledge/financial-system/reports/coverage.md`, `traceability/matrix.md` and `verification/verification_report.md`.
 
@@ -280,11 +286,12 @@ registries/            legacy FIN requirement registry (reconciled, never renumb
 knowledge/financial-system/   curated knowledge base excerpt (showcase.json + reports)
 ekae/                  document-to-architecture protocol engine (50 registries, 40 layers)
 tests/                 59 engine tests
-tests_app/             120 full-stack financial-system tests
+tests_app/             144 full-stack financial-system tests
 scripts/               build_financial_knowledge.py, make_fixtures.py
 schemas/               JSON Schemas for SRC, BLK, REQ, relationships, work packages
 docs/                  architecture, AI_SYSTEM.md, schemas, learning path, reconciliation note, SECURITY.md, RUNBOOK.md, USER_GUIDE.md, DEPLOYMENT.md
 benchmarks/            competitive benchmark report, feature matrix, backlog, fetched evidence (research/)
+deploy/                Kubernetes manifests + PostgreSQL schema/docs
 PROTOCOL.md            protocol section-by-section mapping
 .github/workflows/     CI: engine tests, app tests, knowledge build, verification, showcase check
 ```

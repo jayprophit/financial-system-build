@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: financial-system
+  namespace: financial-system
+spec:
+  selector: {app: financial-system}
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

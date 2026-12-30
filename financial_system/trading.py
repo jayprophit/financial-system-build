@@ -29,7 +29,19 @@ class TradingService:
         self.policy = PolicyEngine(conn)
         self.ledger = LedgerService(conn)
         # No live provider is connected by default; injection is for contract tests only.
-        self.live_adapter = live_adapter or NullExchangeAdapter()
+        if live_adapter is not None:
+            self.live_adapter = live_adapter
+        else:
+            try:
+                row = self.conn.execute("SELECT value FROM system_state WHERE key = 'live_adapter'").fetchone()
+                choice = row["value"] if row else "null"
+            except Exception:  # noqa: BLE001
+                choice = "null"
+            if choice == "binance_spot":
+                from .providers import BinanceSpotAdapter
+                self.live_adapter = BinanceSpotAdapter(self.conn)
+            else:
+                self.live_adapter = NullExchangeAdapter()
 
     # ------------------------------------------------------------------ orders
     def place_order(self, session: dict, payload: dict) -> dict:
@@ -57,8 +69,8 @@ class TradingService:
             raise ApiError(422, "invalid_qty", "qty must be a positive finite number")
         if side not in ("buy", "sell"):
             raise ApiError(422, "invalid_side", "side must be buy or sell")
-        if order_type not in ("market", "limit", "stop", "stop_limit"):
-            raise ApiError(422, "invalid_order_type", "order_type must be market, limit, stop or stop_limit")
+        if order_type not in ("market", "limit", "stop", "stop_limit", "trailing_stop"):
+            raise ApiError(422, "invalid_order_type", "order_type must be market, limit, stop, stop_limit or trailing_stop")
         if mode not in ("research", "paper", "live"):
             raise ApiError(422, "invalid_mode", "mode must be research, paper or live")
         if proposed_by not in ("human", "ai"):
@@ -75,10 +87,17 @@ class TradingService:
                 raise ApiError(422, "invalid_stop_price", "stop_price_minor must be a positive integer for stop and stop_limit orders")
         else:
             stop_price = None
+        trailing_pct = payload.get("trailing_pct")
+        if order_type == "trailing_stop":
+            if isinstance(trailing_pct, bool) or not isinstance(trailing_pct, (int, float)) or not (0 < float(trailing_pct) <= 50):
+                raise ApiError(422, "invalid_trailing_pct", "trailing_pct must be a number in (0, 50] for trailing_stop orders")
+            trailing_pct = float(trailing_pct)
+        else:
+            trailing_pct = None
         tif = str(payload.get("time_in_force") or "gtc").strip().lower()
         if tif not in ("gtc", "day", "ioc", "fok"):
             raise ApiError(422, "invalid_time_in_force", "time_in_force must be gtc, day, ioc or fok")
-        if tif in ("ioc", "fok") and order_type in ("stop", "stop_limit"):
+        if tif in ("ioc", "fok") and order_type in ("stop", "stop_limit", "trailing_stop"):
             raise ApiError(422, "invalid_time_in_force", "ioc/fok are only valid for limit orders")
         expires_at = None
         if tif == "day":
@@ -96,10 +115,10 @@ class TradingService:
         with _LOCK:
             cur = self.conn.execute(
                 "INSERT INTO orders(client_order_id, user_id, symbol, side, qty, order_type, limit_price_minor, stop_price_minor, "
-                "time_in_force, expires_at, mode, proposed_by, approval_ref, status, reason, created_at) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'proposed','',?)",
+                "time_in_force, expires_at, mode, proposed_by, approval_ref, status, reason, created_at, trailing_pct, trail_extreme_minor) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,'proposed','',?,?,?)",
                 (client_order_id, session["id"], symbol, side, qty, order_type, limit_price, stop_price,
-                 tif, expires_at, mode, proposed_by, approval_ref, now),
+                 tif, expires_at, mode, proposed_by, approval_ref, now, trailing_pct, None),
             )
             order_id = int(cur.lastrowid)
 
@@ -163,6 +182,10 @@ class TradingService:
                 else:
                     self.conn.execute("UPDATE orders SET reason=? WHERE id=?",
                                       (f"resting limit {limit_price} (tif {tif})", order_id))
+            elif order_type == "trailing_stop":
+                self.conn.execute("UPDATE orders SET trail_extreme_minor=?, reason=? WHERE id=?",
+                                  (price, f"awaiting trailing trigger ({trailing_pct}%)", order_id))
+                return self.get_order(order_id)
             else:  # stop / stop_limit: rests until the trigger price is reached
                 label = "stop" if order_type == "stop" else f"stop_limit {stop_price}/{limit_price}"
                 self.conn.execute("UPDATE orders SET reason=? WHERE id=?", (f"awaiting trigger: {label}"[:240], order_id))
@@ -233,6 +256,12 @@ class TradingService:
         audit(self.conn, actor, "order.filled",
               {"order_id": order_id, "symbol": symbol, "side": side, "qty": qty,
                "fill_price_minor": fill_price, "fee_minor": fee, "simulated": True})
+        try:
+            from .ws import BUS
+            BUS.publish("order.filled", {"order_id": order_id, "symbol": symbol, "side": side, "qty": qty,
+                                         "fill_price_minor": fill_price, "fee_minor": fee})
+        except Exception:  # noqa: BLE001
+            pass
         # keep the equity curve current for the dashboard / performance report
         try:
             from .portfolio import PortfolioService
@@ -332,6 +361,37 @@ class TradingService:
                 results.append({"order_id": o["id"], "symbol": o["symbol"], "action": "expired"})
                 expired += 1
                 continue
+            if o["order_type"] == "trailing_stop":
+                try:
+                    price = self.market.get_ticker(o["symbol"])["price_minor"]
+                except ApiError:
+                    continue
+                already = bool(o.get("triggered_at"))
+                pct = float(o.get("trailing_pct") or 0) / 100.0
+                extreme = o.get("trail_extreme_minor")
+                if o["side"] == "sell":
+                    extreme = max(int(extreme or price), price)
+                    hit = price <= extreme * (1.0 - pct)
+                else:
+                    extreme = min(int(extreme or price), price)
+                    hit = price >= extreme * (1.0 + pct)
+                self.conn.execute("UPDATE orders SET trail_extreme_minor=?, reason=? WHERE id=?",
+                                  (extreme, f"trailing {o['trailing_pct']}% extreme {extreme} last {price}"[:240], o["id"]))
+                if not hit or already:
+                    continue
+                self.conn.execute("UPDATE orders SET triggered_at=? WHERE id=?", (now, o["id"]))
+                triggered += 1
+                audit(self.conn, session["email"], "order.triggered",
+                      {"order_id": o["id"], "symbol": o["symbol"], "order_type": "trailing_stop",
+                       "extreme_minor": extreme, "price_minor": price, "simulated": True})
+                fill_price = price + (int(round(price * SLIPPAGE_BPS / 10000)) if o["side"] == "buy" else -int(round(price * SLIPPAGE_BPS / 10000)))
+                try:
+                    self._fill(o["id"], fill_price); action = "filled"
+                except ApiError as exc:
+                    self.conn.execute("UPDATE orders SET status='rejected', reason=? WHERE id=?", (f"trigger_failed:{exc.code}"[:240], o["id"]))
+                    action = "rejected"
+                results.append({"order_id": o["id"], "symbol": o["symbol"], "action": action, "price_minor": price})
+                continue
             if o["order_type"] not in ("stop", "stop_limit"):
                 continue
             try:
@@ -374,3 +434,53 @@ class TradingService:
             results.append({"order_id": o["id"], "symbol": o["symbol"], "action": action, "price_minor": price})
         return {"evaluated": len(rows), "triggered": triggered, "expired": expired,
                 "results": results, "price_source": "simulated"}
+
+
+    # ---------------------------------------------------- cancel / replace (modify)
+    def modify_order(self, session: dict, order_id: int, changes: dict) -> dict:
+        if not session or session.get("role") not in ("trader", "admin"):
+            raise ApiError(403, "forbidden", "traders or administrators may modify open orders")
+        with _LOCK:
+            o = self.get_order(order_id)
+            if o["status"] != "accepted":
+                raise ApiError(409, "not_modifiable", f"order is {o['status']} and cannot be modified")
+            if o.get("triggered_at") and o["order_type"] in ("stop", "stop_limit"):
+                raise ApiError(409, "already_triggered", "a triggered order cannot be modified")
+            updates, audit_changes = {}, {}
+            if "qty" in changes and changes["qty"] is not None:
+                try:
+                    q = float(changes["qty"])
+                except (TypeError, ValueError):
+                    raise ApiError(422, "invalid_qty", "qty must be a number")
+                if not math.isfinite(q) or q <= 0:
+                    raise ApiError(422, "invalid_qty", "qty must be positive")
+                updates["qty"] = q; audit_changes["qty"] = q
+            for key in ("limit_price_minor", "stop_price_minor"):
+                if key in changes and changes[key] is not None:
+                    v = changes[key]
+                    if isinstance(v, bool) or not isinstance(v, int) or v <= 0:
+                        raise ApiError(422, "invalid_" + key, f"{key} must be a positive integer")
+                    updates[key] = v; audit_changes[key] = v
+            if "time_in_force" in changes and changes["time_in_force"]:
+                tif = str(changes["time_in_force"]).lower()
+                if tif not in ("gtc", "day"):
+                    raise ApiError(422, "invalid_time_in_force", "modify supports gtc or day")
+                updates["time_in_force"] = tif
+                updates["expires_at"] = (iso_now()[:10] + "T23:59:59Z") if tif == "day" else None
+                audit_changes["time_in_force"] = tif
+            if not updates:
+                raise ApiError(422, "no_changes", "provide qty, limit_price_minor, stop_price_minor and/or time_in_force")
+            # domain checks against the (possibly new) order type
+            otype = o["order_type"]
+            if otype == "limit" and updates.get("limit_price_minor") is None:
+                pass
+            price = self.market.get_ticker(o["symbol"])["price_minor"]
+            new_qty = updates.get("qty", o["qty"])
+            risk_price = updates.get("stop_price_minor") or o.get("stop_price_minor") or price
+            ok, reasons, _m = self.risk.evaluate_order({"symbol": o["symbol"], "side": o["side"], "qty": new_qty}, int(risk_price), actor=session["email"])
+            if not ok:
+                raise ApiError(422, "risk_rejected", "modified order fails risk: " + ";".join(reasons))
+            sets = ", ".join(f"{k} = ?" for k in updates)
+            self.conn.execute(f"UPDATE orders SET {sets}, reason='modified' WHERE id = ?", list(updates.values()) + [order_id])
+            audit(self.conn, session["email"], "order.modified", {"order_id": order_id, "changes": audit_changes})
+            return self.get_order(order_id)

@@ -13,7 +13,13 @@ def add_alert(conn, severity: str, code: str, message: str) -> int:
     cur = conn.execute(
         "INSERT INTO alerts(ts, severity, code, message) VALUES (?,?,?,?)",
         (iso_now(), severity, str(code)[:80], str(message)[:240]))
-    return int(cur.lastrowid)
+    aid = int(cur.lastrowid)
+    try:
+        from .ws import BUS
+        BUS.publish("alert.created", {"alert_id": aid, "severity": severity, "code": code, "message": str(message)[:200]})
+    except Exception:  # noqa: BLE001
+        pass
+    return aid
 
 
 def list_alerts(conn, limit: int = 100, unacknowledged_only: bool = False) -> List[dict]:

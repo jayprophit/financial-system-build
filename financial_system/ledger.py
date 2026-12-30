@@ -64,6 +64,7 @@ class LedgerService:
         if not row:
             raise ApiError(404, "entry_not_found", f"journal entry {entry_id} does not exist")
         entry = dict(row)
+        entry["tags"] = json.loads(entry.pop("tags_json", "[]") or "[]")
         entry["postings"] = [
             dict(p) for p in self.conn.execute(
                 "SELECT p.id, a.code AS account_code, a.name AS account_name, a.type AS account_type, "
@@ -77,7 +78,10 @@ class LedgerService:
         return [self.get_entry(i) for i in ids]
 
     # ----------------------------------------------------------------- writes
-    def post_entry(self, ref: str, description: str, lines: List[dict], actor: str) -> dict:
+    def post_entry(self, ref: str, description: str, lines: List[dict], actor: str,
+                   pending: bool = False, expires_at: str | None = None,
+                   apply_rules: bool = True, _txn: bool = False,
+                   chain_id: str | None = None, chain_seq: int | None = None) -> dict:
         ref = str(ref or "").strip()
         description = str(description or "").strip()
         if not ref or len(ref) > 80:
@@ -125,11 +129,18 @@ class LedgerService:
                     raise ApiError(409, "reference_conflict", "reference already used with a different payload")
                 return cur
 
-            self.conn.execute("BEGIN IMMEDIATE")
+            tags = []
+            if apply_rules:
+                from .rules import match_tags
+                tags = match_tags(self.conn, description, [a["code"] for a, _d, _m in resolved])
+            status = "pending" if pending else "posted"
+            if not _txn:
+                self.conn.execute("BEGIN IMMEDIATE")
             try:
                 cur = self.conn.execute(
-                    "INSERT INTO journal_entries(ref, description, created_by, created_at, status) VALUES (?,?,?,?,'posted')",
-                    (ref, description, actor, iso_now()),
+                    "INSERT INTO journal_entries(ref, description, created_by, created_at, status, expires_at, tags_json, chain_id, chain_seq) "
+                    "VALUES (?,?,?,?,?,?,?,?,?)",
+                    (ref, description, actor, iso_now(), status, expires_at, json.dumps(tags), chain_id, chain_seq),
                 )
                 entry_id = int(cur.lastrowid)
                 for acct, direction, amount in resolved:
@@ -137,11 +148,14 @@ class LedgerService:
                         "INSERT INTO postings(entry_id, account_id, direction, amount_minor, currency) VALUES (?,?,?,?,?)",
                         (entry_id, acct["id"], direction, amount, acct["currency"]),
                     )
-                audit(self.conn, actor, "ledger.entry_posted",
-                      {"entry_id": entry_id, "ref": ref, "postings": len(resolved)})
-                self.conn.execute("COMMIT")
+                audit(self.conn, actor, "ledger.entry_pending" if pending else "ledger.entry_posted",
+                      {"entry_id": entry_id, "ref": ref, "postings": len(resolved), "pending": pending,
+                       "expires_at": expires_at, "tags": tags, "chain_id": chain_id})
+                if not _txn:
+                    self.conn.execute("COMMIT")
             except Exception:
-                self.conn.execute("ROLLBACK")
+                if not _txn:
+                    self.conn.execute("ROLLBACK")
                 raise
         return self.get_entry(entry_id)
 
@@ -188,9 +202,9 @@ class LedgerService:
     def balances(self) -> List[dict]:
         rows = self.conn.execute(
             "SELECT a.code, a.name, a.type, a.currency, "
-            "COALESCE(SUM(CASE WHEN p.direction='debit' THEN p.amount_minor ELSE 0 END),0) AS debits, "
-            "COALESCE(SUM(CASE WHEN p.direction='credit' THEN p.amount_minor ELSE 0 END),0) AS credits "
-            "FROM accounts a LEFT JOIN postings p ON p.account_id = a.id "
+            "COALESCE(SUM(CASE WHEN p.direction='debit' AND j.status IN ('posted','reversed') THEN p.amount_minor ELSE 0 END),0) AS debits, "
+            "COALESCE(SUM(CASE WHEN p.direction='credit' AND j.status IN ('posted','reversed') THEN p.amount_minor ELSE 0 END),0) AS credits "
+            "FROM accounts a LEFT JOIN postings p ON p.account_id = a.id LEFT JOIN journal_entries j ON j.id = p.entry_id "
             "GROUP BY a.id ORDER BY a.code"
         )
         out = []
@@ -204,10 +218,11 @@ class LedgerService:
 
     def trial_balance(self) -> dict:
         rows = self.conn.execute(
-            "SELECT currency, "
-            "SUM(CASE WHEN direction='debit' THEN amount_minor ELSE 0 END) AS debits, "
-            "SUM(CASE WHEN direction='credit' THEN amount_minor ELSE 0 END) AS credits "
-            "FROM postings GROUP BY currency ORDER BY currency"
+            "SELECT p.currency, "
+            "SUM(CASE WHEN p.direction='debit' THEN p.amount_minor ELSE 0 END) AS debits, "
+            "SUM(CASE WHEN p.direction='credit' THEN p.amount_minor ELSE 0 END) AS credits "
+            "FROM postings p JOIN journal_entries j ON j.id = p.entry_id "
+            "WHERE j.status IN ('posted','reversed') GROUP BY p.currency ORDER BY p.currency"
         )
         currencies = []
         balanced = True
@@ -221,8 +236,125 @@ class LedgerService:
     def account_ledger(self, code: str, limit: int = 100) -> List[dict]:
         acct = self.account(code)
         rows = self.conn.execute(
-            "SELECT p.id, p.entry_id, j.ref, j.description, j.created_at, p.direction, p.amount_minor, p.currency "
-            "FROM postings p JOIN journal_entries j ON j.id = p.entry_id WHERE p.account_id = ? ORDER BY p.id DESC LIMIT ?",
+            "SELECT p.id, p.entry_id, j.ref, j.description, j.created_at, j.status AS entry_status, p.direction, p.amount_minor, p.currency "
+            "FROM postings p JOIN journal_entries j ON j.id = p.entry_id WHERE p.account_id = ? AND j.status IN ('posted','reversed') ORDER BY p.id DESC LIMIT ?",
             (acct["id"], limit),
         )
         return [dict(r) for r in rows]
+
+
+    # ---------------------------------------------------------- pending (two-phase)
+    def commit_pending(self, entry_id: int, actor: str) -> dict:
+        entry = self.get_entry(entry_id)
+        if entry["status"] != "pending":
+            raise ApiError(409, "not_pending", f"entry is {entry['status']}, not pending")
+        if entry.get("expires_at") and entry["expires_at"] < iso_now():
+            self.void_pending(entry_id, "expired", actor)
+            raise ApiError(409, "pending_expired", "pending entry had expired and was voided")
+        self.conn.execute("UPDATE journal_entries SET status='posted' WHERE id=?", (entry_id,))
+        audit(self.conn, actor, "ledger.pending_committed", {"entry_id": entry_id, "ref": entry["ref"]})
+        return self.get_entry(entry_id)
+
+    def void_pending(self, entry_id: int, reason: str, actor: str) -> dict:
+        entry = self.get_entry(entry_id)
+        if entry["status"] != "pending":
+            raise ApiError(409, "not_pending", f"entry is {entry['status']}, not pending")
+        self.conn.execute("UPDATE journal_entries SET status='void' WHERE id=?", (entry_id,))
+        audit(self.conn, actor, "ledger.pending_voided", {"entry_id": entry_id, "ref": entry["ref"], "reason": str(reason or "")[:160]})
+        return self.get_entry(entry_id)
+
+    def expire_pending(self, actor: str = "system") -> dict:
+        now = iso_now()
+        rows = list(self.conn.execute("SELECT id, ref, expires_at FROM journal_entries WHERE status='pending' AND expires_at IS NOT NULL AND expires_at < ?", (now,)))
+        for r in rows:
+            self.conn.execute("UPDATE journal_entries SET status='void' WHERE id=?", (r["id"],))
+            audit(self.conn, actor, "ledger.pending_expired", {"entry_id": r["id"], "ref": r["ref"], "expires_at": r["expires_at"]})
+        return {"expired": len(rows), "entries": [r["id"] for r in rows]}
+
+    # ---------------------------------------------------------- linked chains
+    def post_chain(self, chain_id: str, description: str, legs: List[dict], actor: str) -> dict:
+        chain_id = str(chain_id or "").strip()[:60]
+        if not chain_id:
+            raise ApiError(422, "invalid_chain_id", "chain_id is required")
+        if not isinstance(legs, list) or len(legs) < 2 or len(legs) > 20:
+            raise ApiError(422, "invalid_chain", "a chain needs 2-20 legs")
+        if self.conn.execute("SELECT 1 FROM journal_entries WHERE chain_id = ? LIMIT 1", (chain_id,)).fetchone():
+            raise ApiError(409, "chain_exists", f"chain '{chain_id}' already exists")
+        self.conn.execute("BEGIN IMMEDIATE")
+        try:
+            out = []
+            for i, leg in enumerate(legs):
+                if not isinstance(leg, dict):
+                    raise ApiError(422, "invalid_chain", f"leg {i} must be an object")
+                entry = self.post_entry(f"{chain_id}-{i + 1}", leg.get("description") or f"{description} [{i + 1}/{len(legs)}]",
+                                        leg.get("lines"), actor, _txn=True, chain_id=chain_id, chain_seq=i + 1)
+                out.append(entry)
+            audit(self.conn, actor, "ledger.chain_posted", {"chain_id": chain_id, "legs": len(out), "total_minor": sum(int(l.get("amount_minor", 0)) for leg in legs for l in (leg.get("lines") or []) if isinstance(l, dict) and l.get("direction") == "debit")})
+            self.conn.execute("COMMIT")
+            return {"chain_id": chain_id, "entries": out}
+        except Exception:
+            self.conn.execute("ROLLBACK")
+            raise
+
+    def chain(self, chain_id: str) -> dict:
+        rows = list(self.conn.execute("SELECT id FROM journal_entries WHERE chain_id = ? ORDER BY chain_seq", (chain_id,)))
+        if not rows:
+            raise ApiError(404, "chain_not_found", f"chain '{chain_id}' does not exist")
+        return {"chain_id": chain_id, "entries": [self.get_entry(r["id"]) for r in rows]}
+
+    # ---------------------------------------------------------- query + text format
+    def query_entries(self, account: str | None = None, direction: str | None = None, min_amount: int | None = None,
+                      description_contains: str | None = None, tag: str | None = None, status: str | None = None,
+                      limit: int = 200) -> List[dict]:
+        sql = ("SELECT DISTINCT j.id FROM journal_entries j LEFT JOIN postings p ON p.entry_id = j.id "
+               "LEFT JOIN accounts a ON a.id = p.account_id WHERE 1=1")
+        args = []
+        if account:
+            sql += " AND a.code = ?"; args.append(account)
+        if direction:
+            sql += " AND p.direction = ?"; args.append(direction)
+        if min_amount is not None:
+            sql += " AND p.amount_minor >= ?"; args.append(int(min_amount))
+        if description_contains:
+            sql += " AND j.description LIKE ?"; args.append("%" + description_contains + "%")
+        if status:
+            sql += " AND j.status = ?"; args.append(status)
+        if tag:
+            sql += " AND j.tags_json LIKE ?"; args.append('%"' + tag + '"%')
+        sql += " ORDER BY j.id DESC LIMIT ?"; args.append(max(1, min(int(limit), 500)))
+        return [self.get_entry(r["id"]) for r in self.conn.execute(sql, args)]
+
+    def export_text(self) -> str:
+        out = ["# Financial System Build plain-text ledger export (v1)"]
+        for e in reversed(self.list_entries(1000)):
+            out.append(f'entry "{e["ref"]}" "{e["description"]}" status={e["status"]}')
+            for p in e["postings"]:
+                out.append(f'  {p["direction"]} {p["account_code"]} {p["amount_minor"]}')
+        return "\n".join(out) + "\n"
+
+    def import_text(self, text: str, actor: str) -> dict:
+        import re as _re
+        entries, cur = [], None
+        for raw in (text or "").splitlines():
+            line = raw.rstrip()
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            m = _re.match(r'^entry\s+"([^"]+)"\s+"([^"]*)"(?:\s+status=(\w+))?\s*$', line.strip())
+            if m:
+                cur = {"ref": m.group(1), "description": m.group(2), "status": m.group(3) or "posted", "lines": []}
+                entries.append(cur)
+                continue
+            m = _re.match(r'^\s+(debit|credit)\s+(\S+)\s+(\d+)\s*$', line)
+            if m and cur is not None:
+                cur["lines"].append({"direction": m.group(1), "account_code": m.group(2), "amount_minor": int(m.group(3))})
+                continue
+            raise ApiError(422, "invalid_text", f"unrecognised line: {line[:60]}")
+        imported = skipped = 0
+        for e in entries:
+            if self.conn.execute("SELECT 1 FROM journal_entries WHERE ref = ?", (e["ref"],)).fetchone():
+                skipped += 1
+                continue
+            self.post_entry(e["ref"], e["description"] or "imported entry", e["lines"], actor,
+                            pending=(e["status"] == "pending"))
+            imported += 1
+        return {"parsed": len(entries), "imported": imported, "skipped_existing": skipped}

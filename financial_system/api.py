@@ -19,6 +19,9 @@ from urllib.parse import parse_qs, urlsplit
 
 from . import __version__
 from . import analytics as an
+from . import analytics2 as an2
+from . import keyvault, messaging, notify as ntf, providers, rules as lrules, tax, ws
+from . import pdf as pdfmod
 from .ai import models as ai_models
 from .ai.service import AIIntelligenceService
 from .alerts import (acknowledge_alert, create_rule, delete_rule, evaluate_rules, list_alerts,
@@ -72,6 +75,16 @@ class App:
         with self._metrics_lock:
             self.counters[key] = self.counters.get(key, 0) + delta
 
+    def _prometheus_metrics(self, conn) -> dict:
+        m = self.metrics_snapshot()
+        try:
+            m["ledger_entries"] = conn.execute("SELECT COUNT(*) AS c FROM journal_entries WHERE status IN ('posted','reversed')").fetchone()["c"]
+            m["orders_total"] = conn.execute("SELECT COUNT(*) AS c FROM orders").fetchone()["c"]
+            m["equity_minor"] = conn.execute("SELECT COALESCE(SUM(CASE WHEN p.direction='debit' THEN p.amount_minor ELSE -p.amount_minor END),0) AS b FROM postings p JOIN accounts a ON a.id=p.account_id JOIN journal_entries j ON j.id=p.entry_id WHERE a.code='1000' AND j.status IN ('posted','reversed')").fetchone()["b"]
+        except Exception:  # noqa: BLE001
+            pass
+        return m
+
     def metrics_snapshot(self) -> dict:
         with self._metrics_lock:
             c = dict(self.counters)
@@ -107,6 +120,13 @@ class App:
         headers = {k.lower(): v for k, v in (headers or {}).items()}
 
         # static dashboard
+        if method == "GET" and path == "/metrics":
+            conn = connect(self.db_path)
+            try:
+                text = an2.prometheus_text(self._prometheus_metrics(conn))
+            finally:
+                conn.close()
+            return 200, {"Content-Type": "text/plain; version=0.0.4; charset=utf-8", "Cache-Control": "no-store"}, text.encode()
         if method == "GET" and not path.startswith("/api/"):
             return self._static(path)
 
@@ -293,6 +313,76 @@ class App:
         return {"__raw__": True, "content_type": "text/csv; charset=utf-8",
                 "filename": f"financial-system-{dataset}.csv", "body": buf.getvalue()}
 
+    def _import_statement(self, conn, session: dict, body: dict) -> dict:
+        import csv as _csv, io as _io, hashlib as _hl, re as _re
+        fmt = str(body.get("format", "auto")).lower()
+        content = str(body.get("content", ""))
+        if not content.strip():
+            raise ApiError(422, "invalid_statement", "content is required")
+        rows = []
+        if fmt == "auto":
+            head = content.lstrip()[:40]
+            fmt = "ofx" if head.startswith("<") or "OFX" in head else ("qif" if head.upper().startswith("!TYPE") or "\nD" in head.upper() else "csv")
+        if fmt == "ofx":
+            blocks = _re.findall(r"<STMTTRN>(.*?)</STMTTRN>", content, flags=_re.S | _re.I)
+            for b in blocks:
+                def g(tag):
+                    m2 = _re.search(r"<%s>([^<\r\n]+)" % tag, b, _re.I)
+                    return m2.group(1).strip() if m2 else ""
+                amt = g("TRNAMT"); date = g("DTPOSTED")[:8]; name = g("NAME") or g("MEMO") or "OFX transaction"
+                if amt:
+                    rows.append({"date": f"{date[:4]}-{date[4:6]}-{date[6:8]}" if len(date) >= 8 else date, "amount": float(amt), "description": name})
+        elif fmt == "qif":
+            cur = {}
+            for line in content.splitlines():
+                line = line.strip()
+                if line.startswith("D"):
+                    cur["date"] = line[1:].strip()
+                elif line.startswith("T"):
+                    try:
+                        cur["amount"] = float(line[1:].replace(",", ""))
+                    except ValueError:
+                        pass
+                elif line.startswith("P"):
+                    cur["description"] = line[1:].strip()
+                elif line.startswith("^"):
+                    if "amount" in cur:
+                        rows.append({"date": cur.get("date", ""), "amount": cur["amount"], "description": cur.get("description", "QIF transaction")})
+                    cur = {}
+        elif fmt == "csv":
+            reader = _csv.DictReader(_io.StringIO(content))
+            for r in reader:
+                lower = {k.strip().lower(): (v or "").strip() for k, v in r.items() if k}
+                amt = lower.get("amount") or lower.get("amount_minor") or ""
+                try:
+                    amount = float(amt) / (100.0 if "amount_minor" in lower else 1.0)
+                except ValueError:
+                    continue
+                rows.append({"date": lower.get("date", ""), "amount": amount, "description": lower.get("description") or lower.get("memo") or "CSV transaction"})
+        else:
+            raise ApiError(422, "invalid_format", "format must be csv, ofx, qif or auto")
+        posted = 0
+        if body.get("post"):
+            acct = str(body.get("account_code", "2000"))
+            ledger = LedgerService(conn)
+            for i, r in enumerate(rows):
+                cents = int(round(abs(r["amount"]) * 100))
+                if cents <= 0:
+                    continue
+                ref = "stmt-" + _hl.sha256(("%s|%d|%s|%s" % (session["email"], i, r["date"], r["description"])).encode()).hexdigest()[:24]
+                if conn.execute("SELECT 1 FROM journal_entries WHERE ref = ?", (ref,)).fetchone():
+                    continue
+                if r["amount"] > 0:  # inflow to cash
+                    lines = [{"account_code": "1000", "direction": "debit", "amount_minor": cents},
+                             {"account_code": acct, "direction": "credit", "amount_minor": cents}]
+                else:
+                    lines = [{"account_code": acct, "direction": "debit", "amount_minor": cents},
+                             {"account_code": "1000", "direction": "credit", "amount_minor": cents}]
+                ledger.post_entry(ref, "Statement import: " + r["description"], lines, session["email"])
+                posted += 1
+        return {"format": fmt, "parsed": len(rows), "posted": posted, "transactions": rows[:200],
+                "note": "CSV/OFX/QIF parsing is heuristic; OCR of scanned statements is not supported offline."}
+
     def _route(self, conn, method: str, path: str, ctx: Ctx):
         ledger = LedgerService(conn)
         trading = TradingService(conn)
@@ -308,7 +398,15 @@ class App:
         if m and method == "GET":
             require(s, "viewer")
             depth = int(ctx.query.get("depth", "10")) if str(ctx.query.get("depth", "10")).isdigit() else 10
-            return an.order_book(conn, m.group(1), depth)
+            prov, kind = providers.market_provider(conn)
+            if kind == "simulated":
+                return an.order_book(conn, m.group(1), depth)
+            book = prov.get_orderbook(m.group(1), depth)
+            bid = book["bids"][0]["price_minor"] if book.get("bids") else 0
+            ask = book["asks"][0]["price_minor"] if book.get("asks") else 0
+            book.update({"best_bid_minor": bid, "best_ask_minor": ask, "spread_minor": ask - bid,
+                         "mid_minor": (ask + bid) // 2 if ask and bid else 0})
+            return book
         if path == "/api/v1/analytics/bond" and method == "POST":
             require(s, "viewer")
             return an.bond_analytics(b.get("face"), b.get("coupon_rate_pct"), b.get("years"), b.get("yield_pct", 0.0),
@@ -376,6 +474,196 @@ class App:
                     {"account_code": "4000", "direction": "credit", "amount_minor": amount}], s["email"])
             audit(conn, s["email"], "dividend.posted", {"symbol": symbol, "amount_minor": amount, "entry_id": entry["id"], "ref": ref})
             return entry
+
+        # ---- v5.1 blocker removal: ledger pending / chains / rules / query / text / import
+        m = re.fullmatch(r"/api/v1/journal-entries/(\d+)/commit", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return ledger.commit_pending(int(m.group(1)), s["email"])
+        m = re.fullmatch(r"/api/v1/journal-entries/(\d+)/void", path)
+        if m and method == "POST":
+            require(s, "trader")
+            return ledger.void_pending(int(m.group(1)), str(b.get("reason", "")), s["email"])
+        if path == "/api/v1/ledger/pending/expire" and method == "POST":
+            require(s, "trader")
+            return ledger.expire_pending(s["email"])
+        if path == "/api/v1/ledger/chains" and method == "POST":
+            require(s, "trader")
+            return ledger.post_chain(b.get("chain_id"), b.get("description") or "", b.get("legs"), s["email"])
+        m = re.fullmatch(r"/api/v1/ledger/chains/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            return ledger.chain(m.group(1))
+        if path == "/api/v1/ledger/query" and method == "POST":
+            require(s, "viewer")
+            return {"entries": ledger.query_entries(account=b.get("account"), direction=b.get("direction"),
+                                                    min_amount=b.get("min_amount"), description_contains=b.get("description_contains"),
+                                                    tag=b.get("tag"), status=b.get("status"), limit=b.get("limit", 200))}
+        if path == "/api/v1/ledger/export.txt" and method == "GET":
+            require(s, "viewer")
+            return {"__raw__": True, "content_type": "text/plain; charset=utf-8", "body": ledger.export_text()}
+        if path == "/api/v1/ledger/import-text" and method == "POST":
+            require(s, "trader")
+            return ledger.import_text(b.get("text"), s["email"])
+        if path == "/api/v1/ledger-rules" and method == "GET":
+            require(s, "viewer")
+            return {"rules": lrules.list_rules(conn)}
+        if path == "/api/v1/ledger-rules" and method == "POST":
+            require(s, "trader")
+            return lrules.create_rule(conn, s, b.get("name"), b.get("field"), b.get("op"), b.get("value"), b.get("tag"))
+        m = re.fullmatch(r"/api/v1/ledger-rules/(\d+)", path)
+        if m and method == "DELETE":
+            require(s, "trader")
+            return lrules.delete_rule(conn, s, int(m.group(1)))
+        if path == "/api/v1/ledger-rules/apply" and method == "POST":
+            require(s, "trader")
+            return lrules.apply_rules_to_existing(conn, s)
+        if path == "/api/v1/ledger/import-statement" and method == "POST":
+            require(s, "trader")
+            return self._import_statement(conn, s, b)
+        if path == "/api/v1/reports/cgt" and method == "GET":
+            require(s, "viewer")
+            allowance = int(ctx.query.get("allowance_minor", "300000")) if str(ctx.query.get("allowance_minor", "")).isdigit() else 300000
+            return tax.cgt_report(conn, tax_year=ctx.query.get("tax_year"), allowance_minor=allowance,
+                                  basic_rate_pct=self._qfloat(ctx.query, "basic_rate_pct") or 18.0,
+                                  higher_rate_pct=self._qfloat(ctx.query, "higher_rate_pct") or 24.0)
+        if path == "/api/v1/reports/tearsheet.pdf" and method == "GET":
+            require(s, "viewer")
+            return {"__raw__": True, "content_type": "application/pdf",
+                    "filename": "financial-system-tearsheet.pdf", "body": pdfmod.pdf_tearsheet(conn)}
+
+        # ---- notifications / webhooks / channels
+        if path == "/api/v1/notifications" and method == "GET":
+            require(s, "viewer")
+            unread = str(ctx.query.get("unread", "")).lower() in ("1", "true", "yes")
+            return {"notifications": ntf.list_notifications(conn, s, unread_only=unread)}
+        if path == "/api/v1/notifications/read" and method == "POST":
+            require(s, "viewer")
+            return ntf.mark_read(conn, s, b.get("id"))
+        if path == "/api/v1/notifications/test" and method == "POST":
+            require(s, "trader")
+            nid = ntf.notify(conn, s["email"], str(b.get("title", "test notification"))[:160], str(b.get("body", ""))[:500], str(b.get("severity", "info")))
+            return {"notification_id": nid}
+        if path == "/api/v1/webhooks" and method == "GET":
+            require(s, "viewer")
+            return {"webhooks": ntf.list_webhooks(conn)}
+        if path == "/api/v1/webhooks" and method == "POST":
+            require(s, "trader")
+            return ntf.create_webhook(conn, s, b.get("url"), b.get("events", "*"), b.get("secret"))
+        m = re.fullmatch(r"/api/v1/webhooks/(\d+)", path)
+        if m and method == "DELETE":
+            require(s, "trader")
+            return ntf.delete_webhook(conn, s, int(m.group(1)))
+        if path == "/api/v1/webhooks/dispatch" and method == "POST":
+            require(s, "trader")
+            return ntf.dispatch_outbox(conn, s)
+        if path == "/api/v1/webhooks/emit" and method == "POST":
+            require(s, "trader")
+            out = ntf.emit_event(conn, str(b.get("event", "test.event")), b.get("data") or {})
+            return out
+        if path == "/api/v1/webhooks/outbox" and method == "GET":
+            require(s, "viewer")
+            return {"outbox": ntf.outbox(conn)}
+        if path == "/api/v1/notify/email" and method == "POST":
+            require(s, "admin")
+            return ntf.send_email(str(b.get("to", "")), str(b.get("subject", "")), str(b.get("body", "")))
+        if path == "/api/v1/notify/telegram" and method == "POST":
+            require(s, "admin")
+            return ntf.send_telegram(str(b.get("text", "")))
+
+        # ---- provider vault / providers / defi / messaging
+        if path == "/api/v1/vault/keys" and method == "GET":
+            require(s, "admin")
+            return {"keys": keyvault.list_keys(conn, s)}
+        m = re.fullmatch(r"/api/v1/vault/keys/([a-z0-9_-]+)", path)
+        if m and method == "PUT":
+            require(s, "admin")
+            return keyvault.store_key(conn, s, m.group(1), b.get("api_key"), b.get("api_secret"))
+        m = re.fullmatch(r"/api/v1/vault/keys/([a-z0-9_-]+)/rotate", path)
+        if m and method == "POST":
+            require(s, "admin")
+            return keyvault.rotate_key(conn, s, m.group(1), b.get("api_key"), b.get("api_secret"))
+        if path == "/api/v1/market/provider" and method == "GET":
+            require(s, "viewer")
+            row = conn.execute("SELECT value FROM system_state WHERE key='market_provider'").fetchone()
+            return {"provider": row["value"] if row else "simulated", "available": ["simulated", "binance_public"]}
+        if path == "/api/v1/market/provider" and method == "PUT":
+            require(s, "admin")
+            return providers.select_provider(conn, s, b.get("provider"), str(b.get("base_url", "")))
+        m = re.fullmatch(r"/api/v1/market/ticker/([A-Za-z0-9._-]+)", path)
+        if m and method == "GET":
+            require(s, "viewer")
+            prov, kind = providers.market_provider(conn)
+            t = prov.get_ticker(m.group(1))
+            t["provider"] = kind
+            return t
+        if path == "/api/v1/defi/balance" and method == "POST":
+            require(s, "viewer")
+            return providers.eth_balance(str(b.get("address", "")), rpc_url=b.get("rpc_url"),
+                                         token_contract=b.get("token_contract"), token_decimals=int(b.get("token_decimals", 18)))
+        if path == "/api/v1/messages/fix/order" and method == "POST":
+            require(s, "viewer")
+            primary = messaging.build_fix_new_order(b)
+            return {"fix": primary, "parsed": messaging.parse_fix(primary)}
+        if path == "/api/v1/messages/fix/exec-report" and method == "POST":
+            require(s, "viewer")
+            order_id = b.get("order_id")
+            order = trading.get_order(int(order_id)) if order_id is not None else b
+            primary = messaging.build_fix_execution_report(order, str(b.get("exec_type", "F")), str(b.get("ord_status", "2")))
+            return {"fix": primary, "parsed": messaging.parse_fix(primary)}
+        if path == "/api/v1/messages/iso20022/pain001" and method == "POST":
+            require(s, "viewer")
+            xml = messaging.iso20022_pain001(b.get("payments"), debtor_name=str(b.get("debtor_name", "Financial System Build")),
+                                             debtor_iban=str(b.get("debtor_iban", "GB00TEST00000000000000")), currency=str(b.get("currency", "GBP")))
+            return {"__raw__": True, "content_type": "application/xml; charset=utf-8", "filename": "pain.001.xml", "body": xml}
+
+        # ---- analytics v5.1
+        if path == "/api/v1/analytics/optimize" and method in ("GET", "POST"):
+            require(s, "viewer")
+            method_q = (b.get("method") if method == "POST" else ctx.query.get("method")) or "inverse_vol"
+            return an2.optimize_portfolio(conn, method_q, days=int((b.get("days") if method == "POST" else ctx.query.get("days", "120")) or 120))
+        if path == "/api/v1/analytics/yield-curve" and method == "POST":
+            require(s, "viewer")
+            curve = an2.yield_curve(b.get("instruments"))
+            if b.get("bond"):
+                bond = b["bond"]
+                curve["bond_price"] = an2.price_bond_from_curve(float(bond.get("face", 1000)), float(bond.get("coupon_rate_pct", 0)),
+                                                               float(bond.get("years", 10)), curve, int(bond.get("frequency", 1)))
+            return curve
+        if path == "/api/v1/analytics/option-chain" and method == "POST":
+            require(s, "viewer")
+            return an2.option_chain(float(b.get("spot")), float(b.get("t_years", 1)), float(b.get("rate_pct", 0)), float(b.get("vol_pct")),
+                                    strikes=b.get("strikes"), count=int(b.get("count", 5)))
+        if path == "/api/v1/analytics/fire-montecarlo" and method == "POST":
+            require(s, "viewer")
+            return an2.fire_monte_carlo(int(b.get("current_minor", 0)), int(b.get("monthly_contribution_minor", 0)),
+                                        int(b.get("annual_spend_minor", 0)), float(b.get("annual_return_pct", 5.0)),
+                                        float(b.get("annual_vol_pct", 15.0)), float(b.get("withdrawal_rate_pct", 4.0)),
+                                        int(b.get("years", 30)), int(b.get("runs", 500)), int(b.get("seed", 42)))
+        if path == "/api/v1/ai/walk-forward" and method == "POST":
+            require(s, "trader")
+            from .ai.walkforward import walk_forward
+            return walk_forward(conn, s, b.get("strategy"), b.get("symbol"), int(b.get("days", 240)), int(b.get("folds", 3)), b.get("param_grid"))
+        if path == "/api/v1/ai/backtests/market-making" and method == "POST":
+            require(s, "trader")
+            from .ai.walkforward import market_making_backtest
+            return market_making_backtest(conn, s, b.get("symbol"), int(b.get("days", 120)), int(b.get("half_spread_bps", 10)), float(b.get("inventory_cap", 1.0)))
+        if path == "/api/v1/ai/sentiment" and method == "POST":
+            require(s, "viewer")
+            return an2.sentiment(b.get("texts"))
+        if path == "/api/v1/risk/anomaly-check" and method == "POST":
+            require(s, "viewer")
+            return an2.anomaly_score(conn, b.get("amount_minor"), b.get("symbol"))
+
+        # ---- system live adapter selection
+        if path == "/api/v1/system/live-adapter" and method == "PUT":
+            require(s, "admin")
+            choice = str(b.get("adapter", "null")).strip().lower()
+            if choice not in ("null", "binance_spot"):
+                raise ApiError(422, "invalid_adapter", "adapter must be null or binance_spot")
+            conn.execute("INSERT INTO system_state(key, value) VALUES ('live_adapter', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value", (choice,))
+            audit(conn, s["email"], "system.live_adapter_changed", {"adapter": choice})
+            return {"live_adapter": choice, "note": "live orders still require live_enabled + promotion gates + policy approval"}
 
         # ---- MFA (self-service)
         if path == "/api/v1/auth/mfa" and method == "GET":
@@ -576,7 +864,8 @@ class App:
             return {"entries": ledger.list_entries()}
         if path == "/api/v1/journal-entries" and method == "POST":
             require(s, "trader")
-            return ledger.post_entry(b.get("ref"), b.get("description"), b.get("lines"), s["email"])
+            return ledger.post_entry(b.get("ref"), b.get("description"), b.get("lines"), s["email"],
+                                     pending=bool(b.get("pending", False)), expires_at=b.get("expires_at"))
         m = re.fullmatch(r"/api/v1/journal-entries/(\d+)", path)
         if m and method == "GET":
             require(s, "viewer")
@@ -626,6 +915,10 @@ class App:
             order["_order_event"] = {"filled": "orders_filled", "risk_rejected": "orders_rejected",
                                      "policy_rejected": "orders_rejected", "rejected": "orders_rejected"}.get(order.get("status"), "orders_placed")
             return order
+        m = re.fullmatch(r"/api/v1/orders/(\d+)", path)
+        if m and method == "PUT":
+            require(s, "trader")
+            return trading.modify_order(s, int(m.group(1)), b)
         if path == "/api/v1/orders/evaluate-triggers" and method == "POST":
             require(s, "trader")
             return trading.evaluate_triggers(s)
@@ -745,6 +1038,16 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
+        if self.path.split("?")[0] == "/ws" and (self.headers.get("Upgrade") or "").lower() == "websocket":
+            key = self.headers.get("Sec-WebSocket-Key")
+            if not key:
+                self.send_error(400, "missing Sec-WebSocket-Key")
+                return
+            try:
+                ws.serve_connection(self, key)
+            except Exception:  # noqa: BLE001
+                pass
+            return
         self._serve("GET")
 
     def do_POST(self):

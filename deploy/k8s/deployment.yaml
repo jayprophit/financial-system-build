@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: financial-system
+  namespace: financial-system
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: financial-system}
+  template:
+    metadata:
+      labels: {app: financial-system}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        fsGroup: 10001
+      containers:
+        - name: financial-system
+          image: financial-system-build:5.0.0
+          args: ["python3", "-m", "financial_system", "serve", "--host", "0.0.0.0", "--port", "8080", "--db", "/data/financial.db"]
+          ports: [{containerPort: 8080}]
+          env:
+            - name: FIN_DB
+              value: /data/financial.db
+            - name: FIN_MASTER_KEY
+              valueFrom: {secretKeyRef: {name: financial-secrets, key: master-key, optional: true}}
+          volumeMounts: [{name: data, mountPath: /data}]
+          readinessProbe:
+            httpGet: {path: /api/v1/ready, port: 8080}
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet: {path: /api/v1/health, port: 8080}
+            initialDelaySeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: financial-data}

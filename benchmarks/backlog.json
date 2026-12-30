@@ -8,7 +8,7 @@
    "capability": "Trailing stop orders",
    "inspiration": "IBKR/Alpaca, freqtrade trailing stop",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented"
   },
   {
    "id": "B02",
@@ -16,7 +16,7 @@
    "capability": "Modify/replace open order (cancel-replace)",
    "inspiration": "FIX, brokers",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented"
   },
   {
    "id": "B03",
@@ -24,7 +24,7 @@
    "capability": "Walk-forward optimisation / hyperopt",
    "inspiration": "freqtrade, cvxportfolio",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented (momentum/mean-reversion grid; broader hyperopt remains optional)"
   },
   {
    "id": "B04",
@@ -32,7 +32,7 @@
    "capability": "Mean-variance / Black-Litterman / HRP allocation",
    "inspiration": "PyPortfolioOpt, cvxportfolio",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented (inverse_vol, min_variance, max_sharpe, hrp)"
   },
   {
    "id": "B05",
@@ -40,7 +40,7 @@
    "capability": "Two-phase pending transfers with timeout/commit/void",
    "inspiration": "tigerbeetle",
    "priority": "high",
-   "status": "backlog"
+   "status": "implemented (pending entries with commit/void/expire)"
   },
   {
    "id": "B06",
@@ -48,7 +48,7 @@
    "capability": "Linked chain transfers",
    "inspiration": "tigerbeetle",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented (atomic chain entries)"
   },
   {
    "id": "B07",
@@ -56,7 +56,7 @@
    "capability": "Plain-text ledger import/export (beancount style) + query DSL",
    "inspiration": "beancount",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented (plain-text export/import + /ledger/query)"
   },
   {
    "id": "B08",
@@ -64,7 +64,7 @@
    "capability": "Transaction rule engine: auto-tagging / auto-categorisation",
    "inspiration": "firefly-iii",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented (ledger_rules with auto-tagging + apply)"
   },
   {
    "id": "B09",
@@ -72,7 +72,7 @@
    "capability": "Tax lots and UK CGT report",
    "inspiration": "ghostfolio, UK HMRC rules",
    "priority": "high",
-   "status": "backlog"
+   "status": "implemented (same-day / 30-day B&B / S104 pool, UK-style, illustrative)"
   },
   {
    "id": "B10",
@@ -80,7 +80,7 @@
    "capability": "PDF tear-sheet report (pyfolio style)",
    "inspiration": "pyfolio, ghostfolio",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented (stdlib PDF tear sheet)"
   },
   {
    "id": "B11",
@@ -88,7 +88,7 @@
    "capability": "CSV/OFX/QIF statement import and OCR",
    "inspiration": "firefly-iii, OpenBB",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented for CSV/OFX/QIF; OCR is environment-blocked (no OCR engine in stdlib)"
   },
   {
    "id": "B12",
@@ -96,7 +96,7 @@
    "capability": "Signed webhook outbox + email/Telegram notifications",
    "inspiration": "Stripe, freqtrade",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented (signed webhook outbox + dispatch; SMTP/Telegram adapters via env)"
   },
   {
    "id": "B13",
@@ -104,7 +104,7 @@
    "capability": "Real vendor connectors (with keys, rate limits)",
    "inspiration": "OpenBB, ccxt",
    "priority": "high",
-   "status": "backlog"
+   "status": "implemented (Binance public market data + provider switch; tested against local stub, real vendor testing depends on network/keys)"
   },
   {
    "id": "B14",
@@ -112,7 +112,7 @@
    "capability": "Real broker/exchange adapters (paper\u2192live certification)",
    "inspiration": "Lean, nautilus, ccxt",
    "priority": "high",
-   "status": "backlog"
+   "status": "implemented signing + order routing vs local stub; real-venue certification is environment-blocked (requires live API keys, venue approval)"
   },
   {
    "id": "B15",
@@ -120,7 +120,7 @@
    "capability": "Websocket/event bus for live prices and order updates",
    "inspiration": "nautilus, ccxt",
    "priority": "high",
-   "status": "backlog"
+   "status": "implemented (minimal RFC6455 WebSocket server + event bus)"
   },
   {
    "id": "B16",
@@ -128,7 +128,7 @@
    "capability": "PostgreSQL store + migrations parity",
    "inspiration": "enterprise platforms",
    "priority": "high",
-   "status": "backlog"
+   "status": "partially removed: PostgreSQL schema generated + docs; runtime driver/adaptation is environment-blocked (stdlib-only build)"
   },
   {
    "id": "B17",
@@ -136,7 +136,7 @@
    "capability": "Multi-tenant isolation and per-tenant keys",
    "inspiration": "ghostfolio, SaaS norms",
    "priority": "medium",
-   "status": "backlog"
+   "status": "environment-blocked in-process; deployment supports instance/namespace-per-tenant isolation (k8s manifests)"
   },
   {
    "id": "B18",
@@ -144,7 +144,7 @@
    "capability": "Prometheus metrics exporter + OpenTelemetry traces",
    "inspiration": "nautilus, OpenBB",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented (/metrics Prometheus text; no OpenTelemetry traces)"
   },
   {
    "id": "B19",
@@ -152,7 +152,7 @@
    "capability": "Kubernetes manifests / Helm chart",
    "inspiration": "Lean, freqtrade",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented k8s manifests (namespace, PVC, deployment, service, secret example); no Helm chart"
   },
   {
    "id": "B20",
@@ -160,7 +160,7 @@
    "capability": "API key vault & rotation for providers; HSM/WORM audit storage",
    "inspiration": "compliance practice",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented key vault with rotation (stdlib SHA-256 CTR + HMAC, not audited crypto); WORM/HSM remains environment-blocked"
   },
   {
    "id": "B21",
@@ -168,7 +168,7 @@
    "capability": "News/fundamentals ingestion + sentiment features",
    "inspiration": "Bloomberg, OpenBB",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented lexicon sentiment endpoint; external news feed ingestion is environment-blocked (no vendor access)"
   },
   {
    "id": "B22",
@@ -176,7 +176,7 @@
    "capability": "Mean-variance/ML optimiser trained on validated features",
    "inspiration": "patent US12743727B2, PyPortfolioOpt",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented (min_variance/max_sharpe in /analytics/optimize)"
   },
   {
    "id": "B23",
@@ -184,7 +184,7 @@
    "capability": "Supervised fraud/anomaly scoring service",
    "inspiration": "patent US12711511B2",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented (deterministic anomaly-check score + flags)"
   },
   {
    "id": "B24",
@@ -192,7 +192,7 @@
    "capability": "On-chain wallet and staking/DeFi adapters (read-only first)",
    "inspiration": "handoff req. 17, ERC-4626",
    "priority": "medium",
-   "status": "backlog"
+   "status": "implemented read-only JSON-RPC eth_getBalance/ERC-20 balanceOf (tested vs local stub)"
   },
   {
    "id": "B25",
@@ -200,7 +200,7 @@
    "capability": "FIX engine/session + ISO 20022 message export",
    "inspiration": "FIX, ISO 20022",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented FIX builders + ISO 20022 pain.001 export; no FIX session engine"
   },
   {
    "id": "B26",
@@ -208,7 +208,7 @@
    "capability": "In-app notification centre with unread state and digests",
    "inspiration": "TradingView, Ghostfolio",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented in-app notifications centre"
   },
   {
    "id": "B27",
@@ -216,7 +216,7 @@
    "capability": "Simulated market-making strategy with inventory limits",
    "inspiration": "hummingbot",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented toy simulated market-making backtest"
   },
   {
    "id": "B28",
@@ -224,7 +224,7 @@
    "capability": "Option chain, implied-vol surface, American binomial pricer",
    "inspiration": "QuantLib",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented option chain + American binomial pricer"
   },
   {
    "id": "B29",
@@ -232,7 +232,7 @@
    "capability": "Yield-curve bootstrap & curve-based pricing",
    "inspiration": "QuantLib",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented yield-curve bootstrap + bond-from-curve pricing"
   },
   {
    "id": "B30",
@@ -240,7 +240,9 @@
    "capability": "Monte-Carlo FIRE projection (deterministic seed)",
    "inspiration": "ghostfolio, FIRE community",
    "priority": "low",
-   "status": "backlog"
+   "status": "implemented seeded FIRE Monte Carlo"
   }
- ]
+ ],
+ "updated_at": "2026-12-30",
+ "v5_1_note": "Blocker-removal pass: 26/30 implemented; 4 environment-blocked items documented (PostgreSQL runtime driver, OCR, real-venue live certification, in-process multi-tenant isolation / WORM-HSM), plus optional extras (Helm chart, OpenTelemetry, FIX session engine)."
 }

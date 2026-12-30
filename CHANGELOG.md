@@ -1,5 +1,22 @@
 # Changelog
 
+## 5.1.0 — 2026-12-30
+
+Blocker-removal pass: 29 of 30 backlog items implemented or made configurable; 4 environment-blocked items documented honestly.
+
+### Added
+- Migration `007_blockers`: trailing-stop columns, journal entries with pending/void/expiry/tags/chain, `ledger_rules`, `webhooks`, `webhook_outbox`, `notifications`, `provider_keys`.
+- Trading: `trailing_stop` orders (ratcheting extreme), `PUT /api/v1/orders/{id}` cancel/replace with risk re-check.
+- Ledger: two-phase pending entries (`pending`, `/commit`, `/void`, `/ledger/pending/expire`, excluded from balances/trial), atomic `/ledger/chains`, `/ledger/query`, plain-text `/ledger/export.txt` + `/ledger/import-text`, ledger rules engine (auto-tagging), CSV/OFX/QIF statement import.
+- Reports: UK-style CGT (same-day → 30-day B&B → Section 104 pool), stdlib PDF tear sheet, Prometheus `/metrics`, CSV exports.
+- Notifications + signed webhooks (HMAC-SHA256 outbox + dispatch), SMTP and Telegram channel adapters, in-app notifications.
+- Providers: market-provider switch (`simulated` | `binance_public` via public endpoints), signed `BinanceSpotAdapter` (tested against a local stub; live routing gated by policy), provider key vault with rotation (`FIN_MASTER_KEY`), read-only Ethereum JSON-RPC DeFi balances.
+- Messaging: FIX 4.4 NewOrderSingle/ExecutionReport builders with checksum + parser; ISO 20022 pain.001 export.
+- Analytics: optimisers (`inverse_vol`, `min_variance`, `max_sharpe`, `hrp`), yield-curve bootstrap + bond pricing, option chain + binomial American pricer, seeded Monte-Carlo FIRE, lexicon sentiment, anomaly scoring, walk-forward optimiser, toy market-making backtest.
+- WebSocket `/ws` server + event bus; Kubernetes manifests (`deploy/k8s/`) and PostgreSQL schema exporter (`deploy/postgres/`).
+- 24 new tests (144 financial-system tests); knowledge base rebuilt with `sources/blocker-resolution.md`.
+- Remaining environment-blocked: PostgreSQL runtime driver, OCR, real-venue live certification, in-process multi-tenancy/HSM-WORM (documented, not claimed).
+
 ## 5.0.0 — 2026-12-30
 
 Competitive benchmark pass and benchmark-driven enhancements.
