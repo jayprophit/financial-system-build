@@ -4,8 +4,8 @@
   "proposed": 6,
   "requirements_total": 217,
   "source_defined": 205,
-  "source_symbols_scanned": 233,
-  "tests_discovered": 239,
+  "source_symbols_scanned": 251,
+  "tests_discovered": 255,
   "tests_executed_evidence": 0
  },
  "method": "deterministic lexical overlap (>=2 informative tokens) between requirement statement and symbol/test identifiers+docstrings; candidates only, not evidence",
@@ -1458,6 +1458,12 @@
    "basis": "lexical_candidate_unverified",
    "candidate_symbols": [
     {
+     "file": "financial_system/finance_lib.py",
+     "line": 201,
+     "score": 3,
+     "symbol": "savings_projection_minor"
+    },
+    {
      "file": "financial_system/analytics.py",
      "line": 390,
      "score": 2,
@@ -1472,10 +1478,16 @@
      "test_id": "test_benchmark_features.TestOrderBookAndAnalytics.test_fire_projection_and_screener"
     },
     {
-     "file": "tests_app/test_financial_system.py",
-     "line": 422,
+     "file": "tests/test_finance_lib.py",
+     "line": 87,
      "score": 2,
-     "test_id": "test_financial_system.TestAuditYieldSimulation.test_yield_projection_is_labelled_simulated_and_compounds"
+     "test_id": "test_finance_lib.SavingsPensionTests.test_pension_projection"
+    },
+    {
+     "file": "tests/test_finance_lib.py",
+     "line": 73,
+     "score": 2,
+     "test_id": "test_finance_lib.SavingsPensionTests.test_savings_projection_values"
     }
    ],
    "classification": "source_defined",
@@ -2467,7 +2479,14 @@
   },
   {
    "basis": "lexical_candidate_unverified",
-   "candidate_symbols": [],
+   "candidate_symbols": [
+    {
+     "file": "financial_system/finance_lib.py",
+     "line": 179,
+     "score": 2,
+     "symbol": "credit_card_payoff_minor"
+    }
+   ],
    "candidate_tests": [],
    "classification": "source_defined",
    "id": "REQ-000114",
@@ -2899,7 +2918,14 @@
   {
    "basis": "lexical_candidate_unverified",
    "candidate_symbols": [],
-   "candidate_tests": [],
+   "candidate_tests": [
+    {
+     "file": "tests/test_finance_lib.py",
+     "line": 29,
+     "score": 2,
+     "test_id": "test_finance_lib.CurrencyTests.test_unsupported_currency_rejected"
+    }
+   ],
    "classification": "source_defined",
    "id": "REQ-000141",
    "lifecycle_status": "MAPPED",
@@ -4831,9 +4857,9 @@
  "summary": {
   "independently_accepted": 0,
   "registry_linked_implementation": 5,
-  "with_any_candidate": 126,
-  "with_candidate_symbols": 85,
-  "with_candidate_tests": 112,
-  "without_any_candidate": 91
+  "with_any_candidate": 128,
+  "with_candidate_symbols": 86,
+  "with_candidate_tests": 113,
+  "without_any_candidate": 89
  }
 }
