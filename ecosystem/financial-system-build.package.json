@@ -37,15 +37,15 @@
  ],
  "knowledge": {
   "registry_counts": {
-   "SRC": 67,
+   "SRC": 68,
    "DOC": 0,
    "RES": 0,
    "KNW": 177,
-   "BLK": 1016,
+   "BLK": 1035,
    "REQ": 217,
    "CAP": 102,
    "FTR": 0,
-   "FNC": 397,
+   "FNC": 416,
    "MEC": 0,
    "ARC": 30,
    "SYS": 0,
@@ -87,9 +87,9 @@
    "WPK": 3,
    "VRF": 1,
    "LRN": 0,
-   "REL": 5901
+   "REL": 5997
   },
-  "block_count": 1016,
+  "block_count": 1035,
   "requirement_count": 217,
   "verification": {
    "verification_id": "VRF-000001",
