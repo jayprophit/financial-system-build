@@ -4482,7 +4482,7 @@
    "lifecycle_status": "MAPPED",
    "proposed": false,
    "sources": [
-    "SRC-000065"
+    "SRC-000066"
    ],
    "spec_completeness": "INCOMPLETE",
    "spec_path": "specifications/SPEC-000212__approve-before-anything-executes.md",
@@ -4508,7 +4508,7 @@
    "lifecycle_status": "IMPLEMENTED",
    "proposed": false,
    "sources": [
-    "SRC-000067"
+    "SRC-000068"
    ],
    "spec_completeness": null,
    "spec_path": "specifications/SPEC-000213__double-entry-ledger.md",
@@ -4533,7 +4533,7 @@
    "lifecycle_status": "IMPLEMENTED",
    "proposed": false,
    "sources": [
-    "SRC-000067"
+    "SRC-000068"
    ],
    "spec_completeness": null,
    "spec_path": "specifications/SPEC-000214__deterministic-risk-engine-gates-every-order.md",
@@ -4559,7 +4559,7 @@
    "lifecycle_status": "IMPLEMENTED",
    "proposed": false,
    "sources": [
-    "SRC-000067"
+    "SRC-000068"
    ],
    "spec_completeness": null,
    "spec_path": "specifications/SPEC-000215__ai-proposes-only-and-cannot-bypass-policy.md",
@@ -4585,7 +4585,7 @@
    "lifecycle_status": "IMPLEMENTED",
    "proposed": false,
    "sources": [
-    "SRC-000067"
+    "SRC-000068"
    ],
    "spec_completeness": null,
    "spec_path": "specifications/SPEC-000216__research-to-paper-to-live-promotion-gate.md",
@@ -4610,7 +4610,7 @@
    "lifecycle_status": "IMPLEMENTED",
    "proposed": false,
    "sources": [
-    "SRC-000067"
+    "SRC-000068"
    ],
    "spec_completeness": null,
    "spec_path": "specifications/SPEC-000217__emergency-stop-preserves-history.md",

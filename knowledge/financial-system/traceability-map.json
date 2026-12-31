@@ -5,7 +5,7 @@
   "requirements_total": 217,
   "source_defined": 205,
   "source_symbols_scanned": 251,
-  "tests_discovered": 255,
+  "tests_discovered": 259,
   "tests_executed_evidence": 0
  },
  "method": "deterministic lexical overlap (>=2 informative tokens) between requirement statement and symbol/test identifiers+docstrings; candidates only, not evidence",

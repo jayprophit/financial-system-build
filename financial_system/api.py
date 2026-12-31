@@ -21,6 +21,7 @@ from . import __version__
 from . import analytics as an
 from . import analytics2 as an2
 from . import keyvault, messaging, notify as ntf, providers, rules as lrules, tax, ws
+from . import finance_lib as fl
 from . import pdf as pdfmod
 from .ai import models as ai_models
 from .ai.service import AIIntelligenceService
@@ -392,6 +393,58 @@ class App:
         market = SimulatedMarketData(conn)
         s = ctx.session
         b = ctx.body
+
+        # ---- finance calculation service (WP-CAP-01 / FIN-B005): pure calculations, no execution
+        m = re.fullmatch(r"/api/v1/finance/([a-z0-9/-]+)", path)
+        if m and method == "POST":
+            require(s, "viewer")
+            op = m.group(1)
+            try:
+                if op == "currency/parse":
+                    r = {"amount_minor": fl.parse_amount_minor(b.get("amount"), b.get("currency"))}
+                elif op == "currency/format":
+                    r = {"formatted": fl.format_minor(int(b.get("amount_minor")), b.get("currency"))}
+                elif op == "loans/payment":
+                    r = {"payment_minor": fl.loan_payment_minor(int(b.get("principal_minor")), b.get("annual_rate_pct"), int(b.get("months")))}
+                elif op == "loans/amortisation":
+                    r = fl.amortisation_schedule(int(b.get("principal_minor")), b.get("annual_rate_pct"), int(b.get("months")))
+                elif op == "credit-card/payoff":
+                    r = fl.credit_card_payoff_minor(int(b.get("balance_minor")), b.get("annual_rate_pct"),
+                                                    int(b.get("monthly_payment_minor")), int(b.get("max_months", 600)))
+                elif op == "savings/projection":
+                    r = fl.savings_projection_minor(int(b.get("initial_minor", 0)), int(b.get("monthly_contribution_minor", 0)),
+                                                    b.get("annual_return_pct"), int(b.get("years")), b.get("annual_inflation_pct", "0"))
+                elif op == "pensions/projection":
+                    r = fl.pension_projection_minor(int(b.get("annual_salary_minor")), b.get("employee_pct"), b.get("employer_pct"),
+                                                    b.get("annual_growth_pct"), int(b.get("years")), int(b.get("existing_pot_minor", 0)))
+                elif op == "invoices/totals":
+                    r = fl.invoice_totals_minor(b.get("lines"), b.get("tax_rate_pct", "0"), b.get("discount_pct", "0"))
+                elif op == "payroll/breakdown":
+                    r = fl.payroll_breakdown_minor(int(b.get("gross_minor")), b.get("brackets") or [],
+                                                   b.get("social_rate_pct", "0"), int(b.get("social_cap_minor", 0)), b.get("pension_rate_pct", "0"))
+                elif op == "valuation/dcf":
+                    r = fl.dcf_value_minor([int(x) for x in (b.get("fcf_by_year_minor") or [])], b.get("discount_rate_pct"),
+                                           b.get("terminal_growth_pct", "0"), int(b.get("net_debt_minor", 0)))
+                elif op == "valuation/ev-ebitda":
+                    r = {"enterprise_value_minor": fl.ev_ebitda_multiple_minor(int(b.get("ebitda_minor")), b.get("multiple"))}
+                elif op == "insurance/premium-refund":
+                    r = {"refund_minor": fl.premium_pro_rata_refund_minor(int(b.get("annual_premium_minor")), int(b.get("days_elapsed")), int(b.get("days_in_year", 365)))}
+                elif op == "insurance/claim-payout":
+                    r = {"payout_minor": fl.insurance_claim_payout_minor(int(b.get("claimed_minor")), int(b.get("excess_minor")), int(b.get("cover_limit_minor")))}
+                elif op == "jurisdictions/list":
+                    r = {"jurisdictions": fl.supported_jurisdictions()}
+                elif op == "jurisdictions/profile":
+                    r = fl.jurisdiction_profile(str(b.get("code")))
+                elif op == "entities/list":
+                    r = {"entity_types": fl.supported_entity_types()}
+                else:
+                    raise ApiError(404, "unknown_finance_operation", "unknown finance calculation: " + op)
+            except (ValueError, TypeError, KeyError) as exc:
+                raise ApiError(422, "invalid_finance_input", str(exc))
+            r["simulated"] = True
+            r["execution"] = "calculation_only_no_financial_execution"
+            audit(conn, s["email"], "finance.calculation", {"operation": op})
+            return r
 
         # ---- market microstructure + analytics (benchmark-driven)
         m = re.fullmatch(r"/api/v1/market/orderbook/([A-Za-z0-9._-]+)", path)
