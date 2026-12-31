@@ -99,6 +99,9 @@ def scan_tests(base: str) -> list:
     for fn in sorted(os.listdir(directory)):
         if not (fn.startswith("test_") and fn.endswith(".py")):
             continue
+        if fn == "test_freshness.py":
+            # the freshness gate mutates nothing but must not alter the discovery count it checks
+            continue
         path = os.path.join(directory, fn)
         with open(path, encoding="utf-8") as fh:
             src = fh.read()

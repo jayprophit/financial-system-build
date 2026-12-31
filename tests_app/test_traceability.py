@@ -65,12 +65,13 @@ class TraceabilityMapTests(unittest.TestCase):
         self.assertGreater(inv["source_symbols_scanned"], 100)
         self.assertGreaterEqual(inv["tests_discovered"], 221)
 
-    def test_mapper_is_deterministic(self):
+    def test_mapper_is_deterministic_and_fresh(self):
         fresh1 = ta.build_map()
         fresh2 = ta.build_map()
         self.assertEqual(json.dumps(fresh1, sort_keys=True), json.dumps(fresh2, sort_keys=True))
-        # the committed artifact is a snapshot; it must at least cover the same 217 requirements
-        self.assertEqual({r["id"] for r in fresh1["records"]}, {r["id"] for r in self.map["records"]})
+        # freshness gate: committed snapshot must equal a fresh build of the current tree
+        self.assertEqual(json.dumps(fresh1, sort_keys=True), json.dumps(self.map, sort_keys=True),
+                         "traceability-map.json is stale; run scripts/traceability_audit.py")
 
 
 if __name__ == "__main__":

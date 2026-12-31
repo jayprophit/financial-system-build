@@ -5,7 +5,7 @@
   "requirements_total": 217,
   "source_defined": 205,
   "source_symbols_scanned": 233,
-  "tests_discovered": 234,
+  "tests_discovered": 239,
   "tests_executed_evidence": 0
  },
  "method": "deterministic lexical overlap (>=2 informative tokens) between requirement statement and symbol/test identifiers+docstrings; candidates only, not evidence",
@@ -124,13 +124,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 189,
+     "line": 192,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_multi_currency_entry_balances_per_currency"
     }
@@ -167,7 +167,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 202,
+     "line": 205,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_reversal_is_linked_and_only_once"
     }
@@ -201,7 +201,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -218,13 +218,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 257,
+     "line": 260,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_insufficient_cash_and_reserve"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 251,
+     "line": 254,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_oversized_order"
     }
@@ -251,7 +251,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 278,
+     "line": 281,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_research_mode_cannot_place_orders"
     },
@@ -280,7 +280,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     }
@@ -629,7 +629,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     }
@@ -696,7 +696,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     }
@@ -732,19 +732,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 251,
+     "line": 254,
      "score": 4,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_oversized_order"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 267,
+     "line": 270,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_limit_order_rests_when_not_marketable_and_can_cancel"
     }
@@ -774,19 +774,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     }
@@ -823,7 +823,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 278,
+     "line": 281,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_research_mode_cannot_place_orders"
     }
@@ -930,13 +930,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 257,
+     "line": 260,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_insufficient_cash_and_reserve"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 251,
+     "line": 254,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_oversized_order"
     }
@@ -1137,13 +1137,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 304,
+     "line": 307,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_emergency_stop_blocks_orders_and_preserves_history"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 278,
+     "line": 281,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_research_mode_cannot_place_orders"
     }
@@ -1173,7 +1173,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 267,
+     "line": 270,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_limit_order_rests_when_not_marketable_and_can_cancel"
     },
@@ -1445,7 +1445,7 @@
      "file": "tests_app/test_traceability.py",
      "line": 68,
      "score": 2,
-     "test_id": "test_traceability.TraceabilityMapTests.test_mapper_is_deterministic"
+     "test_id": "test_traceability.TraceabilityMapTests.test_mapper_is_deterministic_and_fresh"
     }
    ],
    "classification": "source_defined",
@@ -1473,7 +1473,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 419,
+     "line": 422,
      "score": 2,
      "test_id": "test_financial_system.TestAuditYieldSimulation.test_yield_projection_is_labelled_simulated_and_compounds"
     }
@@ -1587,13 +1587,13 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 167,
+     "line": 170,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_idempotent_replay_returns_same_entry"
     }
@@ -1627,7 +1627,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 3,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -1657,7 +1657,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -1693,7 +1693,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 189,
+     "line": 192,
      "score": 4,
      "test_id": "test_financial_system.TestLedger.test_multi_currency_entry_balances_per_currency"
     },
@@ -1705,7 +1705,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -1799,7 +1799,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 267,
+     "line": 270,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_limit_order_rests_when_not_marketable_and_can_cancel"
     }
@@ -1891,13 +1891,13 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 221,
+     "line": 224,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_account_balances_reflect_postings"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 189,
+     "line": 192,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_multi_currency_entry_balances_per_currency"
     }
@@ -1920,7 +1920,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 202,
+     "line": 205,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_reversal_is_linked_and_only_once"
     }
@@ -2164,13 +2164,13 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     }
@@ -2359,7 +2359,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 445,
+     "line": 448,
      "score": 2,
      "test_id": "test_financial_system.TestHttpServerAndDashboard.test_real_http_server_and_static_dashboard"
     }
@@ -2386,19 +2386,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 300,
+     "line": 303,
      "score": 4,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposal_in_paper_mode_is_allowed_through_gates"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     }
@@ -2415,19 +2415,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     }
@@ -2524,13 +2524,13 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 267,
+     "line": 270,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_limit_order_rests_when_not_marketable_and_can_cancel"
     }
@@ -2566,19 +2566,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 300,
+     "line": 303,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposal_in_paper_mode_is_allowed_through_gates"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 230,
+     "line": 233,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_paper_market_buy_fills_and_posts_balanced_ledger"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 257,
+     "line": 260,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_insufficient_cash_and_reserve"
     }
@@ -2612,19 +2612,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 262,
+     "line": 265,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_sell_without_position_rejected"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     }
@@ -2801,13 +2801,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 435,
+     "line": 438,
      "score": 2,
      "test_id": "test_financial_system.TestAuditYieldSimulation.test_backtest_is_simulated_with_metrics"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 419,
+     "line": 422,
      "score": 2,
      "test_id": "test_financial_system.TestAuditYieldSimulation.test_yield_projection_is_labelled_simulated_and_compounds"
     }
@@ -2853,7 +2853,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 189,
+     "line": 192,
      "score": 4,
      "test_id": "test_financial_system.TestLedger.test_multi_currency_entry_balances_per_currency"
     },
@@ -2865,7 +2865,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -2922,7 +2922,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 167,
+     "line": 170,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_idempotent_replay_returns_same_entry"
     }
@@ -2939,7 +2939,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 167,
+     "line": 170,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_idempotent_replay_returns_same_entry"
     },
@@ -2968,7 +2968,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 178,
+     "line": 181,
      "score": 3,
      "test_id": "test_financial_system.TestLedger.test_reference_conflict_on_different_payload"
     }
@@ -3016,7 +3016,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -3058,13 +3058,13 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 167,
+     "line": 170,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_idempotent_replay_returns_same_entry"
     }
@@ -3098,7 +3098,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -3134,19 +3134,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 151,
+     "line": 154,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_single_posting_rejected"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     }
@@ -3170,7 +3170,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     }
@@ -3329,7 +3329,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 419,
+     "line": 422,
      "score": 3,
      "test_id": "test_financial_system.TestAuditYieldSimulation.test_yield_projection_is_labelled_simulated_and_compounds"
     },
@@ -3341,7 +3341,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 435,
+     "line": 438,
      "score": 2,
      "test_id": "test_financial_system.TestAuditYieldSimulation.test_backtest_is_simulated_with_metrics"
     }
@@ -3358,7 +3358,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 189,
+     "line": 192,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_multi_currency_entry_balances_per_currency"
     }
@@ -3424,19 +3424,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 251,
+     "line": 254,
      "score": 4,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_oversized_order"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     }
@@ -3472,13 +3472,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 257,
+     "line": 260,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_insufficient_cash_and_reserve"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 251,
+     "line": 254,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_oversized_order"
     }
@@ -3531,19 +3531,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     }
@@ -3579,7 +3579,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 251,
+     "line": 254,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_oversized_order"
     },
@@ -3591,7 +3591,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     }
@@ -3608,13 +3608,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     }
@@ -3644,19 +3644,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 4,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     }
@@ -3686,13 +3686,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     }
@@ -3722,7 +3722,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 304,
+     "line": 307,
      "score": 4,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_emergency_stop_blocks_orders_and_preserves_history"
     },
@@ -3764,7 +3764,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 304,
+     "line": 307,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_emergency_stop_blocks_orders_and_preserves_history"
     },
@@ -3835,19 +3835,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 300,
+     "line": 303,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposal_in_paper_mode_is_allowed_through_gates"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 304,
+     "line": 307,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_emergency_stop_blocks_orders_and_preserves_history"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 230,
+     "line": 233,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_paper_market_buy_fills_and_posts_balanced_ledger"
     }
@@ -3983,13 +3983,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     },
@@ -4019,7 +4019,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     },
@@ -4031,7 +4031,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     }
@@ -4072,7 +4072,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 419,
+     "line": 422,
      "score": 2,
      "test_id": "test_financial_system.TestAuditYieldSimulation.test_yield_projection_is_labelled_simulated_and_compounds"
     }
@@ -4232,13 +4232,13 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 221,
+     "line": 224,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_account_balances_reflect_postings"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 126,
+     "line": 129,
      "score": 2,
      "test_id": "test_financial_system.TestLedger.test_balanced_entry_posts_and_trial_balance_matches"
     }
@@ -4274,13 +4274,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 304,
+     "line": 307,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_emergency_stop_blocks_orders_and_preserves_history"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 278,
+     "line": 281,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_research_mode_cannot_place_orders"
     },
@@ -4322,19 +4322,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 3,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     }
@@ -4364,13 +4364,13 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     }
@@ -4400,7 +4400,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 267,
+     "line": 270,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_limit_order_rests_when_not_marketable_and_can_cancel"
     },
@@ -4412,7 +4412,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     }
@@ -4429,7 +4429,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 445,
+     "line": 448,
      "score": 2,
      "test_id": "test_financial_system.TestHttpServerAndDashboard.test_real_http_server_and_static_dashboard"
     }
@@ -4473,19 +4473,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 335,
+     "line": 338,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_admin_limit_change_is_audited_with_previous_and_new"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 300,
+     "line": 303,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposal_in_paper_mode_is_allowed_through_gates"
     }
@@ -4598,7 +4598,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 189,
+     "line": 192,
      "score": 5,
      "test_id": "test_financial_system.TestLedger.test_multi_currency_entry_balances_per_currency"
     },
@@ -4649,7 +4649,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 251,
+     "line": 254,
      "score": 3,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_risk_engine_rejects_oversized_order"
     },
@@ -4661,7 +4661,7 @@
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     }
@@ -4699,19 +4699,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 289,
+     "line": 292,
      "score": 6,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_proposed_live_order_requires_human_approval_ref"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 328,
+     "line": 331,
      "score": 4,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_ai_cannot_change_risk_limits"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 4,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     }
@@ -4750,19 +4750,19 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 356,
+     "line": 359,
      "score": 4,
      "test_id": "test_financial_system.TestGovernance.test_live_mode_disabled_by_default_and_requires_admin"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 387,
+     "line": 390,
      "score": 2,
      "test_id": "test_financial_system.TestGovernance.test_mode_change_requires_admin_and_live_flag"
     },
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 283,
+     "line": 286,
      "score": 2,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_live_order_rejected_while_live_disabled"
     }
@@ -4801,7 +4801,7 @@
    "candidate_tests": [
     {
      "file": "tests_app/test_financial_system.py",
-     "line": 304,
+     "line": 307,
      "score": 4,
      "test_id": "test_financial_system.TestTradingRiskPolicy.test_emergency_stop_blocks_orders_and_preserves_history"
     },
