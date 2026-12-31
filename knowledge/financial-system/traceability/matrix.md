@@ -213,9 +213,9 @@
 | REQ-000209 | Enforce tenant isolation | SRC-000010 | BLK-000484 | Administration, Governance and compliance | — | — | MAPPED | UNVERIFIED |
 | REQ-000210 | Settle every paper trade on a T+0 basis | SRC-000013 | BLK-000527 | Applications | — | — | MAPPED | UNVERIFIED |
 | REQ-000211 | Record fees separately from principal | SRC-000013 | BLK-000528 | Applications | — | — | MAPPED | UNVERIFIED |
-| REQ-000212 | Approve before anything executes | SRC-000065 | BLK-000980 | AI and machine learning | — | — | MAPPED | UNVERIFIED |
-| REQ-000213 (FIN-0001) | Double-entry ledger | SRC-000067 | BLK-001012 | Applications | LedgerService.post_entry, LedgerService.reverse_entry, LedgerService.post_entry, LedgerService.reverse_entry | — | IMPLEMENTED | UNVERIFIED |
-| REQ-000214 (FIN-0002) | Deterministic risk engine gates every order | SRC-000067 | BLK-001013 | Applications | RiskEngine.evaluate_order, RiskEngine.evaluate_order | — | IMPLEMENTED | UNVERIFIED |
-| REQ-000215 (FIN-0003) | AI proposes only and cannot bypass policy | SRC-000067 | BLK-001014 | AI and machine learning, Administration | PolicyEngine.evaluate_order, PolicyEngine.evaluate_limit_change, PolicyEngine.evaluate_order, PolicyEngine.evaluate_limit_change | — | IMPLEMENTED | UNVERIFIED |
-| REQ-000216 (FIN-0004) | Research to paper to live promotion gate | SRC-000067 | BLK-001015 | Applications | SystemService.enable_live_mode, SystemService.set_promotion_stage, SystemService.enable_live_mode, SystemService.set_promotion_stage | — | IMPLEMENTED | UNVERIFIED |
-| REQ-000217 (FIN-0005) | Emergency stop preserves history | SRC-000067 | BLK-001016 | Administration | SystemService.set_emergency_stop, SystemService.set_emergency_stop | — | IMPLEMENTED | UNVERIFIED |
+| REQ-000212 | Approve before anything executes | SRC-000066 | BLK-000999 | AI and machine learning | — | — | MAPPED | UNVERIFIED |
+| REQ-000213 (FIN-0001) | Double-entry ledger | SRC-000068 | BLK-001031 | Applications | LedgerService.post_entry, LedgerService.reverse_entry, LedgerService.post_entry, LedgerService.reverse_entry | — | IMPLEMENTED | UNVERIFIED |
+| REQ-000214 (FIN-0002) | Deterministic risk engine gates every order | SRC-000068 | BLK-001032 | Applications | RiskEngine.evaluate_order, RiskEngine.evaluate_order | — | IMPLEMENTED | UNVERIFIED |
+| REQ-000215 (FIN-0003) | AI proposes only and cannot bypass policy | SRC-000068 | BLK-001033 | AI and machine learning, Administration | PolicyEngine.evaluate_order, PolicyEngine.evaluate_limit_change, PolicyEngine.evaluate_order, PolicyEngine.evaluate_limit_change | — | IMPLEMENTED | UNVERIFIED |
+| REQ-000216 (FIN-0004) | Research to paper to live promotion gate | SRC-000068 | BLK-001034 | Applications | SystemService.enable_live_mode, SystemService.set_promotion_stage, SystemService.enable_live_mode, SystemService.set_promotion_stage | — | IMPLEMENTED | UNVERIFIED |
+| REQ-000217 (FIN-0005) | Emergency stop preserves history | SRC-000068 | BLK-001035 | Administration | SystemService.set_emergency_stop, SystemService.set_emergency_stop | — | IMPLEMENTED | UNVERIFIED |
