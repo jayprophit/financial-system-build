@@ -20,6 +20,13 @@ jobs:
       - name: Financial system full-stack tests (API, ledger, risk, policy, dashboard)
         run: python3 -m unittest discover -s tests_app -t tests_app -v
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Execute dashboard startup regressions
+        run: node --test tests_js/dashboard_startup.test.cjs
+
       - name: Build the financial system knowledge base
         run: python3 scripts/build_financial_knowledge.py --out demo-knowledge --showcase demo-showcase
 

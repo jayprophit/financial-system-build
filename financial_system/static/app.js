@@ -4,13 +4,13 @@
    No dependencies. All network calls are same-origin /api/v1 JSON.
    ===================================================================== */
 
+const DEFAULT_WATCH = ["BTC", "ETH", "SPY"];
 const S = {
   token: sessionStorage.getItem("fs_token") || "",
   user: null, instruments: [], state: null, portfolio: null,
   activeTab: "dashboard", autoTimer: null, candlesBySym: {}, snapshots: [], perf: {},
   dashAi: null, watchlist: loadWatch(),
 };
-const DEFAULT_WATCH = ["BTC", "ETH", "SPY"];
 function loadWatch() {
   try {
     const a = JSON.parse(localStorage.getItem("fs_watchlist") || "null");
