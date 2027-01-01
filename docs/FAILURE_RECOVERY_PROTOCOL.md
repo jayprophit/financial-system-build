@@ -32,3 +32,39 @@ verified evidence.
 10. **Financial/safety invariants stay on.** £0 new expenditure; no live trades, payments,
     transfers, credential expansion or real-funds operations without separate owner authorisation;
     independent acceptance is never self-issued.
+
+## Stop and escalation policy
+
+**Stop immediately (do not retry, do not work around) when any of these is true:**
+
+- The action would breach an authorisation boundary: merging a PR, bypassing owner approval,
+  expanding credentials, spending money, enabling live execution, or modifying another chat's
+  branch/worktree or the preserved Special Sniffle codespace.
+- Required authority is missing or ambiguous (owner decision, independent acceptance, licence
+  permission), or evidence would need to be fabricated, weakened or hand-edited.
+- A failure indicates data loss, corruption, credential exposure, cross-tenant leakage, financial
+  invariant violation, or irreversible/destructive effect.
+- Storage headroom falls below ~2 GiB free, or a build risks exhausting shared CPU/RAM/storage.
+- Two bounded retries of the same operation fail, or the same transport/UI disconnect recurs three
+  times in one session.
+- A command would affect shared state outside your assigned repository scope.
+
+**Escalate with this exact payload (no prose-only handoff):**
+
+1. What was being attempted (batch ID, repository, branch, worktree).
+2. Exact command(s) and exit codes; run/job/PR/issue IDs and commit SHAs.
+3. Raw error output (verbatim, sanitised of secrets) and when it occurred.
+4. What was already verified and what remains unverified.
+5. Fault classification (transport, dependency, resource, code, external gate) and why lower
+   retries/fallbacks did not apply.
+6. The smallest decision or access needed from the owner/orchestrator.
+7. Safe state left behind (HEAD SHA, clean/dirty status, no partial push) and the next independent
+   batch that can proceed without the blocked item.
+
+**Routing:** repository blockers -> that repository's GitHub issue/PR plus the Projects Pi
+orchestrator; cross-repository contracts -> Agent-Bridge / Agent-Bridge-Comm; durable work records
+-> Hive Mind (stable work ID, retries and failed attempts preserved separately from success).
+
+**After escalation:** continue only work that is independent of the blocked item; re-check the
+gate before resuming. Do not self-approve, self-merge, self-acknowledge, or mark an escalated item
+complete.
